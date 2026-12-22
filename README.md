@@ -72,7 +72,8 @@ VM_RUN*.md                       run guides for the Google Cloud VMs
 ## Data
 
 The loan data is **not in this repository** because of its size and because it is not the author's to redistribute.
-Small, derived tables and the MEV data are tracked; everything below has to be downloaded.
+Small, derived tables and the MEV data are tracked; everything below has to be downloaded. 
+The one loan-level file is `results/experiments/short_term_analysis/03_chargeoff_date/chargeoff_dates.csv`, a derived table with the IDs and dates of the 117,324 charged-off loans.
 
 ### Sources
 
@@ -169,5 +170,5 @@ The full grids took several days on Google Cloud VMs; see `VM_RUN.md`, `VM_RUN_R
 
 ## References
 
-- Ferreira, L., et al. (2017). Resampling techniques for P2P lending default prediction.
-- Mizzi, B. (2022). Dissertation, University of Malta.
+- Ferreira, L. E. B., Barddal, J. P., Gomes, H. M., & Enembreck, F. (2017). Improving Credit Risk Prediction in Online Peer-to-Peer (P2P) Lending Using Imbalanced Learning Techniques. Proc. IEEE 29th ICTAI, pp. 175–181. doi: 10.1109/ICTAI.2017.00037
+- Mizzi, B. (2022). P2P Loan Repayment Prediction with Imbalanced Training Sets. M.Sc. dissertation, University of Malta.
