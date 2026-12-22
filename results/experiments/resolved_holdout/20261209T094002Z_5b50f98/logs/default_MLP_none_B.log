@@ -1,0 +1,4 @@
+19:21:09 fit default MLP none arm B: train (72566, 134), test (89331, 134), positives train 9,130 (0.1258), test 11,071 (0.1239)
+19:21:10 MLP/none: 14 column(s) constant in the tuning block, set to 0 in the validation block
+19:21:50 MLP/none: early stopping chose 7 epochs (validation AUROC 0.6303)
+19:22:05 done in 54s; best params {'epochs': 7, 'layer_1': 120, 'layer_2': 60, 'learning_rate': 0.001, 'batch_size': 32}; test AUROC 0.6592

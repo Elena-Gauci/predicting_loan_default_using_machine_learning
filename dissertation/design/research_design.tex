@@ -1,0 +1,594 @@
+% =====================================================================
+% Research questions, hypotheses and research design (version 2)
+% M.Sc. dissertation: P2P loan default prediction on LendingClub data
+% Compile with: pdflatex research_design.tex (run twice)
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+% ---- Packages --------------------------------------------------------
+\usepackage[margin=2.1cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\setlist{itemsep=1pt,topsep=3pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\title{\textbf{Research Questions, Hypotheses and Research Design}\\[2pt]
+\large P2P Loan Default Prediction on LendingClub Data}
+\author{Elena Gauci}
+\date{Draft version 3, updated 18 December 2026}
+
+\begin{document}
+\maketitle
+
+% =====================================================================
+\section{Aim and flow}
+% =====================================================================
+\textbf{Aim.} To test whether macroeconomic variables (MEVs) known at the time
+of application improve the prediction of default on P2P loans, starting from a
+verified replication of Mizzi~\cite{mizzi2022}, who extended Ferreira et
+al.~\cite{ferreira2017}.
+
+\noindent\textbf{Flow.} Each step answers a problem found in the previous one.
+\begin{enumerate}[label=\textbf{RQ\arabic*}]
+  \item \textbf{Replication and the neural network.} Reproduce Mizzi's results
+        to obtain a trusted baseline, and test whether class-imbalance handling
+        and systematic tuning improve his neural network.
+  \item \textbf{Data analysis (EDA).} Identify (a) the vintage problem caused by
+        the outcome filter, (b) that loans default early, which supports using
+        MEVs at the application stage, and (c) whether the borrower pool changes
+        with the economy, as Baumöhl et al.\ argue~\cite{baumohl2024}.
+  \item \textbf{MEVs in Mizzi's design as it stands.} National and state MEVs
+        added to Mizzi's dynamic design, for comparison with his results.
+        No AUROC gain that the controls do not also show (tests of 16 December 2026); the
+        reasons are explained.
+  \item \textbf{MEVs in a fully resolved temporal holdout.} A new design that
+        removes the vintage problem and the window problem found in RQ2 and
+        RQ3. All remaining experiments use this one setup so that they are
+        comparable.
+  \item \textbf{Early versus late defaults.} Whether MEVs at origination help
+        more for defaults that happen soon after origination, and whether a
+        dedicated early-default model benefits from them.
+\end{enumerate}
+
+\noindent RQ1 to RQ3 are \emph{exploratory}: their findings led to the design of
+RQ4 and RQ5. The hypotheses of RQ4 and RQ5 are \emph{confirmatory}: they are
+stated here, before those experiments are run, to avoid forming hypotheses
+after seeing the results~\cite{kerr1998}.
+
+% =====================================================================
+\section{Literature basis}
+% =====================================================================
+\begin{table}[h]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.2cm} Y >{\raggedright\arraybackslash}p{1.5cm}@{}}
+\toprule
+Pillar & What the literature establishes & Used in \\
+\midrule
+Replication chain &
+Ferreira et al.\ compare samplers and classifiers on LendingClub data
+\cite{ferreira2017}. Mizzi sorts the data by issue date, shows that a dynamic
+(rolling-window) model beats a static one, and segments loans by grade,
+sub-grade, state and employment length without improvement \cite{mizzi2022}. & RQ1, RQ3 \\
+MEVs in P2P lending &
+MEVs at origination matter for P2P loan outcomes, but less than loan and
+borrower characteristics \cite{baumohl2024}. Nigmonov et al.\ link state
+interest rates and inflation to LendingClub defaults, matched at the last
+payment date rather than at origination \cite{nigmonov2022}. Croux et al.\ match
+local economic data to LendingClub loans \cite{croux2020}. & RQ3, RQ4 \\
+Borrower composition &
+When unemployment is higher, LendingClub borrowers have higher FICO scores, and
+macro effects differ between safer and riskier borrowers \cite{baumohl2024}.
+Breeden and Leonova describe macroeconomic adverse selection: borrower quality
+not visible in the scoring variables shifts with the economy and shows up as
+vintage residuals \cite{breeden2023}. & RQ2, RQ4 \\
+Geography &
+LendingClub lends more in areas underserved by banks, and its share rises where
+the local economy is weaker \cite{jagtiani2018}. Mizzi recommends adding state
+economic data \cite{mizzi2022}. & RQ3, RQ4 \\
+Timing of default &
+Bellotti and Crook argue that MEVs act on default after application and frame
+the decision on PD over the next 12 months \cite{bellotti2009}. Breeden and
+Leonova model defaults in the first 24 months \cite{breeden2023}. & RQ5 \\
+Censoring &
+Datasets that keep only finished loans are right-censored; Turiel and Aste drop
+the most recent loans to reduce this \cite{turiel2020}. & RQ2, RQ4 \\
+Evaluation &
+Calibration is a separate quality from discrimination \cite{vancalster2019};
+resampling distorts predicted probabilities \cite{dalpozzolo2015}. & RQ3--RQ5 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent\textbf{Gap.} No study known to me tests on LendingClub data, with a
+control for the outcome-filter bias, whether MEVs known at application improve
+out-of-time default prediction, and whether the effect depends on when the
+default happens.
+
+% =====================================================================
+\section{EDA findings used in the design}
+% =====================================================================
+\begin{enumerate}[label=\textbf{E\arabic*}]
+  \item \textbf{Static training set.} A 5\% random sample (20,240 loans) of the
+        70\% partition; only 917 loans (4.5\%) were issued in 2007--2010.
+  \item \textbf{Dynamic windows.} All 35 windows use loans issued January 2015
+        to December 2016; 63.9\% of the dataset, including the 2008--2010
+        downturn, never enters a window.
+  \item \textbf{Outcome filter.} Only Fully Paid and Charged Off loans are kept.
+        Their share of issued loans falls from about 100\% (2012Q1) to 46\%
+        (2015Q1) and 6\% (2016Q4).
+  \item \textbf{Issue date predicts the label.} The observed default rate falls
+        from about 27\% to 0.5\% across Mizzi's test period; the issue-month
+        counter alone scores AUROC of about 0.43/0.57.
+  \item \textbf{True early risk was stable.} With the 740,767 running loans added
+        back, the share charged off within 12 months is 1.5--2.6\% (2012 to
+        2016Q1) and within 24 months 7.5--9.8\% (2012 to 2015Q1), while the
+        observed rate rises from 16\% to 27\% and falls.
+  \item \textbf{Defaults are early.} Median time to charge-off is 18 months
+        (IQR 13--25); 22\% occur within 12 and 74\% within 24 months, for both
+        terms. 82.5\% of Fully Paid loans were repaid early.
+  \item \textbf{MEVs at origination are stale at default.} About 19 months pass
+        between the MEV value the model sees and the charge-off.
+  \item \textbf{National MEVs are almost constant within a window;} their
+        effective sample size is the number of issue months, not loans.
+\end{enumerate}
+
+% =====================================================================
+\section{Research questions, hypotheses and designs}
+% =====================================================================
+
+% ---------------------------------------------------------------------
+\subsection*{RQ1. Can Mizzi's results be reproduced, and do class-imbalance
+handling and systematic tuning improve his neural network?}
+% ---------------------------------------------------------------------
+\begin{tabularx}{\textwidth}{@{}l Y@{}}
+\toprule
+ID & Hypothesis \\
+\midrule
+H1.1 & The replicated models reproduce Mizzi's AUROC within $\pm 0.005$: LR and RF in the static and dynamic designs (his Tables 3.7 and 4.11), and XGBoost, LightGBM and the MLP in the dynamic design (his Tables 4.15, 4.18 and 4.12). The per-window AUROCs of the static XGBoost and LightGBM models agree with his Appendix B. \\
+H1.2 & Class-imbalance handling improves the MLP's detection of defaulted loans (recall, PR-AUC) without lowering AUROC by more than a set margin. \\
+H1.3 & Optuna tuning of the MLP architecture and resampling parameters improves AUROC over Mizzi's fixed architecture. \\
+\bottomrule
+\end{tabularx}
+
+\noindent\textbf{Design.} Mizzi's data, splits and settings, with
+documented library fixes and reconstructed inputs. AUROC on the concatenated
+predictions of the 35 windows, with per-window mean and IQR.
+
+\noindent\textbf{H1.2 and H1.3.} Mizzi ran his MLP without class-imbalance
+handling, a limitation he states himself, and chose its architecture from eight
+fixed configurations, whereas his XGBoost and LightGBM were tuned with Optuna
+\cite{mizzi2022}. Steps 1 and 2 of the MLP extension address these two points:
+step 1 adds the six class-imbalance configurations (plus class weighting) to
+Mizzi's architecture; step 2 tunes the architecture and resampling parameters
+with Optuna on window 0 and reuses the winner on all 35 windows. H1.2 is judged
+on recall and PR-AUC, not AUROC, because resampling mainly shifts predicted
+probabilities. 
+
+\noindent\textbf{Results of H1.2 and H1.3.} H1.2 is not
+supported: class weighting, RU and RO raise recall at 0.5 by $+0.39$ to $+0.49$
+($q<0.05$), but PR-AUC falls in all six configurations ($-0.017$ to $-0.023$,
+$q<0.05$) and the lower 95\% bound of every AUROC difference is below $-0.005$.
+H1.3 is supported: Optuna tuning raises pooled AUROC for RU, RO and
+Borderline-SMOTE~2 ($+0.0030$ to $+0.0053$, $q<0.05$), with no significant
+loss.
+
+\noindent\textbf{Tests for H1.2 and H1.3} Both use the rerun Steps 1 and 2 (\texttt{mlp\_experiments\_gpu2026},
+one machine and software stack), seven configurations each (baseline, class
+weighting, RU, RO, SMOTE, Borderline-SMOTE~1 and~2). Every metric is computed on
+the concatenated predictions of the 35 test windows. Paired cluster bootstrap
+over the 35 windows: one matrix of window draws (1,000 resamples, seed 935)
+shared by all tests, two-sided percentile $p$ floored at $1/1{,}000$, 95\%
+percentile intervals.
+\begin{itemize}
+  \item \emph{H1.2:} each of the six Step~1 configurations with imbalance
+        handling minus the Step~1 baseline, on recall at the 0.5 threshold
+        ($p \ge 0.5$) and on PR-AUC (average precision): 12 tests, one
+        Benjamini--Hochberg family \cite{benjamini1995}. Supported if at least
+        one configuration improves both recall and PR-AUC with $q<0.05$ and the
+        lower bound of the 95\% interval of its AUROC difference (unadjusted)
+        is above $-0.005$.
+  \item \emph{H1.3:} Step~2 minus Step~1 of the same configuration, on pooled
+        AUROC: 7 tests, one Benjamini--Hochberg family. Supported if at least
+        one configuration has a gain with $q<0.05$.
+\end{itemize}
+Significant losses are reported as well.
+
+% ---------------------------------------------------------------------
+\subsection*{RQ2. What in the data limits out-of-time evaluation, and what
+supports MEVs at application?}
+% ---------------------------------------------------------------------
+\begin{tabularx}{\textwidth}{@{}l Y@{}}
+\toprule
+ID & Hypothesis \\
+\midrule
+H2.1 & Because only finished loans are kept, the label depends on issue date (vintage problem; E3--E5). \\
+H2.2 & Defaults occur early in the life of a loan (E6), so conditions at origination are relevant to default. \\
+H2.3 & The credit quality of the borrower pool at origination (FICO, grade mix, DTI, interest rate) moves with MEVs, beyond the platform's growth trend \cite{baumohl2024}. \\
+\bottomrule
+\end{tabularx}
+
+\medskip\noindent\textbf{Design.} Four populations (full, static train, static
+test, dynamic), never pooled. Charge-off month estimated from the last payment
+and LendingClub's charge-off policy \cite{lendingclub2016}. For H2.3: all issued
+loans, including those still running, since composition at origination does
+not depend on the outcome. Monthly composition series regressed on national
+MEVs with a time trend and autocorrelation-robust standard errors; the effective
+sample size is the number of months. A state-by-month version (the five state
+MEVs of RQ3, state and month fixed effects, standard errors clustered by state,
+Benjamini--Hochberg over its 15 tests) runs with the same script.
+
+\noindent\textbf{H2.3 result.}
+1,319,098 loans, 84 months (2010--2016), 15 series $\times$ 14 MEVs. After
+Benjamini--Hochberg correction, 12 of 210 associations are significant in levels,
+1 in first differences (median FICO and policy uncertainty) and none in both.
+Half of the 12 involve house-price growth. Unemployment has a negative coefficient
+on mean FICO ($-4.3$ points per percentage point), the opposite sign to Baumöhl et
+al., and it is not significant after correction; its level is almost collinear
+with the trend ($R^2 = 0.99$). State-by-month version: 1,977
+state-months, 0 of 15 coefficients significant (smallest adjusted $p$ 0.44).
+\emph{Earlier version, superseded:} with a one-month lag for every MEV the counts
+were 15, 2 and 1.
+
+% ---------------------------------------------------------------------
+\subsection*{RQ3. Do MEVs improve Mizzi's design as it stands?}
+% ---------------------------------------------------------------------
+\begin{tabularx}{\textwidth}{@{}l Y@{}}
+\toprule
+ID & Hypothesis \\
+\midrule
+H3.1 & National MEVs improve dynamic AUROC (LR, RF, MLP). \\
+H3.2 & State MEVs improve AUROC beyond state dummies; a placebo that shuffles MEVs across states within a month does not (LR, RF, MLP). \\
+H3.3 & The calibration gain from state MEVs differs between groups of states (small vs large states; weakest vs strongest 12-month unemployment improvement); the placebo gain does not (LR, RF, MLP). \\
+\bottomrule
+\end{tabularx}
+
+\medskip\noindent\textbf{Design.} Mizzi's 35 dynamic windows, the six class-imbalance configurations
+and the per-loan MEV merge, for LR, RF and the MLP alike; only the tuning
+method differs (grid search for LR and RF, Optuna for the MLP). All MEVs follow
+the publication rule: a value is used for a loan issued in month $M$ only if it
+was published by the end of $M$. 54 runs:
+\begin{itemize}
+  \item \textbf{H3.1:} Mizzi's features + the 13 national MEVs (18 runs).
+  \item \textbf{H3.2:} Mizzi's features (including the 50 state dummies) + five
+        state MEVs: state unemployment (first difference), state house prices
+        (year-on-year), the state coincident index (monthly change), state
+        economic policy uncertainty \cite{baker2022} (difference of
+        $\log(1+x)$) and Census-region CPI (year-on-year); no national MEVs
+        (18 runs). Placebo: the five values shuffled across states within each
+        issue month with one permutation (seed 935), which keeps the monthly
+        distribution and breaks the link between a state and its own economy
+        (18 runs). H3.2 is supported only if the state MEVs improve AUROC and
+        the placebo does not.
+  \item \textbf{H3.3:} no new runs; the
+        predictions of the H3.2, placebo and no-MEV runs on the 173,500 test
+        loans of the 35 windows. Metrics: $|$CITL$|$, $|$calibration slope
+        $-1|$ and Brier score \cite{vancalster2019}. For a model,
+        configuration, metric and group of loans, the \emph{gain} of a run is
+        metric(no-MEV) $-$ metric(MEV run), so a positive gain means better
+        calibration. Two groupings:
+        \begin{itemize}
+          \item \emph{Size:} the 50 states of the test period ranked by
+                number of test loans and cut into thirds of states (17 small,
+                17 medium, 16 large).
+          \item \emph{Economic conditions:} the 12-month change in the
+                loan's state unemployment rate at issue, UR($M-1$) $-$
+                UR($M-13$) for issue month $M$, from the cached FRED
+                \texttt{\{ST\}UR} levels (publication rule, current vintage;
+                DC uses \texttt{DCUR}, as in the state MEV builder). A
+                grouping variable only, not a model input. Terciles of the
+                test loans: ``strongest improvement'' (lowest third),
+                ``middle'', ``weakest improvement or worsening'' (highest
+                third). The cut-points are the empirical $1/3$ and $2/3$
+                quantiles of the loans; a loan at a cut-point goes to the
+                lower group, so tied values always share a group.
+                \emph{Fallback, fixed before the distribution was examined:}
+                terciles if every group holds at least 20\% of the test
+                loans; otherwise a median split (above the median, or at or
+                below it).
+                \emph{Input check:} the 173,500 test loans take
+                35 distinct values, from $-2.3$ to $+1.5$ percentage points,
+                and the cut-points are $-1.0$ and $-0.7$. Strongest
+                improvement ($\le -1.0$): 72,299 loans (41.7\%); middle
+                ($-0.9$ to $-0.7$): 44,120 (25.4\%); weakest improvement or
+                worsening ($\ge -0.6$): 57,081 (32.9\%). Every group holds at
+                least 20\% of the test loans, so the terciles apply and the
+                median-split fallback is not used.
+        \end{itemize}
+        \emph{Headline tests:} the difference in gain between the contrasted
+        groups, small $-$ large and weakest $-$ strongest improvement (under
+        the median split, above $-$ at or below the median), by a paired
+        cluster bootstrap over the 35 test windows (1,000 resamples, seed
+        935, two-sided), for the state-MEV and placebo runs alike. Expected
+        direction, stated in advance: a larger gain in small states and in
+        the weakest-improvement group. Benjamini--Hochberg family
+        \cite{benjamini1995}: these difference tests only, over the two
+        groupings, three models, six configurations, three metrics and both
+        runs (216 tests).
+        \emph{Support:} for each grouping and model, H3.3 is supported if at
+        least one state-MEV difference in gain (configuration $\times$
+        metric) has $q<0.05$, in either direction (the direction is reported),
+        and none of the 18 placebo differences of that grouping and model has
+        $q<0.05$.
+        \emph{Secondary, outside the family and not deciding support:}
+        within-group tests (gain of the state-MEV and placebo runs per group,
+        same bootstrap, unadjusted $p$); per-state gains, with states that
+        have fewer than 100 test defaults pooled within their Census division
+        (and, if a division falls short, with the rest of its Census region)
+        so that each unit has at least 100 defaults, a random-effects
+        meta-regression of gain on log(test loans per unit) and a forest plot
+        (descriptive). No temporal grouping, no thirds-of-loans sensitivity
+        analysis and no confusion matrices for H3.3.
+\end{itemize}
+Dropped: the window-blended MEV merge (a stopgap from before the issue dates
+were recovered, constant within each training window) and MLP step 4b (state
+covariates in place of the dummies; no LR/RF equivalent). Mizzi suggests that
+economic and geographical data on the states can be aggregated, as a
+consequence of the state feature being important (\S5.3, p.~104), not of his
+per-state segmentation failing \cite{mizzi2022}. A state MEV is constant within a state and month, so it
+can only improve ranking \emph{across} states, not within one; hence H3.3 on
+calibration by groups of states.
+
+\noindent\textbf{AUROC.} Each MEV run is compared with the no-MEV
+run of the same model and configuration. State MEVs change the pooled AUROC by
+$-0.0199$ to $+0.0065$. The largest rises (LR with SMOTE and Borderline-SMOTE~1,
+$+0.0065$ and $+0.0033$) are smaller than those of the placebo ($+0.0077$ and
+$+0.0057$), and no configuration shows a clear gain in mean per-window AUROC.
+National MEVs change it by $-0.0978$ to $+0.0073$, with large losses for the MLP
+in all configurations and for RF with the three SMOTE variants.
+
+\noindent\textbf{Tests for H3.1 and H3.2} For each model and configuration, the statistic is the pooled
+AUROC of the MEV run minus that of the no-MEV run (the same no-MEV runs as in
+H3.3), on the concatenated predictions of the 35 test windows. Paired cluster
+bootstrap over the 35 windows: one matrix of window draws (1,000 resamples,
+seed 935) shared by all tests, two-sided percentile $p$ floored at $1/1{,}000$.
+Two Benjamini--Hochberg families \cite{benjamini1995}, $q<0.05$:
+\begin{itemize}
+  \item \emph{H3.1:} the 18 national-MEV differences (three models, six
+        configurations). Supported, per model, if at least one difference is a
+        gain with $q<0.05$.
+  \item \emph{H3.2:} the 18 state-MEV and the 18 placebo differences (36 tests).
+        Supported, per model, if at least one state-MEV difference is a gain with
+        $q<0.05$ and no placebo difference is a gain with $q<0.05$.
+\end{itemize}
+Significant losses are reported as well. \emph{Secondary, outside the families
+and not deciding support (unadjusted $p$, same bootstrap):} the difference in
+mean per-window AUROC for each test above, and the direct state-MEV minus
+placebo difference in pooled AUROC per model and configuration.
+
+\noindent\textbf{Why no consistent AUROC gain (leads to RQ4).} National MEVs are almost
+constant within a window (E8), the label depends on issue date (E4), and the
+test period was a calm one (E2). The tests of 16 December 2026 agree. H3.1 is
+supported for LR by the rule, but only with SMOTE and Borderline-SMOTE~1
+($+0.0073$ and $+0.0059$ pooled AUROC, $q<0.05$); the intervals of their mean
+per-window differences include zero, and in H3.2 the placebo gains as much
+($+0.0077$ and $+0.0057$) as the state MEVs ($+0.0065$ with SMOTE). H3.2 and
+H3.3 are not supported for any model. The national-MEV losses (MLP, all six
+configurations: $-0.047$ to $-0.098$; RF with the three SMOTE variants: $-0.059$
+to $-0.077$) do not come from wrong inputs: the MLP's inputs equal the LR/RF files in all 35
+windows (at float32 precision). Each training window covers only two to six
+issue months, so a national MEV takes at most six training values and acts as
+an issue-month label. In 30 of the 35 windows at least some test loans carry a
+value that no training loan has. The pattern is
+consistent with two mechanisms, although no model was refitted to confirm them.
+The MLP
+extrapolates the standardised MEVs: in 21 of the 35 windows a test value lies
+more than five training standard deviations from the training mean, and these
+are the windows where its mean predicted PD shifts most (down to 0.001 against a
+default rate of 0.27), so pooled AUROC falls far more than the mean per-window
+AUROC ($-0.006$ to $-0.018$). For RF, SMOTE interpolates between defaults of
+different issue months: 61\% of the synthetic defaults carry an MEV vector of no
+real month, every training row between two real monthly values is a synthetic
+default, and test months whose values fall in these gaps are predicted as
+defaults. Random over- and undersampling create no gaps and lose no AUROC. The
+state MEVs and the placebo show the same pattern within windows (97\% of
+synthetic defaults off the real values; pooled AUROC $-0.011$ to $-0.020$).
+
+% ---------------------------------------------------------------------
+\subsection*{RQ4. Do MEVs improve prediction in a fully resolved temporal
+holdout?}
+% ---------------------------------------------------------------------
+\begin{tabularx}{\textwidth}{@{}l Y@{}}
+\toprule
+ID & Hypothesis \\
+\midrule
+H4.1 & Adding the issue-month counter (arm B) changes performance relative to borrower features only (arm A): a vintage effect remains after the cutoff. \\
+H4.2 & National MEVs (arm C) improve AUROC, Brier score and calibration beyond the issue-month counter (arm B). \\
+H4.3 & State MEVs (arm D) improve on national MEVs and on state dummies; the placebo does not. \\
+\bottomrule
+\end{tabularx}
+
+\medskip\noindent\textbf{Population and cutoff.}
+\begin{itemize}
+  \item 36-month loans only, issued June 2007 to November 2013.
+  \item \textbf{Rule:} a loan is kept only if it could have reached a final
+        outcome by the April 2017 snapshot: issue month $+ 36$ months (term)
+        $+ 5$ months (LendingClub charges off no later than 150 days past due
+        \cite{lendingclub2016}) $\le$ April 2017. This gives November 2013.
+  \item \textbf{Check in the raw data:} 99.99\% of 36-month loans issued up to
+        November 2013 are resolved, against 98.9\% for March 2014, 93.0\% for
+        April 2014 and 69.0\% for May 2014. The cutoff therefore removes the
+        outcome-filter bias instead of only trimming the last months, which is
+        a stricter version of the approach of Turiel and Aste \cite{turiel2020}.
+  \item 60-month loans are excluded: the same rule would end their sample in
+        November 2011.
+  \item 161,897 loans (12.48\% default, 1.74\% early default): training
+        2007--2012, 72,566 loans in 67 months; test January to November 2013,
+        89,331 loans in 11 months. Confirmed by the pipeline (Part 0).
+\end{itemize}
+
+\noindent\textbf{Arms.} A = Mizzi's borrower features; B = A + issue-month
+counter; C = A + 13 national MEVs (publication rule); D = A + the five state
+MEVs of RQ3 (arm A already holds the state dummies), plus D\_placebo with the
+same joint within-month shuffle as RQ3. Arm A, fitted with
+Mizzi's models and samplers, is the reference for all RQ4 and RQ5 comparisons;
+the ranking of the models is compared with Mizzi's descriptively, not as a
+hypothesis, because the population and test period differ \cite{mizzi2022}.
+
+\noindent\textbf{Models and tuning.} Mizzi's models (LR, RF, XGBoost, LightGBM,
+MLP) and samplers (none, RU, RO, SMOTE, Borderline-SMOTE~1 and~2), with his
+search ranges. Tuning respects time order: time-series cross-validation for
+LR/RF, and the last year of the training period as validation for Optuna and
+early stopping. The same tuning is used in every arm. The full grid is coded;
+a single model and sampler is run first as a pilot.
+
+\noindent\textbf{Samplers in the rerun.} The rerun uses no resampling,
+RU and RO only; SMOTE, Borderline-SMOTE~1 and~2 are left out, for two reasons:
+\begin{itemize}
+  \item computing time;
+  \item SMOTE builds each synthetic loan between neighbouring loans that may come
+        from different issue months, so its MEV values mix months and match no
+        month that existed.
+\end{itemize}
+The November results with the SMOTE samplers are kept as a record but are not
+part of the rerun.
+
+\noindent\textbf{Test for H4.3.}
+No resampling, pooled test set (January to November 2013), per model. The
+statistic is the pooled AUROC of D, or D\_placebo, minus that of the comparison
+arm, with the paired cluster bootstrap by issue month (see Evaluation):
+1,000 resamples, seed 935, two-sided percentile $p$ floored at $1/1{,}000$. Three
+differences per model, D$-$A, D$-$C and D\_placebo$-$A, for the five models
+give 15 tests in one Benjamini--Hochberg family \cite{benjamini1995}. Supported,
+per model, if D$-$A and D$-$C are both AUROC gains with $q<0.05$ and
+D\_placebo$-$A is not a gain with $q<0.05$. The other comparisons and metrics
+(D$-$D\_placebo, Brier score, calibration) are reported but do not decide support.
+
+\noindent\textbf{Evaluation.} AUROC, PR-AUC, Brier score, calibration-in-the-large,
+calibration slope and ECE; results per test month next to pooled ones; paired
+cluster bootstrap by issue month for B$-$A and C$-$B, and for H4.3 D$-$A
+(primary), D$-$C, D\_placebo$-$A and D$-$D\_placebo.
+
+\noindent\textbf{Final results (run 20261209T094002Z\_5b50f98, 150 fits).} No resampling, RU and RO; arms A, B, C (publication timing), D and D\_placebo.
+Arms A and B equal the November run. No resampling unless stated:
+\begin{itemize}
+  \item \emph{H4.1, not supported:} B $-$ A changes AUROC for LightGBM only ($+0.0017$);
+        counter alone AUROC 0.492.
+  \item \emph{H4.2, not supported:} C $-$ B gives no AUROC gain (RF $-0.0003$ and LightGBM
+        $-0.0031$ lose); Brier score and $|$CITL$|$ worse for all five models.
+  \item \emph{H4.3, not supported for any model:} D $-$ A is $+0.0004$ for LR ($p=0.038$,
+        $q=0.070$), $+0.0017$ for LightGBM ($q=0.056$, placebo $+0.0016$), $+0.0012$ for the MLP
+        ($q=0.234$), $+0.0003$ for XGBoost ($q=0.705$) and $-0.0004$ for RF ($q=0.005$). The rule
+        of 16 December was applied unchanged.
+  \item \emph{Reported, not deciding:} state MEVs lower $|$CITL$|$ against arm A and the placebo
+        for four of five models (Brier change at most $0.0003$). With RU and RO, D exceeds both
+        arm A and the placebo in 4 of 10 pairs (unadjusted), but never the same model with state
+        MEVs and no resampling.
+  \item \emph{H5.1, not supported:} no gain on early defaults for any model; early minus late is
+        above zero for LightGBM only, through a loss on late defaults.
+  \item \emph{H5.2, not supported:} MEVs improve only the dedicated MLP, which stays below the
+        general MLP. With RU, LightGBM and RF (arm C) meet both conditions against the counter,
+        without exceeding the dedicated models without resampling.
+\end{itemize}
+
+\noindent\textbf{Update.} The LightGBM values above are superseded: early stopping had also
+monitored the log loss. Refitted on AUROC only (run 20261219T184438Z\_ab2234a\_lgbmfix): H4.3 is met by LightGBM
+(D $-$ A $+0.0022$, $q=0.015$), but not when the models are tuned with another processor setting ($-0.0009$,
+$q=0.270$). The other outcomes do not change. The rule was not changed.
+
+\noindent\textbf{Full-grid result.} Main text uses no
+resampling (pre-specified); all samplers in the appendix. Arm A AUROC 0.659 (MLP) to 0.672
+(XGBoost). B $-$ A: no change except LightGBM ($+0.0017$); counter alone AUROC 0.492.
+C $-$ B: no AUROC gain for any model (RF and XGBoost lose); Brier and $|$CITL$|$ worse for four of
+five; across 30 model/sampler pairs AUROC falls in 17, rises in 3. H5.1: early $-$ late
+gain negative for four of five models. H5.2: dedicated model never better than the general
+model. MLP fits rerun after the phase-1 validation fix (constant columns).
+
+\noindent\textbf{Limitations to state.} The test period has only 11 issue
+months and was economically calm, so effects may be small and confidence
+intervals wide. A sensitivity split (training 2007--2011, test 2012 to November
+2013, 23 months) is prepared. Tree models cannot extrapolate the issue-month
+counter beyond the training range, so B$\approx$A is expected for them by
+construction.
+
+% ---------------------------------------------------------------------
+\subsection*{RQ5. Does the value of MEVs depend on when the default happens?}
+% ---------------------------------------------------------------------
+\begin{tabularx}{\textwidth}{@{}l Y@{}}
+\toprule
+ID & Hypothesis \\
+\midrule
+H5.1 & In the RQ4 models, the gain from MEVs (C$-$A, C$-$B) is larger for defaults within 12 months of issue than for later defaults. \\
+H5.2 & In a dedicated early-default model (target: charged off within 12 months), MEVs improve prediction beyond the issue-month counter; the dedicated model ranks early defaults better than the general RQ4 model. \\
+\bottomrule
+\end{tabularx}
+
+\medskip\noindent\textbf{Design.}
+\begin{itemize}
+  \item \textbf{Early default} = charged off within 12 months of issue, the
+        usual 12-month PD horizon \cite{bellotti2009}. The charge-off month is
+        estimated (last payment $+$ 6 months, accurate to about $\pm 1$ month);
+        the 120-day bound is used as a sensitivity check.
+  \item \textbf{H5.1} uses the RQ4 test predictions, without new models.
+        AUROC is computed for early defaulters against all non-defaulters, and
+        for late defaulters against the \emph{same} non-defaulters; the MEV gain
+        is compared between the two groups. Gains are compared, not levels,
+        because early defaulters look riskier at application.
+  \item \textbf{H5.2} trains a new model on the RQ4 population, split and arms,
+        with the 12-month target (late defaulters and repaid loans are 0). It
+        uses only information available at application. Comparison with the
+        general model is made on the same test loans and the same 12-month target.
+  \item The fully resolved sample is essential here: in censored data, late
+        defaults of recent vintages are missing, so ``early versus late'' would
+        partly mean ``recent versus old vintages''.
+\end{itemize}
+
+% =====================================================================
+\section{Cross-cutting methods}
+% =====================================================================
+\begin{itemize}
+  \item \textbf{Statistical testing:} paired cluster bootstrap by issue month (or
+        test window) for differences; primary comparisons are C$-$B in RQ4 and
+        RQ5; Benjamini--Hochberg correction for the rest \cite{benjamini1995}.
+  \item \textbf{Calibration} for every run (script already in place for all
+        existing runs); resampled models are compared only with the same sampler.
+\end{itemize}
+
+% =====================================================================
+\section{Chapters}
+% =====================================================================
+\begin{tabularx}{\textwidth}{@{}l Y@{}}
+\toprule
+Chapter & Content \\
+\midrule
+1 Introduction & Aim, RQ1--RQ5, contribution. \\
+2 Literature review & The pillars of Section 2, ending in the gap. \\
+3 Materials and methods & Data, populations, EDA (RQ2), designs of RQ1, RQ3--RQ5, evaluation. \\
+4 Results and discussion & RQ1, RQ2, RQ3 (exploratory), RQ4 and RQ5 (confirmatory); what the results say about MEVs at the application stage. \\
+5 Evaluation & Tests, decision rules and outcome of every hypothesis; comparison with published results. \\
+6 Conclusion & Objectives, contributions, limitations, future work (below). \\
+\bottomrule
+\end{tabularx}
+
+\medskip\noindent\textbf{Future work.} Survival (hazard) models with MEVs that
+change over the life of the loan \cite{bellotti2009,singer1993}; a late-default
+model using MEVs observed after origination; MEV forecasts; separate models per
+grade; training-window length and time-decay weights; LendingClub market
+penetration \cite{jagtiani2018}.
+
+% =====================================================================
+\begin{thebibliography}{99}
+\bibitem{ferreira2017} L. E. B. Ferreira, J. P. Barddal, H. M. Gomes, and F. Enembreck, ``Improving credit risk prediction in online peer-to-peer (P2P) lending using imbalanced learning techniques,'' in \emph{Proc.\ IEEE 29th Int.\ Conf.\ Tools with Artificial Intelligence (ICTAI)}, 2017, pp.~175--181.
+\bibitem{mizzi2022} B. Mizzi, ``P2P loan repayment prediction with imbalanced training sets,'' M.Sc.\ dissertation, Univ.\ of Malta, Msida, Malta, 2022.
+\bibitem{bellotti2009} T. Bellotti and J. Crook, ``Credit scoring with macroeconomic variables using survival analysis,'' \emph{J.\ Oper.\ Res.\ Soc.}, vol.~60, no.~12, pp.~1699--1707, 2009.
+\bibitem{breeden2023} J. L. Breeden and Y. Leonova, ``Macroeconomic adverse selection in machine learning models of credit risk,'' \emph{Eng.\ Proc.}, vol.~39, no.~1, Art.\ no.~95, 2023.
+\bibitem{baumohl2024} E. Baumöhl, Š. Lyócsa, and P. Vašaničová, ``Macroeconomic environment and the future performance of loans: Evidence from three peer-to-peer platforms,'' \emph{Int.\ Rev.\ Financ.\ Anal.}, vol.~95, Art.\ no.~103416, 2024.
+\bibitem{nigmonov2022} A. Nigmonov, S. Shams, and K. Alam, ``Macroeconomic determinants of loan defaults: Evidence from the U.S. peer-to-peer lending market,'' \emph{Res.\ Int.\ Bus.\ Finance}, vol.~59, Art.\ no.~101516, 2022.
+\bibitem{croux2020} C. Croux, J. Jagtiani, T. Korivi, and M. Vulanovic, ``Important factors determining Fintech loan default: Evidence from a LendingClub consumer platform,'' \emph{J.\ Econ.\ Behav.\ Organ.}, vol.~173, pp.~270--296, 2020.
+\bibitem{jagtiani2018} J. Jagtiani and C. Lemieux, ``Do fintech lenders penetrate areas that are underserved by traditional banks?,'' \emph{J.\ Econ.\ Bus.}, vol.~100, pp.~43--54, 2018.
+\bibitem{turiel2020} J. D. Turiel and T. Aste, ``Peer-to-peer loan acceptance and default prediction with artificial intelligence,'' \emph{R.\ Soc.\ Open Sci.}, vol.~7, no.~6, Art.\ no.~191649, 2020.
+\bibitem{singer1993} J. D. Singer and J. B. Willett, ``It's about time: Using discrete-time survival analysis to study duration and the timing of events,'' \emph{J.\ Educ.\ Statist.}, vol.~18, no.~2, pp.~155--195, 1993.
+\bibitem{vancalster2019} B. Van Calster, D. J. McLernon, M. van Smeden, L. Wynants, and E. W. Steyerberg, ``Calibration: the Achilles heel of predictive analytics,'' \emph{BMC Med.}, vol.~17, Art.\ no.~230, 2019.
+\bibitem{dalpozzolo2015} A. Dal Pozzolo, O. Caelen, R. A. Johnson, and G. Bontempi, ``Calibrating probability with undersampling for unbalanced classification,'' in \emph{Proc.\ IEEE Symp.\ Series Comput.\ Intell.\ (SSCI)}, 2015, pp.~159--166.
+\bibitem{benjamini1995} Y. Benjamini and Y. Hochberg, ``Controlling the false discovery rate: A practical and powerful approach to multiple testing,'' \emph{J.\ R.\ Statist.\ Soc.\ B}, vol.~57, no.~1, pp.~289--300, 1995.
+\bibitem{baker2022} S. R. Baker, S. J. Davis, and J. A. Levy, ``State-level economic policy uncertainty,'' \emph{J.\ Monetary Econ.}, vol.~132, pp.~81--99, 2022.
+\bibitem{kerr1998} N. L. Kerr, ``HARKing: Hypothesizing after the results are known,'' \emph{Pers.\ Soc.\ Psychol.\ Rev.}, vol.~2, no.~3, pp.~196--217, 1998.
+\bibitem{lendingclub2016} LendingClub Corporation, ``Form 10-Q, quarterly report for the period ended September 30, 2016,'' U.S.\ Securities and Exchange Commission, 2016.
+\end{thebibliography}
+
+\end{document}

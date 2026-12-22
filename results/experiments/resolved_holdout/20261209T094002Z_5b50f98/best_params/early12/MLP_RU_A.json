@@ -1,0 +1,30 @@
+{
+  "model": "MLP",
+  "sampler": "RU",
+  "arm": "A",
+  "target": "early12",
+  "best_params": {
+    "epochs": 11,
+    "layer_1": 120,
+    "layer_2": 60,
+    "learning_rate": 0.001,
+    "batch_size": 32
+  },
+  "info": {
+    "best_val_auroc": 0.6023201787786915,
+    "epochs_run_phase1": 31,
+    "phase1_constant_cols_zeroed": 14,
+    "fit_seconds": 28.152921199798584
+  },
+  "n_features": 133,
+  "added_features": [],
+  "test_auroc": 0.6874777519602879,
+  "n_train": 72566,
+  "n_test": 89331,
+  "model_files": [
+    "models/early12/MLP_RU_A.keras",
+    "models/early12/MLP_RU_A_scaler.joblib"
+  ],
+  "finished_utc": "2026-12-17T10:21:38.699775+00:00",
+  "n_jobs": 16
+}

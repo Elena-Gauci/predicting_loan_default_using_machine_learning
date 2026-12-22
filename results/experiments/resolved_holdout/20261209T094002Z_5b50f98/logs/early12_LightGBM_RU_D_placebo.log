@@ -1,0 +1,3 @@
+10:20:27 fit early12 LightGBM RU arm D_placebo: train (72566, 138), test (89331, 138), positives train 1,398 (0.0193), test 1,424 (0.0159)
+10:20:27 Optuna LightGBM/RU: 100 trials; tuning block 29096 rows (after resampling 1082), validation block 43470 rows
+10:20:34 done in 7s; best params {'objective': 'binary', 'boosting_type': 'gbdt', 'learning_rate': 0.13559816900113508, 'num_leaves': 61, 'max_depth': 3, 'min_child_weight': 3.8809098311651065, 'subsample': 0.37001574454746167, 'colsample_bytree': 0.3019385757011964, 'min_child_samples': 11, 'n_estimators': 36}; test AUROC 0.6893

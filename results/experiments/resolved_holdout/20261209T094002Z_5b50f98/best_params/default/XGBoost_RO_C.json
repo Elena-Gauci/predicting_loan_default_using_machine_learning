@@ -1,0 +1,49 @@
+{
+  "model": "XGBoost",
+  "sampler": "RO",
+  "arm": "C",
+  "target": "default",
+  "best_params": {
+    "objective": "binary:logistic",
+    "learning_rate": 0.05737456748480302,
+    "gamma": 3,
+    "max_depth": 3,
+    "min_child_weight": 2,
+    "subsample": 0.5175840765622939,
+    "colsample_bytree": 0.6712104860614356,
+    "colsample_bylevel": 0.5624706966373532,
+    "colsample_bynode": 0.6681222077903016,
+    "n_estimators": 209
+  },
+  "info": {
+    "best_val_auroc": 0.6439235421318574,
+    "n_trials": 100,
+    "n_pruned": 82,
+    "model_seed": 8091,
+    "fit_seconds": 54.775917291641235
+  },
+  "n_features": 146,
+  "added_features": [
+    "UNRATE",
+    "CPIAUCSL",
+    "CSUSHPISA",
+    "UMCSENT",
+    "FEDFUNDS",
+    "GDPC1",
+    "INDPRO",
+    "USEPUINDXM",
+    "TB3MS",
+    "NFCI",
+    "SP500",
+    "VIX",
+    "RUSSELL2000"
+  ],
+  "test_auroc": 0.6699499164639601,
+  "n_train": 72566,
+  "n_test": 89331,
+  "model_files": [
+    "models/default/XGBoost_RO_C.joblib"
+  ],
+  "finished_utc": "2026-12-17T11:58:51.332696+00:00",
+  "n_jobs": 16
+}

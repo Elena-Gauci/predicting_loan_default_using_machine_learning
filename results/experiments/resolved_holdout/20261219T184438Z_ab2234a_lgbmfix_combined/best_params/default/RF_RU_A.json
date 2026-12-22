@@ -1,0 +1,33 @@
+{
+  "model": "RF",
+  "sampler": "RU",
+  "arm": "A",
+  "target": "default",
+  "best_params": {
+    "clf__max_depth": 5,
+    "clf__max_features": null,
+    "clf__n_estimators": 100,
+    "clf__random_state": 935,
+    "smt__sampling_strategy": 0.8
+  },
+  "info": {
+    "best_cv_score": 0.648509994905083,
+    "n_candidates": 81,
+    "n_convergence_warnings": 0,
+    "pipeline_steps": [
+      "smt",
+      "clf"
+    ],
+    "fit_seconds": 48.845542907714844
+  },
+  "n_features": 133,
+  "added_features": [],
+  "test_auroc": 0.6605423822395988,
+  "n_train": 72566,
+  "n_test": 89331,
+  "model_files": [
+    "models/default/RF_RU_A.joblib"
+  ],
+  "finished_utc": "2026-12-17T10:11:30.292005+00:00",
+  "n_jobs": 16
+}

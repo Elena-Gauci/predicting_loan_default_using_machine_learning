@@ -1,0 +1,621 @@
+{
+  "run_id": "20261219T184438Z_ab2234a_lgbmfix",
+  "git_commit": "ab2234a004632f5436b3495b759f9bb751e2eb9e",
+  "config": {
+    "inputs": {
+      "source_csv": "dissertation/data/mev_issue_d_recovery/intermediate/p2p_lendingclub_filtered_sorted_by_issue_d_and_then_id_70_percent_with_ids.csv",
+      "source_csv_30": "dissertation/data/mev_issue_d_recovery/intermediate/p2p_lendingclub_filtered_sorted_by_issue_d_and_then_id_30_percent_with_ids.csv",
+      "chargeoff_dates_csv": "results/experiments/short_term_analysis/03_chargeoff_date/chargeoff_dates.csv",
+      "mev_transformed_csv": "experiments/Short term analysis/data/derived/mev_transformed_monthly.csv",
+      "mev_raw_csv": "experiments/Short term analysis/data/derived/mev_raw_monthly.csv",
+      "mev_issue_month_csv": "dissertation/data/national_mev/derived/national_mev_by_issue_month.csv",
+      "state_mev_csv": "dissertation/data/state_mev/derived/state_mev_by_issue_month.csv"
+    },
+    "data_dir": "experiments/resolved_holdout/data",
+    "output_root": "results/experiments/resolved_holdout",
+    "population": {
+      "term_months": 36,
+      "chargeoff_lag_months": 5,
+      "expected_snapshot_month": "2017-04",
+      "expected_cutoff_month": "2013-11",
+      "min_resolved_share_up_to_cutoff": 0.999,
+      "raw_check_issue_range": [
+        "2007-06",
+        "2016-12"
+      ],
+      "min_defaults_per_month": 100,
+      "early_default_months": 12
+    },
+    "split": {
+      "primary": {
+        "train_start": null,
+        "train_end": "2012-12",
+        "test_start": "2013-01",
+        "test_end": "cutoff"
+      },
+      "sensitivity": {
+        "train_start": null,
+        "train_end": "2011-12",
+        "test_start": "2012-01",
+        "test_end": "cutoff"
+      },
+      "active": "primary"
+    },
+    "composition": {
+      "issue_range": [
+        "2007-06",
+        "2016-12"
+      ],
+      "regression_window": [
+        "2010-01",
+        "2016-12"
+      ],
+      "regression_window_reason": "Monthly volume before 2010 is too small for stable composition means, and the US sample of Baumohl et al. (2024) also starts in 2010.",
+      "min_loans_per_month": 100,
+      "mev_lag_months": 1,
+      "spline_df": 3,
+      "hac_lags": 6,
+      "level_series": [
+        "UNRATE"
+      ]
+    },
+    "issue_month_ordinal": {
+      "origin": "2007-01"
+    },
+    "mev": {
+      "timing": "publication",
+      "lag_months": 1,
+      "source": "cached",
+      "live_fetch_start": "2006-09-01",
+      "live_fetch_end": "2014-03-31"
+    },
+    "state_mev": {
+      "enabled": true,
+      "series": [
+        "ur_diff",
+        "sthpi_yoy",
+        "phci_pct",
+        "epu_s_dlog",
+        "cpi_region_yoy"
+      ],
+      "placebo_seed": 935
+    },
+    "seed": 935,
+    "sampler_seed": 7013,
+    "samplers": {
+      "sampling_strategy_grid": [
+        0.8,
+        0.9,
+        1.0
+      ],
+      "boosting_sampling_strategy": 1.0,
+      "k_neighbors": 5
+    },
+    "lr_rf": {
+      "cv_method": "TimeSeriesSplit",
+      "cv_n_splits": 3,
+      "scoring": "roc_auc",
+      "n_jobs": 1,
+      "scaler": true,
+      "scaler_models": [
+        "LR"
+      ],
+      "lr_max_iter": 1000
+    },
+    "boosting": {
+      "n_trials": 100,
+      "pruner": "MedianPruner",
+      "validation_months": 12,
+      "max_boost_rounds": 1000,
+      "early_stopping_rounds": 50
+    },
+    "mlp": {
+      "hidden_layers": [
+        120,
+        60
+      ],
+      "learning_rate": 0.001,
+      "batch_size": 32,
+      "max_epochs": 300,
+      "patience": 20,
+      "validation_months": 12
+    },
+    "threshold": 0.5,
+    "bootstrap": {
+      "n_resamples": 1000,
+      "seed": 935,
+      "ci": 0.95
+    },
+    "ece_bins": 10,
+    "run_grid": {
+      "pilot": {
+        "models": [
+          "LR"
+        ],
+        "samplers": [
+          "none"
+        ],
+        "arms": [
+          "A",
+          "B",
+          "C"
+        ],
+        "targets": [
+          "default",
+          "early12"
+        ]
+      },
+      "full": {
+        "models": [
+          "LR",
+          "RF",
+          "XGBoost",
+          "LightGBM",
+          "MLP"
+        ],
+        "samplers": [
+          "none",
+          "RU",
+          "RO",
+          "SM",
+          "SM_BL_1",
+          "SM_BL_2"
+        ],
+        "arms": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "D_placebo"
+        ],
+        "targets": [
+          "default",
+          "early12"
+        ]
+      }
+    }
+  },
+  "seeds": {
+    "seed": 935,
+    "sampler_seed": 7013,
+    "bootstrap_seed": 935,
+    "state_placebo_seed": 935
+  },
+  "package_versions": {
+    "sklearn": "1.3.0",
+    "pandas": "2.0.3",
+    "numpy": "1.24.3",
+    "fredapi": null,
+    "yfinance": null,
+    "yaml": "6.0.3",
+    "python": "3.11.18 (main, Nov 11 2026, 00:16:37) [Clang 23.1.3 ]"
+  },
+  "row_counts": {
+    "train": 72566,
+    "test": 89331
+  },
+  "input_files": {
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/dissertation/data/mev_issue_d_recovery/intermediate/p2p_lendingclub_filtered_sorted_by_issue_d_and_then_id_70_percent_with_ids.csv": "d8181f6775a52a7eb56ec05026c5c2785ee8ff851ea2a390012668eea3fcbb66",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/experiments/resolved_holdout/data/population_targets.csv": "39da6390fc9d1c4abed506899a8e5d6ce9121b975879ed9365256024aace8edf",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/dissertation/data/national_mev/derived/national_mev_by_issue_month.csv": "b922fe5a5e23bf7c723582b27c88da5fd7c771e725a55a0158e11a34742a1a42",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/dissertation/data/state_mev/derived/state_mev_by_issue_month.csv": "8ec95511bc852cef395dbf5d118b8761452756e1e7833fffe27a3dcb1642a7c0"
+  },
+  "output_files": {
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/config.yaml": "7e1d11ab3eb634aa617e08c4b4b5d450a1ac665d6316f86ff117e95fd3c96d8d",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/run_info.json": "16e8ba73c3c62a7d3c54fb2259926f5d5d402b7c2106c917acb437c2d428480d",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/best_params/default/LightGBM_none_A.json": "64f1020b3265fe95cd22d95e5f3b1239b1bf8d04c4d5e2c1721b20fdfd6466da",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/best_params/default/LightGBM_none_B.json": "44866a01ffd6dad5ecaecb16a2e3268694d351f652cd652967a9a5e6a7e18b72",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/best_params/default/LightGBM_none_C.json": "a1e316a38b5253d2a07570e94cca681071e6b991c5b0337543fee27570adfcc3",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/best_params/default/LightGBM_none_D.json": "172ae3718ac5eb9936b4c3bb1f84d03e5836d4ff87f06ee767797c83a7192f29",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/best_params/default/LightGBM_none_D_placebo.json": "add39807bf2d3fe135698eac6a133307d0a1bc0610e127f11c6c1dcd30f9e268",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/best_params/default/LightGBM_RO_A.json": "f83c0f12c7bc97f678a4edaaadaa49e540c9b851afac02730d7892521435ab82",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/best_params/default/LightGBM_RO_B.json": "89400e946035b97414923fa837f003697eb6fcbe4e552ddab46ac625cdf230a0",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/best_params/default/LightGBM_RO_C.json": "670771a3aa9e5a9ee02b9e4d0d852cfba8e62c05fc5c47f9f9cdab8a98f2c3f9",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/best_params/default/LightGBM_RO_D.json": "6d165a53e19580b397a75e43dec3a2f761154005ddc1d59b54312405647aed26",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/best_params/default/LightGBM_RO_D_placebo.json": "dba745606c4a6877580e218e138b7e977828a74e727d6ef63dbd70561406913e",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/best_params/default/LightGBM_RU_A.json": "1e82950cee4d5064382dbc24800aa87e60a1f556db26c58b50fd258319b4b843",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/best_params/default/LightGBM_RU_B.json": "87553474bbbe4ab12910de8f197e69e64ffadb21d4e1b38ae6865e1cc132717b",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/best_params/default/LightGBM_RU_C.json": "3f46dbe39d02112f324d8640d65eee363e7e5326653f45f4c8415bc688fa3ad4",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/best_params/default/LightGBM_RU_D.json": "96bbd213d458b3e535d4c3942f275c5b5d76aea43e2e959fdc9a279111410616",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/best_params/default/LightGBM_RU_D_placebo.json": "81d830dd935d4935d6d1cfdcee217c91280fd09c28c55a127adf84b291b09392",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/best_params/early12/LightGBM_none_A.json": "8dfb393d3eb259c9bf5d0b39eda494a8233ebd22559cd21cd05a6c0d6ce4e671",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/best_params/early12/LightGBM_none_B.json": "4b1cde27d8493d731160e382d6c1ce17c0476574d6b7fba96d76c4137abd798c",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/best_params/early12/LightGBM_none_C.json": "ebcf66ed56d88eddc6cb3ef3007337aa279060a9fa13248974cd4ce44745e81d",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/best_params/early12/LightGBM_none_D.json": "de0d503e4b3ec42d2fe3296500513a486e3abbe5d4fc804a96f9bb25eea3c797",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/best_params/early12/LightGBM_none_D_placebo.json": "55f45bca22be9d3c89b3b57050f8cb00fe69159744e98c02c032b3b0b0dd201f",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/best_params/early12/LightGBM_RO_A.json": "f565a9b5a4eeb7ef7e298c765995585b51a5fe5265f396b218d807490311095a",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/best_params/early12/LightGBM_RO_B.json": "1250150d6e9b8590236baaae5feed7d8b52cb90095691367ad6cf1ccf8fe5e45",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/best_params/early12/LightGBM_RO_C.json": "a37fd614c2eca493016f6467eca60c384b4d058f9dc4af1a666d45c75652127b",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/best_params/early12/LightGBM_RO_D.json": "a88d0ac3b22c221380a19c25c86f678eb6f4bfa0457935f2b08d69bce2d7bf58",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/best_params/early12/LightGBM_RO_D_placebo.json": "9944e1170fb35057f8c8adec2da2bc0fc8be8246f10136f0a04e8d79d0cfd337",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/best_params/early12/LightGBM_RU_A.json": "b16221f16d1240c36f9e4536c7a6d4443a5636db8976ba800eb1c1a122219947",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/best_params/early12/LightGBM_RU_B.json": "06c6852b793084dd842c84ba4d5f398086cef20244b0ff56d1f7d7c3317620e8",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/best_params/early12/LightGBM_RU_C.json": "f0ede7a51e4b728c5022d1e6516159b805c4bf21f5ff95c36ce5217fb45d4c18",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/best_params/early12/LightGBM_RU_D.json": "d9f4e8adb36d7f681ceef527b3b84278ab38a65c079b664490004a2d0d708d73",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/best_params/early12/LightGBM_RU_D_placebo.json": "23609d3630a935e6cdc3b8b6954522b0d5c5314ef62b90f1f62ded76166a2b8f",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/logs/default_LightGBM_none_A.log": "3a73047931e63859e80319e7ee9a3173d2f2f45e9fb8c1556a85b3ce28eed2a2",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/logs/default_LightGBM_none_B.log": "4f1858357d49ffcfbc8243ae1227d67f694db0e7e480eb03337eb334adc79848",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/logs/default_LightGBM_none_C.log": "83a45b2a57084f7890a18ae9e45cf3781604f4def53fc82d8cdf0ff631e2dfdb",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/logs/default_LightGBM_none_D.log": "96dbb32cbfe8d160597a06cf52d02fd36b2d51a4b9a51301193c986c00088991",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/logs/default_LightGBM_none_D_placebo.log": "609052c0a8fe709a49b33d2e02a52161201adcfa9af78f290166342afd4d9301",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/logs/default_LightGBM_RO_A.log": "db07655bb167969fc19d24d5d2b2c91564508873fcf22b456deff3afa0a85492",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/logs/default_LightGBM_RO_B.log": "df797c2f03887bc9cab450942eeb57971ad83d883682282dbca39a161460f7a3",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/logs/default_LightGBM_RO_C.log": "c76f271c08e28dfcef12d10fd118fe3e9f6813d56d938c681a86bb3b6683c920",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/logs/default_LightGBM_RO_D.log": "140f600ac35a5a0711a24bef6b3310a86b7244a58d1dfa9035c1a38ba57e4e55",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/logs/default_LightGBM_RO_D_placebo.log": "5ad57c83857b056e6a002bda7bfb31c1421eb01021f424863919abbcd2baa9e8",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/logs/default_LightGBM_RU_A.log": "ffecaea2b353e92580a9c6170ca2cf35329f765b72a9d23e6f1c5dad6d114ea3",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/logs/default_LightGBM_RU_B.log": "bccdce8500337eef0c119cf308e2d64b3cb54f4a0e01f0722014497b6b25ab58",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/logs/default_LightGBM_RU_C.log": "d0757984ec7b7ff95e48ea01831d33750e3ec834130a71566a6de68a007d6c6e",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/logs/default_LightGBM_RU_D.log": "a16fc0b6edfe6f0b8808dca6c8e16373266657ce254ce295dadf482f9c7aca26",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/logs/default_LightGBM_RU_D_placebo.log": "e8e8679638160c815b31d5d61b10b35dbcd0b94b66732eb0b059bb89fea18880",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/logs/early12_LightGBM_none_A.log": "faa23c117f2a316c2eb7516101b62d123c3fec21add245e91341f8d6419186b5",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/logs/early12_LightGBM_none_B.log": "3f49b7f5cc553b2b97aa8700ed50d42859984e21aeb64d5a6156fc31c29a2a05",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/logs/early12_LightGBM_none_C.log": "21209eb3237bbf3972b3b4ec4df1c7abd9368d9b19ff975f4dcdcdb57d1a1313",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/logs/early12_LightGBM_none_D.log": "4a5d343126168711579d8bc1e6eed4c2a98f5a082fb1efcedc00c05cf2204ca9",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/logs/early12_LightGBM_none_D_placebo.log": "46ed2933a7905465e7fd999886f4985a04ed84d84606fe1048ffe2bdf848e240",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/logs/early12_LightGBM_RO_A.log": "9638a731ba8ad5a6a55d72d19959a6e7597714b373b2fead5389abb1fb0877e3",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/logs/early12_LightGBM_RO_B.log": "f9c825f68047dee2bcb11cb78e359dc7401d4a0a502b657e6de0ad1561a19d93",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/logs/early12_LightGBM_RO_C.log": "75a0a9f703a5263cbb1cebd7a065640d5490dd56aff3560ecfd17d02680197e5",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/logs/early12_LightGBM_RO_D.log": "ea0c33b83f57c9a3c8c8a393c194085e20316db40a5e0a8e0b13ac300597a3d5",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/logs/early12_LightGBM_RO_D_placebo.log": "5e31522994d1f0ef47e033415d93c8cf2c720808714de8fb770244c9bfb7a14e",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/logs/early12_LightGBM_RU_A.log": "cd19f8c44c848fa6667937132c8afb8b39d7dc53f0826791448214b72bf5ce33",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/logs/early12_LightGBM_RU_B.log": "417a42b949816d39a890b05c8b9d20ca473fb0ceabc2b682b85caf60976a3458",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/logs/early12_LightGBM_RU_C.log": "2df23fcc2bceff2465680cf4a3ff1d7a0ec14655ed8c674d368d2b35dbfd041b",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/logs/early12_LightGBM_RU_D.log": "2c52f76faa1274567ca84d09cd23b8f14f99e1571c312e147c898328776066f4",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/logs/early12_LightGBM_RU_D_placebo.log": "368e205d1d4d7c32a2c19b5d7f68dcc0c0679b4e2dc1b45028ac269e88d072fc",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/rq4/comparisons.csv": "3dadb2bf6a9640a0e49ad692017d12fdf9f3f28ee9e5bedae569a3efacbf3743",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/rq4/default_rate_by_issue_month.csv": "e380ddea8a20d208eb9af5992f1e072b6512d4aade7f50919bfab3d619a889cd",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/rq4/model_free.csv": "68c4d979a823333f7b464902d256869429903ebc0d5fa4310b9e5eff913419e4",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/rq4/per_month.csv": "b92b6c2ed457ccc4e10604c0e92d9ec209ed38a4620c87c7e0f1a7dc3af6c342",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/rq4/per_month_auroc_citl.png": "9106fc59526f78fda9e08c10dbde377dd4c7b75bd338fab184f96dc79ed980bb",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/rq4/per_month_auroc_citl__LightGBM_none.png": "039b5e39275bfa76551abe37eced031bffa75be5ccf5118374e36f04d883b897",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/rq4/per_month_auroc_citl__LightGBM_RO.png": "9106fc59526f78fda9e08c10dbde377dd4c7b75bd338fab184f96dc79ed980bb",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/rq4/per_month_auroc_citl__LightGBM_RU.png": "65ebac5f64204425c0a7ebc3ee980b93c4b72f29bde59215bc55bce558b00783",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/rq4/README.md": "5dd54622604f735d38cda676b35670d0b5353d31b4479b1d6d4fb9da9035bc99",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/rq4/reliability_bins.csv": "8add0f7b0ba742519d844b2908e5e2cadd9761a7e1fbd460682c391e18354d92",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/rq4/reliability_by_arm.png": "b9d7269866402a1fbece3028d59d9e21baa3195da3a85bbc2197b2b3e3944164",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/rq4/reliability_by_arm__LightGBM_none.png": "7eb5e269afac6c4d84a272960ac99f9a7ced9e7d4ff573d92eef93fdc745905c",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/rq4/reliability_by_arm__LightGBM_RO.png": "b9d7269866402a1fbece3028d59d9e21baa3195da3a85bbc2197b2b3e3944164",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/rq4/reliability_by_arm__LightGBM_RU.png": "57dc9cef0c39b7431fbde14aab856f058fbe615dba1251d7434c4d504babf03e",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/rq4/summary.csv": "f3b58b3af89fc42242874546565c1a954017b8b13bc28ac95950afa816a92ed4",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/rq5/dedicated_vs_general.csv": "ad5b88ef3214d49eb24ebe73dbded769df0ebcb639049fb2dcf32b42be525acc",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/rq5/early_late_auroc.csv": "9d7a460ded1981520dccd5587e319c52c5c6180a10b64c201c0c6509f97f302d",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/rq5/early_late_gains.csv": "c93967ec2afae410e4490832cfa3a83cb4cc9041e6275d5fac78310258ec7943",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/rq5/early_late_groups.csv": "b297b17d7543273d7ac866c8d06507c5a743777a21170a07fa63ebe4801d1f95",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/rq5/early_model_comparisons.csv": "e293a9e4ecf0ed8ff88786500b8e1dbf77a9391b3ada60c15841946c89ce0903",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/rq5/early_model_per_month.csv": "1bf8b30d9f5e6e185d6c08ea7f837b2220c28e63d0256b710e5a0afc09786002",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/rq5/early_model_per_month.png": "906d350bd63613861e3434283a268d8572ab1b76f881bbef9978940b1d40a6f9",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/rq5/early_model_per_month__LightGBM_none.png": "8d656ada864f36b7f12ad0d006ef2c41e2c64c56fffec90c49585364c72466d1",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/rq5/early_model_per_month__LightGBM_RO.png": "906d350bd63613861e3434283a268d8572ab1b76f881bbef9978940b1d40a6f9",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/rq5/early_model_per_month__LightGBM_RU.png": "b44a5b756a5f9a4615fcef6df2a279a1004a3ee2a9d430308abb6acde23d953a",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/rq5/early_model_reliability_bins.csv": "bfba213266ceace93fa521de39bde70e477480a08a3f0259ad28e1dff886d35a",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/rq5/early_model_reliability_by_arm.png": "b19333317b0c8d5f3476fbf6b29b745a28d9269fb8b39e1278df9120e69620b5",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/rq5/early_model_reliability_by_arm__LightGBM_none.png": "97dbca3c689a4ced98a1eacb840398440c3fe4fe579d1eb2597e4094880fb9df",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/rq5/early_model_reliability_by_arm__LightGBM_RO.png": "b19333317b0c8d5f3476fbf6b29b745a28d9269fb8b39e1278df9120e69620b5",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/rq5/early_model_reliability_by_arm__LightGBM_RU.png": "1f2ebcb78e9b18c5f9081004ce80763900a99056f74d0ebf3ea5f102500f7972",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/rq5/early_model_summary.csv": "961695185fe320c27c92f9910dbf089767ef8c54130eb66af3f74e1c245baf9e",
+    "/sessions/rcw-014uhiruxfardygmj6qfiw59/mnt/p2p-loan-dissertation/results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix/rq5/README.md": "f9902872310283dc7172161b9422ad7585a47932f0e7fee84ba393e12604e1d1"
+  },
+  "wall_clock_seconds": 1340.5067970752716,
+  "deviations": [
+    "Temporal tuning: LR/RF use TimeSeriesSplit(3) instead of Bernard's 5-fold StratifiedKFold; XGBoost/LightGBM/MLP validate on the last 12 months of the training period instead of the preceding test window.",
+    "Optuna TPESampler(seed=935): Bernard's create_study() was unseeded (CONTEXT.md 16.5).",
+    "LightGBM min_child_samples searched over the documented range 10-100 (Table 4.16), not the max_depth range 3-7 used by Bernard's code (CONTEXT.md 16.5).",
+    "XGBoost/LightGBM: number of boosting rounds chosen by early stopping on the validation block (cap and patience in config.yaml) and reused for the refit; Bernard used the library default (100 rounds) and did not refit.",
+    "XGBoost/LightGBM Optuna objective is the probability AUROC (sklearn roc_auc_score) on the validation block, not Bernard's 21-threshold trapezoid AUROC.",
+    "Samplers use random_state = sampler_seed (7013, Bernard's sampling_technique_seed in the boosting files) for every model; Bernard's LR/RF scripts used random_state=1.",
+    "MLP: refit on the whole training period for the early-stopping epoch count (Bernard predicted with the early-stopped model trained on the training window only).",
+    "Feature matrices are float32 (memory), as Exp01.",
+    "Kept as Bernard (not changed): LightGBM subsample has no effect (subsample_freq left at 0); scale_pos_weight, reg_alpha and reg_lambda are not searched.",
+    "StandardScaler inside the pipeline for LR (scaler -> sampler -> classifier, fitted on the training folds only). Deviation from the project's no-scaler convention, adopted after the unscaled LR pilot (run 20261114T142126Z_e4245f2) failed to converge and left the MEV coefficients at ~0. The replication LR (CONTEXT.md Sections 6, 12) remains unscaled.",
+    "LR max_iter raised to 1000 (sklearn default 100) for this design only, because convergence warnings remained with the scaler. The replication LR keeps the default (CONTEXT.md 12: raising it there is not a fix for the replication gap)."
+  ],
+  "extra": {
+    "git_head_at_finalize": "ab2234a004632f5436b3495b759f9bb751e2eb9e",
+    "uncommitted_at_finalize": [
+      "M experiments/resolved_holdout/models.py"
+    ],
+    "git_head_at_prep": "5b50f9843dc68a89a8f7e6ef6f97a5c49ef9785d",
+    "package_versions_full": {
+      "scikit-learn": "1.3.0",
+      "imbalanced-learn": "0.11.0",
+      "xgboost": null,
+      "lightgbm": "4.0.0",
+      "optuna": "2.10.1",
+      "tensorflow": null,
+      "statsmodels": "0.15.0",
+      "scipy": "1.15.2",
+      "pandas": "2.0.3",
+      "numpy": "1.24.3",
+      "matplotlib": "3.7.2",
+      "pyyaml": "6.0.3",
+      "joblib": "1.5.3"
+    },
+    "input_sha256_at_prep": {
+      "source_csv": "d8181f6775a52a7eb56ec05026c5c2785ee8ff851ea2a390012668eea3fcbb66",
+      "population_table": "39da6390fc9d1c4abed506899a8e5d6ce9121b975879ed9365256024aace8edf",
+      "mev_table": "b922fe5a5e23bf7c723582b27c88da5fd7c771e725a55a0158e11a34742a1a42",
+      "state_mev_table": "8ec95511bc852cef395dbf5d118b8761452756e1e7833fffe27a3dcb1642a7c0"
+    },
+    "inputs_not_present_at_finalize": [],
+    "fits": [
+      {
+        "model": "LightGBM",
+        "sampler": "RO",
+        "arm": "A",
+        "target": "default",
+        "test_auroc": 0.6707227053373386,
+        "fit_seconds": 60.95773887634277
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "RO",
+        "arm": "B",
+        "target": "default",
+        "test_auroc": 0.6701212163028389,
+        "fit_seconds": 61.31310033798218
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "RO",
+        "arm": "C",
+        "target": "default",
+        "test_auroc": 0.6702563539709299,
+        "fit_seconds": 57.06529760360718
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "RO",
+        "arm": "D",
+        "target": "default",
+        "test_auroc": 0.6691375530884998,
+        "fit_seconds": 58.41795086860657
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "RO",
+        "arm": "D_placebo",
+        "target": "default",
+        "test_auroc": 0.6677746005656449,
+        "fit_seconds": 53.78118348121643
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "RU",
+        "arm": "A",
+        "target": "default",
+        "test_auroc": 0.6671073031091769,
+        "fit_seconds": 31.755983591079712
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "RU",
+        "arm": "B",
+        "target": "default",
+        "test_auroc": 0.6663131601862688,
+        "fit_seconds": 39.45456385612488
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "RU",
+        "arm": "C",
+        "target": "default",
+        "test_auroc": 0.666193615481405,
+        "fit_seconds": 41.867167711257935
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "RU",
+        "arm": "D",
+        "target": "default",
+        "test_auroc": 0.6692838891818838,
+        "fit_seconds": 37.57095956802368
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "RU",
+        "arm": "D_placebo",
+        "target": "default",
+        "test_auroc": 0.6661220228895467,
+        "fit_seconds": 31.8647301197052
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "none",
+        "arm": "A",
+        "target": "default",
+        "test_auroc": 0.6681095035983042,
+        "fit_seconds": 62.144906520843506
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "none",
+        "arm": "B",
+        "target": "default",
+        "test_auroc": 0.6690288120795858,
+        "fit_seconds": 46.171406984329224
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "none",
+        "arm": "C",
+        "target": "default",
+        "test_auroc": 0.6673833302982264,
+        "fit_seconds": 47.376280069351196
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "none",
+        "arm": "D",
+        "target": "default",
+        "test_auroc": 0.6702869201030646,
+        "fit_seconds": 44.87378144264221
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "none",
+        "arm": "D_placebo",
+        "target": "default",
+        "test_auroc": 0.6669466644250965,
+        "fit_seconds": 41.64719009399414
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "RO",
+        "arm": "A",
+        "target": "early12",
+        "test_auroc": 0.6790068607682047,
+        "fit_seconds": 50.204949378967285
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "RO",
+        "arm": "B",
+        "target": "early12",
+        "test_auroc": 0.6825894462265599,
+        "fit_seconds": 68.54597783088684
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "RO",
+        "arm": "C",
+        "target": "early12",
+        "test_auroc": 0.6989452024630728,
+        "fit_seconds": 68.76868653297424
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "RO",
+        "arm": "D",
+        "target": "early12",
+        "test_auroc": 0.6871327196144342,
+        "fit_seconds": 53.3029305934906
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "RO",
+        "arm": "D_placebo",
+        "target": "early12",
+        "test_auroc": 0.6857475494722909,
+        "fit_seconds": 58.99439215660095
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "RU",
+        "arm": "A",
+        "target": "early12",
+        "test_auroc": 0.6570692151613752,
+        "fit_seconds": 25.470325469970703
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "RU",
+        "arm": "B",
+        "target": "early12",
+        "test_auroc": 0.6687602844259696,
+        "fit_seconds": 39.565303802490234
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "RU",
+        "arm": "C",
+        "target": "early12",
+        "test_auroc": 0.6919671667184537,
+        "fit_seconds": 21.52408504486084
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "RU",
+        "arm": "D",
+        "target": "early12",
+        "test_auroc": 0.690911427334531,
+        "fit_seconds": 29.391409397125244
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "RU",
+        "arm": "D_placebo",
+        "target": "early12",
+        "test_auroc": 0.6822243946392275,
+        "fit_seconds": 24.238368272781372
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "none",
+        "arm": "A",
+        "target": "early12",
+        "test_auroc": 0.7000344537057358,
+        "fit_seconds": 30.12202525138855
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "none",
+        "arm": "B",
+        "target": "early12",
+        "test_auroc": 0.6916153760811828,
+        "fit_seconds": 41.56688165664673
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "none",
+        "arm": "C",
+        "target": "early12",
+        "test_auroc": 0.689371747152858,
+        "fit_seconds": 33.22173070907593
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "none",
+        "arm": "D",
+        "target": "early12",
+        "test_auroc": 0.7044564093718554,
+        "fit_seconds": 43.24242925643921
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "none",
+        "arm": "D_placebo",
+        "target": "early12",
+        "test_auroc": 0.6937424364653504,
+        "fit_seconds": 36.085060596466064
+      }
+    ],
+    "mev_source": "cached",
+    "mev_table": "dissertation/data/national_mev/derived/national_mev_by_issue_month.csv",
+    "state_mev": "enabled",
+    "evaluation_outputs": [
+      "rq4/summary.csv",
+      "rq4/comparisons.csv",
+      "rq4/per_month.csv",
+      "rq4/model_free.csv",
+      "rq4/default_rate_by_issue_month.csv",
+      "rq4/reliability_bins.csv",
+      "rq4/README.md",
+      "rq4/per_month_auroc_citl.png",
+      "rq4/per_month_auroc_citl__LightGBM_RO.png",
+      "rq4/per_month_auroc_citl__LightGBM_RU.png",
+      "rq4/per_month_auroc_citl__LightGBM_none.png",
+      "rq4/reliability_by_arm.png",
+      "rq4/reliability_by_arm__LightGBM_RO.png",
+      "rq4/reliability_by_arm__LightGBM_RU.png",
+      "rq4/reliability_by_arm__LightGBM_none.png",
+      "rq5/early_late_auroc.csv",
+      "rq5/early_late_gains.csv",
+      "rq5/early_late_groups.csv",
+      "rq5/early_model_summary.csv",
+      "rq5/early_model_comparisons.csv",
+      "rq5/early_model_per_month.csv",
+      "rq5/dedicated_vs_general.csv",
+      "rq5/early_model_reliability_bins.csv",
+      "rq5/early_model_per_month.png",
+      "rq5/early_model_per_month__LightGBM_RO.png",
+      "rq5/early_model_per_month__LightGBM_RU.png",
+      "rq5/early_model_per_month__LightGBM_none.png",
+      "rq5/early_model_reliability_by_arm.png",
+      "rq5/early_model_reliability_by_arm__LightGBM_RO.png",
+      "rq5/early_model_reliability_by_arm__LightGBM_RU.png",
+      "rq5/early_model_reliability_by_arm__LightGBM_none.png",
+      "rq5/README.md"
+    ]
+  }
+}

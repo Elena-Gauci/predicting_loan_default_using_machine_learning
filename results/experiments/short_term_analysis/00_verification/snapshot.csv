@@ -1,0 +1,12 @@
+source,max_last_pymnt_d,max_last_credit_pull_d,max_issue_d,file_mtime
+"p2p_lendingclub_clean.csv (578,331 terminal loans)",2017-04,2017-04,2016-12,
+"raw LoanStats 2007-2016 issues, all statuses",2017-04,2017-04,2016-12,
+file date: LoanStats3a_securev1.csv,,,,2017-05-01 08:55
+file date: LoanStats3b_securev1.csv,,,,2017-05-01 08:55
+file date: LoanStats3c_securev1.csv,,,,2017-05-01 08:57
+file date: LoanStats3d_securev1.csv,,,,2017-05-01 09:00
+file date: LoanStats_securev1_2016Q1.csv,,,,2017-05-01 09:04
+file date: LoanStats_securev1_2016Q2.csv,,,,2017-05-01 09:05
+file date: LoanStats_securev1_2016Q3.csv,,,,2017-05-01 09:06
+file date: LoanStats_securev1_2016Q4.csv,,,,2017-05-01 09:07
+file date: p2p_lendingclub_clean.csv,,,,2017-05-05 23:54

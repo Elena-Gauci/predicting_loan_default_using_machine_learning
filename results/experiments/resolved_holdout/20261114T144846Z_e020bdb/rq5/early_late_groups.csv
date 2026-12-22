@@ -1,0 +1,4 @@
+bound,n_early,n_late,n_non_defaulters,n_flag_capped_primary_in_test,n_flag_timing_inconsistent_in_test,n_flagged_among_early
+primary,1424,9647,78260,12,7,0
+120day,1793,9278,78260,12,7,0
+150day,1424,9647,78260,12,7,0

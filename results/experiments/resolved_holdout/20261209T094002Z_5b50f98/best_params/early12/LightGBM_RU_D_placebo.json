@@ -1,0 +1,41 @@
+{
+  "model": "LightGBM",
+  "sampler": "RU",
+  "arm": "D_placebo",
+  "target": "early12",
+  "best_params": {
+    "objective": "binary",
+    "boosting_type": "gbdt",
+    "learning_rate": 0.13559816900113508,
+    "num_leaves": 61,
+    "max_depth": 3,
+    "min_child_weight": 3.8809098311651065,
+    "subsample": 0.37001574454746167,
+    "colsample_bytree": 0.3019385757011964,
+    "min_child_samples": 11,
+    "n_estimators": 36
+  },
+  "info": {
+    "best_val_auroc": 0.6310219836661346,
+    "n_trials": 100,
+    "n_pruned": 80,
+    "model_seed": 8091,
+    "fit_seconds": 6.799375772476196
+  },
+  "n_features": 138,
+  "added_features": [
+    "state_ur_diff",
+    "state_sthpi_yoy",
+    "state_phci_pct",
+    "state_epu_s_dlog",
+    "state_cpi_region_yoy"
+  ],
+  "test_auroc": 0.6893031976272677,
+  "n_train": 72566,
+  "n_test": 89331,
+  "model_files": [
+    "models/early12/LightGBM_RU_D_placebo.joblib"
+  ],
+  "finished_utc": "2026-12-17T10:20:34.303564+00:00",
+  "n_jobs": 16
+}

@@ -1,0 +1,39 @@
+{
+  "model": "LR",
+  "sampler": "none",
+  "arm": "C",
+  "target": "default",
+  "best_params": {
+    "clf__C": 1000,
+    "clf__solver": "liblinear"
+  },
+  "info": {
+    "best_cv_score": 0.6188206114667733,
+    "n_candidates": 28,
+    "n_convergence_warnings": 49,
+    "fit_seconds": 245.96467351913452
+  },
+  "n_features": 146,
+  "added_features": [
+    "UNRATE",
+    "CPIAUCSL",
+    "CSUSHPISA",
+    "UMCSENT",
+    "FEDFUNDS",
+    "GDPC1",
+    "INDPRO",
+    "USEPUINDXM",
+    "TB3MS",
+    "NFCI",
+    "SP500",
+    "VIX",
+    "RUSSELL2000"
+  ],
+  "test_auroc": 0.6412449493399512,
+  "n_train": 72566,
+  "n_test": 89331,
+  "model_files": [
+    "models\\default\\LR_none_C.joblib"
+  ],
+  "finished_utc": "2026-11-14T14:33:07.240918+00:00"
+}

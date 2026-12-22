@@ -1,0 +1,41 @@
+{
+  "model": "XGBoost",
+  "sampler": "none",
+  "arm": "D_placebo",
+  "target": "early12",
+  "best_params": {
+    "objective": "binary:logistic",
+    "learning_rate": 0.08739269758209196,
+    "gamma": 5,
+    "max_depth": 6,
+    "min_child_weight": 4,
+    "subsample": 0.5425197745592456,
+    "colsample_bytree": 0.4690441724704777,
+    "colsample_bylevel": 0.6229645885485617,
+    "colsample_bynode": 0.4332602774037502,
+    "n_estimators": 76
+  },
+  "info": {
+    "best_val_auroc": 0.6423820736524244,
+    "n_trials": 100,
+    "n_pruned": 81,
+    "model_seed": 8091,
+    "fit_seconds": 28.27901315689087
+  },
+  "n_features": 138,
+  "added_features": [
+    "state_ur_diff",
+    "state_sthpi_yoy",
+    "state_phci_pct",
+    "state_epu_s_dlog",
+    "state_cpi_region_yoy"
+  ],
+  "test_auroc": 0.6976762453757629,
+  "n_train": 72566,
+  "n_test": 89331,
+  "model_files": [
+    "models/early12/XGBoost_none_D_placebo.joblib"
+  ],
+  "finished_utc": "2026-12-16T19:19:04.825237+00:00",
+  "n_jobs": 16
+}

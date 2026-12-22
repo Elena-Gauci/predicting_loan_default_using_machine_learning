@@ -1,0 +1,4 @@
+10:26:29 fit early12 MLP RU arm D_placebo: train (72566, 138), test (89331, 138), positives train 1,398 (0.0193), test 1,424 (0.0159)
+10:26:31 MLP/RU: 14 column(s) constant in the tuning block, set to 0 in the validation block
+10:27:03 MLP/RU: early stopping chose 21 epochs (validation AUROC 0.5996)
+10:27:08 done in 36s; best params {'epochs': 21, 'layer_1': 120, 'layer_2': 60, 'learning_rate': 0.001, 'batch_size': 32}; test AUROC 0.6833

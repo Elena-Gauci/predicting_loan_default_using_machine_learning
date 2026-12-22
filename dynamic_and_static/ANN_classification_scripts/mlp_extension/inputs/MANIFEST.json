@@ -1,0 +1,965 @@
+{
+  "created": "2026-09-23T11:34:38",
+  "fred_series": [
+    "AKUR",
+    "ALUR",
+    "ARUR",
+    "AZUR",
+    "CAUR",
+    "COUR",
+    "CTUR",
+    "DCUR",
+    "DEUR",
+    "FLUR",
+    "GAUR",
+    "HIUR",
+    "IAUR",
+    "IDUR",
+    "ILUR",
+    "INUR",
+    "KSUR",
+    "KYUR",
+    "LAUR",
+    "MAUR",
+    "MDUR",
+    "MEUR",
+    "MIUR",
+    "MNUR",
+    "MOUR",
+    "MSUR",
+    "MTUR",
+    "NCUR",
+    "NDUR",
+    "NEUR",
+    "NHUR",
+    "NJUR",
+    "NMUR",
+    "NVUR",
+    "NYUR",
+    "OHUR",
+    "OKUR",
+    "ORUR",
+    "PAUR",
+    "RIUR",
+    "SCUR",
+    "SDUR",
+    "TNUR",
+    "TXUR",
+    "UTUR",
+    "VAUR",
+    "VTUR",
+    "WAUR",
+    "WIUR",
+    "WVUR",
+    "WYUR",
+    "AKSTHPI",
+    "ALSTHPI",
+    "ARSTHPI",
+    "AZSTHPI",
+    "CASTHPI",
+    "COSTHPI",
+    "CTSTHPI",
+    "DCSTHPI",
+    "DESTHPI",
+    "FLSTHPI",
+    "GASTHPI",
+    "HISTHPI",
+    "IASTHPI",
+    "IDSTHPI",
+    "ILSTHPI",
+    "INSTHPI",
+    "KSSTHPI",
+    "KYSTHPI",
+    "LASTHPI",
+    "MASTHPI",
+    "MDSTHPI",
+    "MESTHPI",
+    "MISTHPI",
+    "MNSTHPI",
+    "MOSTHPI",
+    "MSSTHPI",
+    "MTSTHPI",
+    "NCSTHPI",
+    "NDSTHPI",
+    "NESTHPI",
+    "NHSTHPI",
+    "NJSTHPI",
+    "NMSTHPI",
+    "NVSTHPI",
+    "NYSTHPI",
+    "OHSTHPI",
+    "OKSTHPI",
+    "ORSTHPI",
+    "PASTHPI",
+    "RISTHPI",
+    "SCSTHPI",
+    "SDSTHPI",
+    "TNSTHPI",
+    "TXSTHPI",
+    "UTSTHPI",
+    "VASTHPI",
+    "VTSTHPI",
+    "WASTHPI",
+    "WISTHPI",
+    "WVSTHPI",
+    "WYSTHPI"
+  ],
+  "transforms": {
+    "state_ur_diff_lag1": "UR diff, value from issue_month-1",
+    "state_sthpi_pct_pub": "STHPI q/q pct_change, latest quarter published by issue month (quarter end + 2 months)"
+  },
+  "issue_months": [
+    "2015-01",
+    "2015-02",
+    "2015-03",
+    "2015-04",
+    "2015-05",
+    "2015-06",
+    "2015-07",
+    "2015-08",
+    "2015-09",
+    "2015-10",
+    "2015-11",
+    "2015-12",
+    "2016-01",
+    "2016-02",
+    "2016-03",
+    "2016-04",
+    "2016-05",
+    "2016-06",
+    "2016-07",
+    "2016-08",
+    "2016-09",
+    "2016-10",
+    "2016-11",
+    "2016-12"
+  ],
+  "alignment_checks": [
+    {
+      "file": "train_0",
+      "rows": 20240,
+      "aligned": true,
+      "issue_months": [
+        "2015-01",
+        "2015-02",
+        "2015-03"
+      ]
+    },
+    {
+      "file": "train_1",
+      "rows": 20240,
+      "aligned": true,
+      "issue_months": [
+        "2015-01",
+        "2015-02",
+        "2015-03"
+      ]
+    },
+    {
+      "file": "train_2",
+      "rows": 20240,
+      "aligned": true,
+      "issue_months": [
+        "2015-02",
+        "2015-03",
+        "2015-04"
+      ]
+    },
+    {
+      "file": "train_3",
+      "rows": 20240,
+      "aligned": true,
+      "issue_months": [
+        "2015-02",
+        "2015-03",
+        "2015-04"
+      ]
+    },
+    {
+      "file": "train_4",
+      "rows": 20240,
+      "aligned": true,
+      "issue_months": [
+        "2015-03",
+        "2015-04"
+      ]
+    },
+    {
+      "file": "train_5",
+      "rows": 20240,
+      "aligned": true,
+      "issue_months": [
+        "2015-03",
+        "2015-04",
+        "2015-05"
+      ]
+    },
+    {
+      "file": "train_6",
+      "rows": 20240,
+      "aligned": true,
+      "issue_months": [
+        "2015-04",
+        "2015-05"
+      ]
+    },
+    {
+      "file": "train_7",
+      "rows": 20240,
+      "aligned": true,
+      "issue_months": [
+        "2015-04",
+        "2015-05"
+      ]
+    },
+    {
+      "file": "train_8",
+      "rows": 20240,
+      "aligned": true,
+      "issue_months": [
+        "2015-04",
+        "2015-05",
+        "2015-06"
+      ]
+    },
+    {
+      "file": "train_9",
+      "rows": 20240,
+      "aligned": true,
+      "issue_months": [
+        "2015-05",
+        "2015-06"
+      ]
+    },
+    {
+      "file": "train_10",
+      "rows": 20240,
+      "aligned": true,
+      "issue_months": [
+        "2015-05",
+        "2015-06",
+        "2015-07"
+      ]
+    },
+    {
+      "file": "train_11",
+      "rows": 20240,
+      "aligned": true,
+      "issue_months": [
+        "2015-05",
+        "2015-06",
+        "2015-07"
+      ]
+    },
+    {
+      "file": "train_12",
+      "rows": 20240,
+      "aligned": true,
+      "issue_months": [
+        "2015-06",
+        "2015-07"
+      ]
+    },
+    {
+      "file": "train_13",
+      "rows": 20240,
+      "aligned": true,
+      "issue_months": [
+        "2015-06",
+        "2015-07",
+        "2015-08"
+      ]
+    },
+    {
+      "file": "train_14",
+      "rows": 20240,
+      "aligned": true,
+      "issue_months": [
+        "2015-07",
+        "2015-08"
+      ]
+    },
+    {
+      "file": "train_15",
+      "rows": 20240,
+      "aligned": true,
+      "issue_months": [
+        "2015-07",
+        "2015-08",
+        "2015-09"
+      ]
+    },
+    {
+      "file": "train_16",
+      "rows": 20240,
+      "aligned": true,
+      "issue_months": [
+        "2015-07",
+        "2015-08",
+        "2015-09"
+      ]
+    },
+    {
+      "file": "train_17",
+      "rows": 20240,
+      "aligned": true,
+      "issue_months": [
+        "2015-08",
+        "2015-09",
+        "2015-10"
+      ]
+    },
+    {
+      "file": "train_18",
+      "rows": 20240,
+      "aligned": true,
+      "issue_months": [
+        "2015-08",
+        "2015-09",
+        "2015-10"
+      ]
+    },
+    {
+      "file": "train_19",
+      "rows": 20240,
+      "aligned": true,
+      "issue_months": [
+        "2015-09",
+        "2015-10"
+      ]
+    },
+    {
+      "file": "train_20",
+      "rows": 20240,
+      "aligned": true,
+      "issue_months": [
+        "2015-09",
+        "2015-10",
+        "2015-11"
+      ]
+    },
+    {
+      "file": "train_21",
+      "rows": 20240,
+      "aligned": true,
+      "issue_months": [
+        "2015-10",
+        "2015-11"
+      ]
+    },
+    {
+      "file": "train_22",
+      "rows": 20240,
+      "aligned": true,
+      "issue_months": [
+        "2015-10",
+        "2015-11",
+        "2015-12"
+      ]
+    },
+    {
+      "file": "train_23",
+      "rows": 20240,
+      "aligned": true,
+      "issue_months": [
+        "2015-10",
+        "2015-11",
+        "2015-12"
+      ]
+    },
+    {
+      "file": "train_24",
+      "rows": 20240,
+      "aligned": true,
+      "issue_months": [
+        "2015-11",
+        "2015-12",
+        "2016-01"
+      ]
+    },
+    {
+      "file": "train_25",
+      "rows": 20240,
+      "aligned": true,
+      "issue_months": [
+        "2015-11",
+        "2015-12",
+        "2016-01"
+      ]
+    },
+    {
+      "file": "train_26",
+      "rows": 20240,
+      "aligned": true,
+      "issue_months": [
+        "2015-12",
+        "2016-01",
+        "2016-02"
+      ]
+    },
+    {
+      "file": "train_27",
+      "rows": 20240,
+      "aligned": true,
+      "issue_months": [
+        "2015-12",
+        "2016-01",
+        "2016-02",
+        "2016-03"
+      ]
+    },
+    {
+      "file": "train_28",
+      "rows": 20240,
+      "aligned": true,
+      "issue_months": [
+        "2016-01",
+        "2016-02",
+        "2016-03"
+      ]
+    },
+    {
+      "file": "train_29",
+      "rows": 20240,
+      "aligned": true,
+      "issue_months": [
+        "2016-01",
+        "2016-02",
+        "2016-03"
+      ]
+    },
+    {
+      "file": "train_30",
+      "rows": 20240,
+      "aligned": true,
+      "issue_months": [
+        "2016-02",
+        "2016-03",
+        "2016-04"
+      ]
+    },
+    {
+      "file": "train_31",
+      "rows": 20240,
+      "aligned": true,
+      "issue_months": [
+        "2016-03",
+        "2016-04",
+        "2016-05"
+      ]
+    },
+    {
+      "file": "train_32",
+      "rows": 20240,
+      "aligned": true,
+      "issue_months": [
+        "2016-03",
+        "2016-04",
+        "2016-05",
+        "2016-06"
+      ]
+    },
+    {
+      "file": "train_33",
+      "rows": 20240,
+      "aligned": true,
+      "issue_months": [
+        "2016-03",
+        "2016-04",
+        "2016-05",
+        "2016-06",
+        "2016-07",
+        "2016-08"
+      ]
+    },
+    {
+      "file": "train_34",
+      "rows": 20240,
+      "aligned": true,
+      "issue_months": [
+        "2016-04",
+        "2016-05",
+        "2016-06",
+        "2016-07",
+        "2016-08",
+        "2016-09"
+      ]
+    },
+    {
+      "file": "test_0",
+      "rows": 5000,
+      "aligned": true,
+      "issue_months": [
+        "2015-03",
+        "2015-04"
+      ]
+    },
+    {
+      "file": "test_1",
+      "rows": 5000,
+      "aligned": true,
+      "issue_months": [
+        "2015-04"
+      ]
+    },
+    {
+      "file": "test_2",
+      "rows": 5000,
+      "aligned": true,
+      "issue_months": [
+        "2015-04"
+      ]
+    },
+    {
+      "file": "test_3",
+      "rows": 5000,
+      "aligned": true,
+      "issue_months": [
+        "2015-04",
+        "2015-05"
+      ]
+    },
+    {
+      "file": "test_4",
+      "rows": 5000,
+      "aligned": true,
+      "issue_months": [
+        "2015-05"
+      ]
+    },
+    {
+      "file": "test_5",
+      "rows": 5000,
+      "aligned": true,
+      "issue_months": [
+        "2015-05"
+      ]
+    },
+    {
+      "file": "test_6",
+      "rows": 5000,
+      "aligned": true,
+      "issue_months": [
+        "2015-05",
+        "2015-06"
+      ]
+    },
+    {
+      "file": "test_7",
+      "rows": 5000,
+      "aligned": true,
+      "issue_months": [
+        "2015-06"
+      ]
+    },
+    {
+      "file": "test_8",
+      "rows": 5000,
+      "aligned": true,
+      "issue_months": [
+        "2015-06",
+        "2015-07"
+      ]
+    },
+    {
+      "file": "test_9",
+      "rows": 5000,
+      "aligned": true,
+      "issue_months": [
+        "2015-07"
+      ]
+    },
+    {
+      "file": "test_10",
+      "rows": 5000,
+      "aligned": true,
+      "issue_months": [
+        "2015-07"
+      ]
+    },
+    {
+      "file": "test_11",
+      "rows": 5000,
+      "aligned": true,
+      "issue_months": [
+        "2015-07",
+        "2015-08"
+      ]
+    },
+    {
+      "file": "test_12",
+      "rows": 5000,
+      "aligned": true,
+      "issue_months": [
+        "2015-08"
+      ]
+    },
+    {
+      "file": "test_13",
+      "rows": 5000,
+      "aligned": true,
+      "issue_months": [
+        "2015-08",
+        "2015-09"
+      ]
+    },
+    {
+      "file": "test_14",
+      "rows": 5000,
+      "aligned": true,
+      "issue_months": [
+        "2015-09"
+      ]
+    },
+    {
+      "file": "test_15",
+      "rows": 5000,
+      "aligned": true,
+      "issue_months": [
+        "2015-09",
+        "2015-10"
+      ]
+    },
+    {
+      "file": "test_16",
+      "rows": 5000,
+      "aligned": true,
+      "issue_months": [
+        "2015-10"
+      ]
+    },
+    {
+      "file": "test_17",
+      "rows": 5000,
+      "aligned": true,
+      "issue_months": [
+        "2015-10"
+      ]
+    },
+    {
+      "file": "test_18",
+      "rows": 5000,
+      "aligned": true,
+      "issue_months": [
+        "2015-10",
+        "2015-11"
+      ]
+    },
+    {
+      "file": "test_19",
+      "rows": 5000,
+      "aligned": true,
+      "issue_months": [
+        "2015-11"
+      ]
+    },
+    {
+      "file": "test_20",
+      "rows": 5000,
+      "aligned": true,
+      "issue_months": [
+        "2015-11",
+        "2015-12"
+      ]
+    },
+    {
+      "file": "test_21",
+      "rows": 5000,
+      "aligned": true,
+      "issue_months": [
+        "2015-12"
+      ]
+    },
+    {
+      "file": "test_22",
+      "rows": 5000,
+      "aligned": true,
+      "issue_months": [
+        "2015-12",
+        "2016-01"
+      ]
+    },
+    {
+      "file": "test_23",
+      "rows": 5000,
+      "aligned": true,
+      "issue_months": [
+        "2016-01"
+      ]
+    },
+    {
+      "file": "test_24",
+      "rows": 5000,
+      "aligned": true,
+      "issue_months": [
+        "2016-01",
+        "2016-02"
+      ]
+    },
+    {
+      "file": "test_25",
+      "rows": 5000,
+      "aligned": true,
+      "issue_months": [
+        "2016-02",
+        "2016-03"
+      ]
+    },
+    {
+      "file": "test_26",
+      "rows": 5000,
+      "aligned": true,
+      "issue_months": [
+        "2016-03"
+      ]
+    },
+    {
+      "file": "test_27",
+      "rows": 5000,
+      "aligned": true,
+      "issue_months": [
+        "2016-03"
+      ]
+    },
+    {
+      "file": "test_28",
+      "rows": 5000,
+      "aligned": true,
+      "issue_months": [
+        "2016-03",
+        "2016-04"
+      ]
+    },
+    {
+      "file": "test_29",
+      "rows": 5000,
+      "aligned": true,
+      "issue_months": [
+        "2016-04",
+        "2016-05"
+      ]
+    },
+    {
+      "file": "test_30",
+      "rows": 5000,
+      "aligned": true,
+      "issue_months": [
+        "2016-05",
+        "2016-06"
+      ]
+    },
+    {
+      "file": "test_31",
+      "rows": 5000,
+      "aligned": true,
+      "issue_months": [
+        "2016-06",
+        "2016-07",
+        "2016-08"
+      ]
+    },
+    {
+      "file": "test_32",
+      "rows": 5000,
+      "aligned": true,
+      "issue_months": [
+        "2016-08",
+        "2016-09"
+      ]
+    },
+    {
+      "file": "test_33",
+      "rows": 5000,
+      "aligned": true,
+      "issue_months": [
+        "2016-09",
+        "2016-10",
+        "2016-11"
+      ]
+    },
+    {
+      "file": "test_34",
+      "rows": 3500,
+      "aligned": true,
+      "issue_months": [
+        "2016-11",
+        "2016-12"
+      ]
+    },
+    {
+      "file": "validation_1",
+      "rows": 5000,
+      "source": "test_0"
+    },
+    {
+      "file": "validation_2",
+      "rows": 5000,
+      "source": "test_1"
+    },
+    {
+      "file": "validation_3",
+      "rows": 5000,
+      "source": "test_2"
+    },
+    {
+      "file": "validation_4",
+      "rows": 5000,
+      "source": "test_3"
+    },
+    {
+      "file": "validation_5",
+      "rows": 5000,
+      "source": "test_4"
+    },
+    {
+      "file": "validation_6",
+      "rows": 5000,
+      "source": "test_5"
+    },
+    {
+      "file": "validation_7",
+      "rows": 5000,
+      "source": "test_6"
+    },
+    {
+      "file": "validation_8",
+      "rows": 5000,
+      "source": "test_7"
+    },
+    {
+      "file": "validation_9",
+      "rows": 5000,
+      "source": "test_8"
+    },
+    {
+      "file": "validation_10",
+      "rows": 5000,
+      "source": "test_9"
+    },
+    {
+      "file": "validation_11",
+      "rows": 5000,
+      "source": "test_10"
+    },
+    {
+      "file": "validation_12",
+      "rows": 5000,
+      "source": "test_11"
+    },
+    {
+      "file": "validation_13",
+      "rows": 5000,
+      "source": "test_12"
+    },
+    {
+      "file": "validation_14",
+      "rows": 5000,
+      "source": "test_13"
+    },
+    {
+      "file": "validation_15",
+      "rows": 5000,
+      "source": "test_14"
+    },
+    {
+      "file": "validation_16",
+      "rows": 5000,
+      "source": "test_15"
+    },
+    {
+      "file": "validation_17",
+      "rows": 5000,
+      "source": "test_16"
+    },
+    {
+      "file": "validation_18",
+      "rows": 5000,
+      "source": "test_17"
+    },
+    {
+      "file": "validation_19",
+      "rows": 5000,
+      "source": "test_18"
+    },
+    {
+      "file": "validation_20",
+      "rows": 5000,
+      "source": "test_19"
+    },
+    {
+      "file": "validation_21",
+      "rows": 5000,
+      "source": "test_20"
+    },
+    {
+      "file": "validation_22",
+      "rows": 5000,
+      "source": "test_21"
+    },
+    {
+      "file": "validation_23",
+      "rows": 5000,
+      "source": "test_22"
+    },
+    {
+      "file": "validation_24",
+      "rows": 5000,
+      "source": "test_23"
+    },
+    {
+      "file": "validation_25",
+      "rows": 5000,
+      "source": "test_24"
+    },
+    {
+      "file": "validation_26",
+      "rows": 5000,
+      "source": "test_25"
+    },
+    {
+      "file": "validation_27",
+      "rows": 5000,
+      "source": "test_26"
+    },
+    {
+      "file": "validation_28",
+      "rows": 5000,
+      "source": "test_27"
+    },
+    {
+      "file": "validation_29",
+      "rows": 5000,
+      "source": "test_28"
+    },
+    {
+      "file": "validation_30",
+      "rows": 5000,
+      "source": "test_29"
+    },
+    {
+      "file": "validation_31",
+      "rows": 5000,
+      "source": "test_30"
+    },
+    {
+      "file": "validation_32",
+      "rows": 5000,
+      "source": "test_31"
+    },
+    {
+      "file": "validation_33",
+      "rows": 5000,
+      "source": "test_32"
+    },
+    {
+      "file": "validation_34",
+      "rows": 5000,
+      "source": "test_33"
+    },
+    {
+      "file": "validation_0",
+      "rows": 5000,
+      "source": "70% partition tail"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+2026-11-07 16:20:51 [INFO] SNAPSHOT_MONTH = 2017-04
+2026-11-07 16:21:11 [INFO] Flags:
+  population loan_status      n  no_payment  flag_timing_inconsistent  flag_capped_primary  flag_capped_min  flag_capped_max  flag_last_pymnt_after_maturity  flag_chargeoff_after_maturity  flag_last_pymnt_before_issue  flag_impossible  n_prepaid
+        full Charged Off 117324        1132                      3761                 9298             3761             9298                             113                           2193                             0                0        NaN
+        full  Fully Paid 461007           0                         0                    0                0                0                           19329                              0                             0                0   380196.0
+static_train Charged Off   3881          17                        50                  125               50              125                               5                             96                             0                0        NaN
+static_train  Fully Paid  16359           0                         0                    0                0                0                             953                              0                             0                0    12333.0
+ static_test Charged Off  41016         725                      2610                 6645             2610             6645                               0                              0                             0                0        NaN
+ static_test  Fully Paid 132484           0                         0                    0                0                0                               0                              0                             0                0   132484.0
+     dynamic Charged Off  47556         750                      2826                 7135             2826             7135                               0                              0                             0                0        NaN
+     dynamic  Fully Paid 151184           0                         0                    0                0                0                               0                              0                             0                0   151184.0
+2026-11-07 16:21:11 [INFO] mob_at_chargeoff (primary), all / by term:
+  population  group_type group      n  median  p25  p75  p10  p90  n_capped
+        full         all   all 117324    18.0 13.0 25.0 10.0 32.0      9298
+        full term_months    36  71705    18.0 13.0 24.0 10.0 31.0      5676
+        full term_months    60  45619    18.0 13.0 26.0 10.0 33.2      3622
+static_train         all   all   3881    22.0 15.0 28.0 11.0 34.0       125
+static_train term_months    36   2418    21.0 15.0 27.0 11.0 33.0        58
+static_train term_months    60   1463    23.0 16.0 29.0 12.0 37.0        67
+ static_test         all   all  41016    14.0 11.0 18.0  9.0 21.0      6645
+ static_test term_months    36  24963    14.0 11.0 17.0  8.0 21.0      4272
+ static_test term_months    60  16053    14.0 11.0 18.0  9.0 21.0      2373
+     dynamic         all   all  47556    14.0 11.0 18.0  9.0 22.0      7135
+     dynamic term_months    36  28782    14.0 11.0 18.0  9.0 22.0      4578
+     dynamic term_months    60  18774    15.0 11.0 18.0  9.0 22.0      2557
+2026-11-07 16:21:11 [INFO] Part 3 done.

@@ -1,0 +1,6 @@
+hypothesis,model,gain_vs_A,gain_vs_C,placebo_gain_vs_A,supported
+H4.3,LR,False,False,False,False
+H4.3,RF,False,False,False,False
+H4.3,XGBoost,False,False,False,False
+H4.3,LightGBM,False,True,False,False
+H4.3,MLP,False,True,False,False

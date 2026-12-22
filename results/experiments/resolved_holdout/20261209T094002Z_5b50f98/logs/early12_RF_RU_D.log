@@ -1,0 +1,3 @@
+10:14:57 fit early12 RF RU arm D: train (72566, 138), test (89331, 138), positives train 1,398 (0.0193), test 1,424 (0.0159)
+10:14:57 GridSearchCV RF/RU: 81 candidates x 3 TimeSeriesSplit folds
+10:15:08 done in 10s; best params {'clf__max_depth': 10, 'clf__max_features': 'sqrt', 'clf__n_estimators': 100, 'clf__random_state': 935, 'smt__sampling_strategy': 1.0}; test AUROC 0.6763

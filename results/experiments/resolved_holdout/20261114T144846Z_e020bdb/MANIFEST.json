@@ -1,0 +1,337 @@
+{
+  "run_id": "20261114T144846Z_e020bdb",
+  "git_commit": "2e79c5ec2653d339fcf72a1e81487e5ae035918d",
+  "config": {
+    "inputs": {
+      "source_csv": "dissertation/data/mev_issue_d_recovery/intermediate/p2p_lendingclub_filtered_sorted_by_issue_d_and_then_id_70_percent_with_ids.csv",
+      "source_csv_30": "dissertation/data/mev_issue_d_recovery/intermediate/p2p_lendingclub_filtered_sorted_by_issue_d_and_then_id_30_percent_with_ids.csv",
+      "chargeoff_dates_csv": "results/experiments/short_term_analysis/03_chargeoff_date/chargeoff_dates.csv",
+      "mev_transformed_csv": "experiments/Short term analysis/data/derived/mev_transformed_monthly.csv",
+      "mev_raw_csv": "experiments/Short term analysis/data/derived/mev_raw_monthly.csv"
+    },
+    "data_dir": "experiments/resolved_holdout/data",
+    "output_root": "results/experiments/resolved_holdout",
+    "population": {
+      "term_months": 36,
+      "chargeoff_lag_months": 5,
+      "expected_snapshot_month": "2017-04",
+      "expected_cutoff_month": "2013-11",
+      "min_resolved_share_up_to_cutoff": 0.999,
+      "raw_check_issue_range": [
+        "2007-06",
+        "2016-12"
+      ],
+      "min_defaults_per_month": 100,
+      "early_default_months": 12
+    },
+    "split": {
+      "primary": {
+        "train_start": null,
+        "train_end": "2012-12",
+        "test_start": "2013-01",
+        "test_end": "cutoff"
+      },
+      "sensitivity": {
+        "train_start": null,
+        "train_end": "2011-12",
+        "test_start": "2012-01",
+        "test_end": "cutoff"
+      },
+      "active": "primary"
+    },
+    "composition": {
+      "issue_range": [
+        "2007-06",
+        "2016-12"
+      ],
+      "regression_window": [
+        "2010-01",
+        "2016-12"
+      ],
+      "regression_window_reason": "Monthly volume before 2010 is too small for stable composition means, and the US sample of Baumohl et al. (2024) also starts in 2010.",
+      "min_loans_per_month": 100,
+      "mev_lag_months": 1,
+      "spline_df": 3,
+      "hac_lags": 6,
+      "level_series": [
+        "UNRATE"
+      ]
+    },
+    "issue_month_ordinal": {
+      "origin": "2007-01"
+    },
+    "mev": {
+      "lag_months": 1,
+      "source": "cached",
+      "live_fetch_start": "2006-09-01",
+      "live_fetch_end": "2014-03-31"
+    },
+    "state_mev": {
+      "enabled": false,
+      "series": [],
+      "hpi_extra_lag_months": 2,
+      "placebo_seed": 935
+    },
+    "seed": 935,
+    "sampler_seed": 7013,
+    "samplers": {
+      "sampling_strategy_grid": [
+        0.8,
+        0.9,
+        1.0
+      ],
+      "boosting_sampling_strategy": 1.0,
+      "k_neighbors": 5
+    },
+    "lr_rf": {
+      "cv_method": "TimeSeriesSplit",
+      "cv_n_splits": 3,
+      "scoring": "roc_auc",
+      "n_jobs": 1,
+      "scaler": true,
+      "scaler_models": [
+        "LR"
+      ],
+      "lr_max_iter": 1000
+    },
+    "boosting": {
+      "n_trials": 100,
+      "pruner": "MedianPruner",
+      "validation_months": 12,
+      "max_boost_rounds": 1000,
+      "early_stopping_rounds": 50
+    },
+    "mlp": {
+      "hidden_layers": [
+        120,
+        60
+      ],
+      "learning_rate": 0.001,
+      "batch_size": 32,
+      "max_epochs": 300,
+      "patience": 20,
+      "validation_months": 12
+    },
+    "threshold": 0.5,
+    "bootstrap": {
+      "n_resamples": 1000,
+      "seed": 935,
+      "ci": 0.95
+    },
+    "ece_bins": 10,
+    "run_grid": {
+      "pilot": {
+        "models": [
+          "LR"
+        ],
+        "samplers": [
+          "none"
+        ],
+        "arms": [
+          "A",
+          "B",
+          "C"
+        ],
+        "targets": [
+          "default",
+          "early12"
+        ]
+      },
+      "full": {
+        "models": [
+          "LR",
+          "RF",
+          "XGBoost",
+          "LightGBM",
+          "MLP"
+        ],
+        "samplers": [
+          "none",
+          "RU",
+          "RO",
+          "SM",
+          "SM_BL_1",
+          "SM_BL_2"
+        ],
+        "arms": [
+          "A",
+          "B",
+          "C"
+        ],
+        "targets": [
+          "default",
+          "early12"
+        ]
+      }
+    }
+  },
+  "seeds": {
+    "seed": 935,
+    "sampler_seed": 7013,
+    "bootstrap_seed": 935,
+    "state_placebo_seed": 935
+  },
+  "package_versions": {
+    "sklearn": "1.3.0",
+    "pandas": "2.0.3",
+    "numpy": "1.24.3",
+    "fredapi": "0.5.2",
+    "yfinance": "1.4.1",
+    "yaml": "6.0.3",
+    "python": "3.11.7 | packaged by conda-forge | (main, Dec 23 2023, 14:27:59) [MSC v.1937 64 bit (AMD64)]"
+  },
+  "row_counts": {
+    "train": 72566,
+    "test": 89331
+  },
+  "input_files": {
+    "C:\\Users\\User\\OneDrive\\Lending Club Thesis\\p2p-loan-dissertation\\dissertation\\data\\mev_issue_d_recovery\\intermediate\\p2p_lendingclub_filtered_sorted_by_issue_d_and_then_id_70_percent_with_ids.csv": "d8181f6775a52a7eb56ec05026c5c2785ee8ff851ea2a390012668eea3fcbb66",
+    "C:\\Users\\User\\OneDrive\\Lending Club Thesis\\p2p-loan-dissertation\\experiments\\resolved_holdout\\data\\population_targets.csv": "39da6390fc9d1c4abed506899a8e5d6ce9121b975879ed9365256024aace8edf",
+    "C:\\Users\\User\\OneDrive\\Lending Club Thesis\\p2p-loan-dissertation\\experiments\\Short term analysis\\data\\derived\\mev_transformed_monthly.csv": "aa8bbbf7f0947a334a0350dc207168220e260bc4fb6ffc22d1eec44c03f80d07"
+  },
+  "output_files": {
+    "C:\\Users\\User\\OneDrive\\Lending Club Thesis\\p2p-loan-dissertation\\results\\experiments\\resolved_holdout\\20261114T144846Z_e020bdb\\config.yaml": "ba1142d8e19fdfe0ad7ced4e884c3959c97d71b34cec426d1b2e5888a5328c54",
+    "C:\\Users\\User\\OneDrive\\Lending Club Thesis\\p2p-loan-dissertation\\results\\experiments\\resolved_holdout\\20261114T144846Z_e020bdb\\logs_console_pilot_default.log": "f62ef666cf7c51770a721c6592d1660bc2d0e3d37385ccd0891a94b89ee651c9",
+    "C:\\Users\\User\\OneDrive\\Lending Club Thesis\\p2p-loan-dissertation\\results\\experiments\\resolved_holdout\\20261114T144846Z_e020bdb\\logs_console_pilot_early12.log": "22f59aa9314267c0b4ea0649a8821118363c572470b18d6b99c3c40873d0aa95",
+    "C:\\Users\\User\\OneDrive\\Lending Club Thesis\\p2p-loan-dissertation\\results\\experiments\\resolved_holdout\\20261114T144846Z_e020bdb\\best_params\\default\\LR_none_A.json": "c8e96c438e94b4dc259195dc2bf1b8d386c8fcb14dd295d44c94f010da521244",
+    "C:\\Users\\User\\OneDrive\\Lending Club Thesis\\p2p-loan-dissertation\\results\\experiments\\resolved_holdout\\20261114T144846Z_e020bdb\\best_params\\default\\LR_none_B.json": "47b6796f96ad6d48c03432eea7da671a89b6ea732dd49c5ce93656d76040a4e0",
+    "C:\\Users\\User\\OneDrive\\Lending Club Thesis\\p2p-loan-dissertation\\results\\experiments\\resolved_holdout\\20261114T144846Z_e020bdb\\best_params\\default\\LR_none_C.json": "7ac81faeca7e6046efd84fb65c00e81717c3864b2d7a899c7e59cbbfae62f552",
+    "C:\\Users\\User\\OneDrive\\Lending Club Thesis\\p2p-loan-dissertation\\results\\experiments\\resolved_holdout\\20261114T144846Z_e020bdb\\best_params\\early12\\LR_none_A.json": "e3ec8d737e1cfa8e8b3a65135ca026ce172d3c1a6878a688173227286ed97dfd",
+    "C:\\Users\\User\\OneDrive\\Lending Club Thesis\\p2p-loan-dissertation\\results\\experiments\\resolved_holdout\\20261114T144846Z_e020bdb\\best_params\\early12\\LR_none_B.json": "e9d5d99a9eb205e96a01082c4aaf6680136d90cc03bce6739f7fe576e5feaba5",
+    "C:\\Users\\User\\OneDrive\\Lending Club Thesis\\p2p-loan-dissertation\\results\\experiments\\resolved_holdout\\20261114T144846Z_e020bdb\\best_params\\early12\\LR_none_C.json": "d0199a7ba5e4308d732d1d75bfb4c8349d9201f7e208d65c4d07cd20f60336f1",
+    "C:\\Users\\User\\OneDrive\\Lending Club Thesis\\p2p-loan-dissertation\\results\\experiments\\resolved_holdout\\20261114T144846Z_e020bdb\\logs\\default_LR_none_A.log": "9423c7724572eae4dd9f59baade30253eaeb77ae0d3a553f9258edfc827b5a24",
+    "C:\\Users\\User\\OneDrive\\Lending Club Thesis\\p2p-loan-dissertation\\results\\experiments\\resolved_holdout\\20261114T144846Z_e020bdb\\logs\\default_LR_none_B.log": "7e3aa6e0d59603bc0bfb23cec60a42e441eecafb61245ba13743d3e458be067f",
+    "C:\\Users\\User\\OneDrive\\Lending Club Thesis\\p2p-loan-dissertation\\results\\experiments\\resolved_holdout\\20261114T144846Z_e020bdb\\logs\\default_LR_none_C.log": "c0ea9f6d38e298839735bb28238d0c1ed3228df11af77d6b18a2ca695b83c937",
+    "C:\\Users\\User\\OneDrive\\Lending Club Thesis\\p2p-loan-dissertation\\results\\experiments\\resolved_holdout\\20261114T144846Z_e020bdb\\logs\\early12_LR_none_A.log": "01f2b57ebea72af78d4b5565b6187dce563f365395362d700e427cb5e6e11e76",
+    "C:\\Users\\User\\OneDrive\\Lending Club Thesis\\p2p-loan-dissertation\\results\\experiments\\resolved_holdout\\20261114T144846Z_e020bdb\\logs\\early12_LR_none_B.log": "f83192639284c40680f217f09ea1358bbfc22baf1fd7355cfe1f844a006850e4",
+    "C:\\Users\\User\\OneDrive\\Lending Club Thesis\\p2p-loan-dissertation\\results\\experiments\\resolved_holdout\\20261114T144846Z_e020bdb\\logs\\early12_LR_none_C.log": "3a71b12a62c5778f2251520d2b52c21a50a8c202e02e9308b11c1e26a2185243",
+    "C:\\Users\\User\\OneDrive\\Lending Club Thesis\\p2p-loan-dissertation\\results\\experiments\\resolved_holdout\\20261114T144846Z_e020bdb\\rq4\\comparisons.csv": "e4131126060d49ab4ede00adee65ac94d2e0b08140ecf39ea9bcfce4cc04b417",
+    "C:\\Users\\User\\OneDrive\\Lending Club Thesis\\p2p-loan-dissertation\\results\\experiments\\resolved_holdout\\20261114T144846Z_e020bdb\\rq4\\default_rate_by_issue_month.csv": "cad5a24a00b0b039c9e02b00b5421fe966d40593cd06670b72fe79c6d9e7a009",
+    "C:\\Users\\User\\OneDrive\\Lending Club Thesis\\p2p-loan-dissertation\\results\\experiments\\resolved_holdout\\20261114T144846Z_e020bdb\\rq4\\lr_coefficients_standardised.csv": "458d32959d0871e0122a9f55c87613c79cf3ffb5e3d1bc315a13c377ea588270",
+    "C:\\Users\\User\\OneDrive\\Lending Club Thesis\\p2p-loan-dissertation\\results\\experiments\\resolved_holdout\\20261114T144846Z_e020bdb\\rq4\\model_free.csv": "cab9b282692b1c3b0ba4c2463558e0e4e2d44bac9da6682d2ed85ea98569916e",
+    "C:\\Users\\User\\OneDrive\\Lending Club Thesis\\p2p-loan-dissertation\\results\\experiments\\resolved_holdout\\20261114T144846Z_e020bdb\\rq4\\per_month.csv": "92fd114160f9d1457e9ad62af94bdaa59674004ee52c39d2c0eded2c71b4b698",
+    "C:\\Users\\User\\OneDrive\\Lending Club Thesis\\p2p-loan-dissertation\\results\\experiments\\resolved_holdout\\20261114T144846Z_e020bdb\\rq4\\per_month_auroc_citl.png": "5e4c20f2e4d3af8c2710c04c123c1af912c588c771a70fe09807a9a14fdd2d42",
+    "C:\\Users\\User\\OneDrive\\Lending Club Thesis\\p2p-loan-dissertation\\results\\experiments\\resolved_holdout\\20261114T144846Z_e020bdb\\rq4\\README.md": "ac12cc519e2c856fa665349f09cf0a18ff46526624228a1f4223237bde46cd9f",
+    "C:\\Users\\User\\OneDrive\\Lending Club Thesis\\p2p-loan-dissertation\\results\\experiments\\resolved_holdout\\20261114T144846Z_e020bdb\\rq4\\reliability_bins.csv": "2db086fcac0982f7695a7764bfd42b4d11466f81c978b2be58615a99a38aada8",
+    "C:\\Users\\User\\OneDrive\\Lending Club Thesis\\p2p-loan-dissertation\\results\\experiments\\resolved_holdout\\20261114T144846Z_e020bdb\\rq4\\reliability_by_arm.png": "8e8daf55ae1813e88a969eeb20fea3c8433ebc0cc7e3142c6907f85496dd6cbe",
+    "C:\\Users\\User\\OneDrive\\Lending Club Thesis\\p2p-loan-dissertation\\results\\experiments\\resolved_holdout\\20261114T144846Z_e020bdb\\rq4\\summary.csv": "0e4ec5318e84ea699d5073d56f65462aca3906d938e381e76fb61a9c4a2d0c5e",
+    "C:\\Users\\User\\OneDrive\\Lending Club Thesis\\p2p-loan-dissertation\\results\\experiments\\resolved_holdout\\20261114T144846Z_e020bdb\\rq5\\dedicated_vs_general.csv": "8baa73052eb55cafcaf187b45285f8ad29783ece282263ceeacd3a0e23c3258d",
+    "C:\\Users\\User\\OneDrive\\Lending Club Thesis\\p2p-loan-dissertation\\results\\experiments\\resolved_holdout\\20261114T144846Z_e020bdb\\rq5\\early_late_auroc.csv": "949f69022c13dc348b84aeb94e82f5a6a42fbc0e76dbda7112f1e8dd9915b094",
+    "C:\\Users\\User\\OneDrive\\Lending Club Thesis\\p2p-loan-dissertation\\results\\experiments\\resolved_holdout\\20261114T144846Z_e020bdb\\rq5\\early_late_gains.csv": "f6dc92c85e4c3722e40632a356d68208e4ad12e96904b7b64d576e893ed6a2b6",
+    "C:\\Users\\User\\OneDrive\\Lending Club Thesis\\p2p-loan-dissertation\\results\\experiments\\resolved_holdout\\20261114T144846Z_e020bdb\\rq5\\early_late_groups.csv": "95c3bff5e534f24d0cac43c00a58a08ebacb02a51fcf20b6a1fdfcf7d3b59a76",
+    "C:\\Users\\User\\OneDrive\\Lending Club Thesis\\p2p-loan-dissertation\\results\\experiments\\resolved_holdout\\20261114T144846Z_e020bdb\\rq5\\early_model_comparisons.csv": "3fc8b89f85f76dc54aeb292becd8f2e1fb62cd84e22850333742bc84074dfb56",
+    "C:\\Users\\User\\OneDrive\\Lending Club Thesis\\p2p-loan-dissertation\\results\\experiments\\resolved_holdout\\20261114T144846Z_e020bdb\\rq5\\early_model_per_month.csv": "25e2776b809b4967b044eaf7699b31d22bdb1aa57f5a0f5131953e634b8eaca5",
+    "C:\\Users\\User\\OneDrive\\Lending Club Thesis\\p2p-loan-dissertation\\results\\experiments\\resolved_holdout\\20261114T144846Z_e020bdb\\rq5\\early_model_per_month.png": "6517b3da4821c9b94fa46489ebbf2dfc9a32aed3cc845790b0d5d8a25ffa2bdd",
+    "C:\\Users\\User\\OneDrive\\Lending Club Thesis\\p2p-loan-dissertation\\results\\experiments\\resolved_holdout\\20261114T144846Z_e020bdb\\rq5\\early_model_reliability_bins.csv": "4f04ead9c13302581ab3ec758da5a5581ab1ecb347257a63539a8294c33a1ab1",
+    "C:\\Users\\User\\OneDrive\\Lending Club Thesis\\p2p-loan-dissertation\\results\\experiments\\resolved_holdout\\20261114T144846Z_e020bdb\\rq5\\early_model_reliability_by_arm.png": "0da700c5a496ed46193674d1e5f6c1fddec6b479238aff5d5854bbce1b9846d5",
+    "C:\\Users\\User\\OneDrive\\Lending Club Thesis\\p2p-loan-dissertation\\results\\experiments\\resolved_holdout\\20261114T144846Z_e020bdb\\rq5\\early_model_summary.csv": "cf6fb0c4987bea6a5bcb55534bc56447bb80e1018f0381f6691a21ae989713b9",
+    "C:\\Users\\User\\OneDrive\\Lending Club Thesis\\p2p-loan-dissertation\\results\\experiments\\resolved_holdout\\20261114T144846Z_e020bdb\\rq5\\README.md": "c2e055dda5ec52028c06b01c8f89b5c6432a3fe91ab6f518d087cc82d0280b01"
+  },
+  "wall_clock_seconds": 3799.207510471344,
+  "deviations": [
+    "Temporal tuning: LR/RF use TimeSeriesSplit(3) instead of Bernard's 5-fold StratifiedKFold; XGBoost/LightGBM/MLP validate on the last 12 months of the training period instead of the preceding test window.",
+    "Optuna TPESampler(seed=935): Bernard's create_study() was unseeded (CONTEXT.md 16.5).",
+    "LightGBM min_child_samples searched over the documented range 10-100 (Table 4.16), not the max_depth range 3-7 used by Bernard's code (CONTEXT.md 16.5).",
+    "XGBoost/LightGBM: number of boosting rounds chosen by early stopping on the validation block (cap and patience in config.yaml) and reused for the refit; Bernard used the library default (100 rounds) and did not refit.",
+    "XGBoost/LightGBM Optuna objective is the probability AUROC (sklearn roc_auc_score) on the validation block, not Bernard's 21-threshold trapezoid AUROC.",
+    "Samplers use random_state = sampler_seed (7013, Bernard's sampling_technique_seed in the boosting files) for every model; Bernard's LR/RF scripts used random_state=1.",
+    "MLP: refit on the whole training period for the early-stopping epoch count (Bernard predicted with the early-stopped model trained on the training window only).",
+    "Feature matrices are float32 (memory), as Exp01.",
+    "Kept as Bernard (not changed): LightGBM subsample has no effect (subsample_freq left at 0); scale_pos_weight, reg_alpha and reg_lambda are not searched.",
+    "StandardScaler inside the pipeline for LR (scaler -> sampler -> classifier, fitted on the training folds only). Deviation from the project's no-scaler convention, adopted after the unscaled LR pilot (run 20261114T142126Z_e4245f2) failed to converge and left the MEV coefficients at ~0. The replication LR (CONTEXT.md Sections 6, 12) remains unscaled.",
+    "LR max_iter raised to 1000 (sklearn default 100) for this design only, because convergence warnings remained with the scaler. The replication LR keeps the default (CONTEXT.md 12: raising it there is not a fix for the replication gap)."
+  ],
+  "extra": {
+    "git_head_at_finalize": "2e79c5ec2653d339fcf72a1e81487e5ae035918d",
+    "uncommitted_at_finalize": [
+      "M experiments/resolved_holdout/evaluate.py"
+    ],
+    "git_head_at_prep": "e020bdb372690a6ef892f03c9bcd5000cd7a1f2f",
+    "package_versions_full": {
+      "scikit-learn": "1.3.0",
+      "imbalanced-learn": "0.11.0",
+      "xgboost": null,
+      "lightgbm": "4.0.0",
+      "optuna": "2.10.1",
+      "tensorflow": "2.13.0",
+      "statsmodels": "0.15.0",
+      "pandas": "2.0.3",
+      "numpy": "1.24.3"
+    },
+    "fits": [
+      {
+        "model": "LR",
+        "sampler": "none",
+        "arm": "A",
+        "target": "default",
+        "test_auroc": 0.6653612524859003,
+        "fit_seconds": 542.2776892185211
+      },
+      {
+        "model": "LR",
+        "sampler": "none",
+        "arm": "B",
+        "target": "default",
+        "test_auroc": 0.6653312686372557,
+        "fit_seconds": 493.06621742248535
+      },
+      {
+        "model": "LR",
+        "sampler": "none",
+        "arm": "C",
+        "target": "default",
+        "test_auroc": 0.665389228639539,
+        "fit_seconds": 569.2378849983215
+      },
+      {
+        "model": "LR",
+        "sampler": "none",
+        "arm": "A",
+        "target": "early12",
+        "test_auroc": 0.7039628184369513,
+        "fit_seconds": 661.7299087047577
+      },
+      {
+        "model": "LR",
+        "sampler": "none",
+        "arm": "B",
+        "target": "early12",
+        "test_auroc": 0.7039787435598116,
+        "fit_seconds": 762.3851521015167
+      },
+      {
+        "model": "LR",
+        "sampler": "none",
+        "arm": "C",
+        "target": "early12",
+        "test_auroc": 0.702685169835384,
+        "fit_seconds": 770.5106580257416
+      }
+    ],
+    "mev_source": "cached",
+    "mev_table": "experiments/Short term analysis/data/derived/mev_transformed_monthly.csv",
+    "state_mev": "H4.4 on hold (state_mev.enabled = false)",
+    "evaluation_outputs": [
+      "rq4\\summary.csv",
+      "rq4\\comparisons.csv",
+      "rq4\\per_month.csv",
+      "rq4\\model_free.csv",
+      "rq4\\default_rate_by_issue_month.csv",
+      "rq4\\per_month_auroc_citl.png",
+      "rq4\\reliability_bins.csv",
+      "rq4\\reliability_by_arm.png",
+      "rq4\\README.md",
+      "rq5\\early_late_auroc.csv",
+      "rq5\\early_late_gains.csv",
+      "rq5\\early_late_groups.csv",
+      "rq5\\early_model_summary.csv",
+      "rq5\\early_model_comparisons.csv",
+      "rq5\\early_model_per_month.csv",
+      "rq5\\dedicated_vs_general.csv",
+      "rq5\\early_model_per_month.png",
+      "rq5\\early_model_reliability_bins.csv",
+      "rq5\\early_model_reliability_by_arm.png",
+      "rq5\\README.md"
+    ]
+  }
+}

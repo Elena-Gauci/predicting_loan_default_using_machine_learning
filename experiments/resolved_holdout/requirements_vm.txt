@@ -1,0 +1,26 @@
+# Resolved temporal holdout: packages for the full-grid run on a Linux VM (CONTEXT.md Section 18, VM_RUN.md).
+# Pinned to the versions of the local conda env "p2p-dissertation" (Windows) that produced the pilot,
+# so the VM fits use the same library code. Python 3.11 (local: 3.11.7).
+# Install: python3.11 -m venv ~/venv && ~/venv/bin/pip install -r experiments/resolved_holdout/requirements_vm.txt
+
+numpy==1.24.3
+pandas==2.0.3
+scipy==1.15.2
+scikit-learn==1.3.0
+imbalanced-learn==0.11.0
+xgboost==1.7.6
+lightgbm==4.0.0
+# optuna 2.10.1 (as locally) contains optuna.integration.{XGBoost,LightGBM}PruningCallback used by models.py;
+# it needs SQLAlchemy 1.x (the local env has 1.4.46).
+optuna==2.10.1
+sqlalchemy==1.4.46
+alembic==1.14.1
+cliff==4.14.0
+# MLP path only (CPU build on Linux; TF 2.13 requires numpy <= 1.24.3 and typing-extensions < 4.6).
+tensorflow==2.13.0
+typing-extensions==4.5.0
+matplotlib==3.7.2
+pyyaml==6.0.3
+joblib==1.5.3
+threadpoolctl==3.6.0
+# Not needed on the VM: statsmodels (Part 1 only), requests (live MEV fetch; the run uses the cached table).

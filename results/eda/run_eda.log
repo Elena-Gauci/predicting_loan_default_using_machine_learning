@@ -1,0 +1,498 @@
+2026-10-06 14:46:01 [INFO] Starting EDA run, parts=[0, 1, 2, 3], out=C:\Users\User\OneDrive\Lending Club Thesis\p2p-loan-dissertation\results\eda, clean=True
+2026-10-06 14:46:01 [INFO] Loading 35 windows x 2 (train/test) from data_mev_per_loan + windows_with_issue_d...
+2026-10-06 14:47:48 [INFO] Decoding ordinal grade/sub_grade from one-hot columns...
+2026-10-06 14:47:55 [INFO] Building deduplicated dynamic-pool (unique-loan) DataFrame...
+2026-10-06 14:47:59 [INFO] Pooled rows: 881900, unique loans (dynamic_pool_df): 198740
+2026-10-06 14:47:59 [INFO] Building monthly MEV tables (FRED + Yahoo fetch)...
+2026-10-06 14:48:43 [INFO] Monthly MEV table: 132 months x 13 series
+2026-10-06 14:48:43 [INFO] === Part 0: verification ===
+2026-10-06 14:48:43 [INFO] Check (a) row-count match across all 70 window files: True
+2026-10-06 14:48:47 [INFO] Check (b) per-loan MEV spot-check on 1000 random rows: max_abs_diff=6.000e-04, rows exceeding tolerance (1e-03): 0, PASS=True
+2026-10-06 14:48:47 [INFO] OHE decode check: {'n_rows_checked': 881900, 'n_violations_grade': 0, 'n_violations_sub_grade': 0, 'pass': True}
+2026-10-06 14:48:48 [INFO] int_rate dtype=float64, numeric=True, nunique=174, sample values=[12.99, 12.99, 11.99]
+2026-10-06 14:48:48 [INFO] Target column: loan_status, values=[0, 1] (1=Charged Off/default, 0=Fully Paid per dataset_aggregator.ipynb cell 8's binarization)
+2026-10-06 14:48:48 [INFO] Total test loans across 35 windows: 173500 (expected 173500) -- match=True
+2026-10-06 14:48:48 [INFO] Part 0 PASSED both hard gates. Safe to proceed to Parts 1-3.
+2026-10-06 14:48:48 [INFO] Building static LR/RF population (static_train + static_test)...
+2026-10-06 14:49:45 [INFO] === Part 0 (static): verifying static LR/RF population ===
+2026-10-06 14:49:46 [INFO] Static population MEV spot-check: max_abs_diff=6.000e-04, fails=0, PASS=True
+2026-10-06 14:49:46 [INFO] Static training set loans-per-year: {2007: 8, 2008: 82, 2009: 242, 2010: 585, 2011: 1010, 2012: 2527, 2013: 6346, 2014: 7626, 2015: 1814}
+2026-10-06 14:49:46 [INFO] Static training set position within 70% train partition: median=203289 of 404831 (matches uniform random sample across the FULL 70%, not 'first 50%' -- see CONTEXT.md Section 3.3 discrepancy, NOT edited here per instructions): True
+2026-10-06 14:49:46 [INFO] Loading full dataset (70%% + 30%% intermediate partitions)...
+2026-10-06 14:50:15 [INFO] Full dataset: 578331 loans, issue_d range Jun-2007 to Dec-2016
+2026-10-06 14:50:15 [INFO] Full dataset OHE decode violations: grade=0, sub_grade=0
+2026-10-06 14:50:16 [INFO] 70/30 cutoff: static_train's last issue month and static_test's first issue month are BOTH 2015-03 (the split is by row count, not date). Line drawn at 2015-03. Loans in that month: static_train=385, static_test=3466
+2026-10-06 14:50:16 [INFO] Sanity check passed: cutoff month 2015-03 lies within the full dataset's issue_d range 2007-06..2016-12. Full-dataset loans in 2015-03: train70=7431, test30=3466
+2026-10-06 14:50:16 [INFO] === Part 1a: static dataset EDA (no MEV) ===
+2026-10-06 14:50:18 [INFO] Columns with >0% missing: 1
+2026-10-06 14:50:24 [INFO] VIF > 10 flagged for: ['int_rate', 'grade_ord', 'sub_grade_ord']
+2026-10-06 14:50:25 [INFO] === Part 1b: drift across dynamic windows ===
+2026-10-06 14:50:29 [INFO] === Part 1c: full dataset EDA (578331 loans) ===
+2026-10-06 14:50:30 [INFO] Full dataset: 115 distinct issue months. Per-month loan counts:
+2026-10-06 14:50:30 [INFO]   2007-06: 1
+2026-10-06 14:50:30 [INFO]   2007-07: 30
+2026-10-06 14:50:30 [INFO]   2007-08: 33
+2026-10-06 14:50:30 [INFO]   2007-09: 18
+2026-10-06 14:50:30 [INFO]   2007-10: 47
+2026-10-06 14:50:30 [INFO]   2007-11: 37
+2026-10-06 14:50:30 [INFO]   2007-12: 85
+2026-10-06 14:50:30 [INFO]   2008-01: 171
+2026-10-06 14:50:30 [INFO]   2008-02: 174
+2026-10-06 14:50:30 [INFO]   2008-03: 236
+2026-10-06 14:50:30 [INFO]   2008-04: 155
+2026-10-06 14:50:30 [INFO]   2008-05: 71
+2026-10-06 14:50:30 [INFO]   2008-06: 66
+2026-10-06 14:50:30 [INFO]   2008-07: 83
+2026-10-06 14:50:30 [INFO]   2008-08: 71
+2026-10-06 14:50:30 [INFO]   2008-09: 32
+2026-10-06 14:50:30 [INFO]   2008-10: 96
+2026-10-06 14:50:30 [INFO]   2008-11: 184
+2026-10-06 14:50:30 [INFO]   2008-12: 223
+2026-10-06 14:50:30 [INFO]   2009-01: 239
+2026-10-06 14:50:30 [INFO]   2009-02: 260
+2026-10-06 14:50:30 [INFO]   2009-03: 276
+2026-10-06 14:50:30 [INFO]   2009-04: 290
+2026-10-06 14:50:30 [INFO]   2009-05: 319
+2026-10-06 14:50:30 [INFO]   2009-06: 356
+2026-10-06 14:50:30 [INFO]   2009-07: 374
+2026-10-06 14:50:30 [INFO]   2009-08: 408
+2026-10-06 14:50:30 [INFO]   2009-09: 449
+2026-10-06 14:50:30 [INFO]   2009-10: 545
+2026-10-06 14:50:30 [INFO]   2009-11: 602
+2026-10-06 14:50:30 [INFO]   2009-12: 598
+2026-10-06 14:50:30 [INFO]   2010-01: 589
+2026-10-06 14:50:30 [INFO]   2010-02: 627
+2026-10-06 14:50:30 [INFO]   2010-03: 737
+2026-10-06 14:50:30 [INFO]   2010-04: 827
+2026-10-06 14:50:30 [INFO]   2010-05: 920
+2026-10-06 14:50:30 [INFO]   2010-06: 1029
+2026-10-06 14:50:30 [INFO]   2010-07: 1119
+2026-10-06 14:50:30 [INFO]   2010-08: 1078
+2026-10-06 14:50:30 [INFO]   2010-09: 1087
+2026-10-06 14:50:30 [INFO]   2010-10: 1133
+2026-10-06 14:50:30 [INFO]   2010-11: 1121
+2026-10-06 14:50:30 [INFO]   2010-12: 1269
+2026-10-06 14:50:30 [INFO]   2011-01: 1380
+2026-10-06 14:50:30 [INFO]   2011-02: 1298
+2026-10-06 14:50:30 [INFO]   2011-03: 1448
+2026-10-06 14:50:30 [INFO]   2011-04: 1563
+2026-10-06 14:50:30 [INFO]   2011-05: 1704
+2026-10-06 14:50:30 [INFO]   2011-06: 1835
+2026-10-06 14:50:30 [INFO]   2011-07: 1875
+2026-10-06 14:50:30 [INFO]   2011-08: 1934
+2026-10-06 14:50:30 [INFO]   2011-09: 2067
+2026-10-06 14:50:30 [INFO]   2011-10: 2118
+2026-10-06 14:50:30 [INFO]   2011-11: 2232
+2026-10-06 14:50:30 [INFO]   2011-12: 2267
+2026-10-06 14:50:30 [INFO]   2012-01: 2601
+2026-10-06 14:50:30 [INFO]   2012-02: 2558
+2026-10-06 14:50:30 [INFO]   2012-03: 2912
+2026-10-06 14:50:30 [INFO]   2012-04: 3200
+2026-10-06 14:50:30 [INFO]   2012-05: 3286
+2026-10-06 14:50:30 [INFO]   2012-06: 3710
+2026-10-06 14:50:30 [INFO]   2012-07: 4475
+2026-10-06 14:50:30 [INFO]   2012-08: 5245
+2026-10-06 14:50:30 [INFO]   2012-09: 5887
+2026-10-06 14:50:30 [INFO]   2012-10: 6040
+2026-10-06 14:50:30 [INFO]   2012-11: 6121
+2026-10-06 14:50:30 [INFO]   2012-12: 5760
+2026-10-06 14:50:30 [INFO]   2013-01: 6542
+2026-10-06 14:50:30 [INFO]   2013-02: 7133
+2026-10-06 14:50:30 [INFO]   2013-03: 7752
+2026-10-06 14:50:30 [INFO]   2013-04: 8796
+2026-10-06 14:50:30 [INFO]   2013-05: 9593
+2026-10-06 14:50:30 [INFO]   2013-06: 10094
+2026-10-06 14:50:30 [INFO]   2013-07: 10940
+2026-10-06 14:50:30 [INFO]   2013-08: 11515
+2026-10-06 14:50:30 [INFO]   2013-09: 11668
+2026-10-06 14:50:30 [INFO]   2013-10: 12615
+2026-10-06 14:50:30 [INFO]   2013-11: 13350
+2026-10-06 14:50:30 [INFO]   2013-12: 13538
+2026-10-06 14:50:30 [INFO]   2014-01: 13993
+2026-10-06 14:50:30 [INFO]   2014-02: 13419
+2026-10-06 14:50:30 [INFO]   2014-03: 14343
+2026-10-06 14:50:30 [INFO]   2014-04: 15591
+2026-10-06 14:50:30 [INFO]   2014-05: 12362
+2026-10-06 14:50:30 [INFO]   2014-06: 10736
+2026-10-06 14:50:30 [INFO]   2014-07: 17815
+2026-10-06 14:50:30 [INFO]   2014-08: 11144
+2026-10-06 14:50:30 [INFO]   2014-09: 6104
+2026-10-06 14:50:30 [INFO]   2014-10: 21250
+2026-10-06 14:50:30 [INFO]   2014-11: 12749
+2026-10-06 14:50:30 [INFO]   2014-12: 4989
+2026-10-06 14:50:30 [INFO]   2015-01: 17181
+2026-10-06 14:50:30 [INFO]   2015-02: 10607
+2026-10-06 14:50:30 [INFO]   2015-03: 10897
+2026-10-06 14:50:30 [INFO]   2015-04: 14368
+2026-10-06 14:50:30 [INFO]   2015-05: 12676
+2026-10-06 14:50:30 [INFO]   2015-06: 10589
+2026-10-06 14:50:30 [INFO]   2015-07: 16222
+2026-10-06 14:50:30 [INFO]   2015-08: 11479
+2026-10-06 14:50:30 [INFO]   2015-09: 8888
+2026-10-06 14:50:30 [INFO]   2015-10: 14072
+2026-10-06 14:50:30 [INFO]   2015-11: 9970
+2026-10-06 14:50:30 [INFO]   2015-12: 11222
+2026-10-06 14:50:30 [INFO]   2016-01: 7571
+2026-10-06 14:50:30 [INFO]   2016-02: 8194
+2026-10-06 14:50:30 [INFO]   2016-03: 11708
+2026-10-06 14:50:30 [INFO]   2016-04: 6028
+2026-10-06 14:50:30 [INFO]   2016-05: 4331
+2026-10-06 14:50:30 [INFO]   2016-06: 4726
+2026-10-06 14:50:30 [INFO]   2016-07: 4486
+2026-10-06 14:50:30 [INFO]   2016-08: 4009
+2026-10-06 14:50:30 [INFO]   2016-09: 2824
+2026-10-06 14:50:30 [INFO]   2016-10: 2598
+2026-10-06 14:50:30 [INFO]   2016-11: 2167
+2026-10-06 14:50:30 [INFO]   2016-12: 1906
+2026-10-06 14:50:30 [INFO] Reference dates: static_train_start=Jul-2007, train_test_cutoff=Mar-2015, dynamic_start=Jan-2015
+2026-10-06 14:50:47 [INFO] Full-dataset VIF > 10 flagged for: ['int_rate', 'grade_ord', 'sub_grade_ord']
+2026-10-06 14:50:56 [INFO] === Part 2a: MEV series, raw levels ===
+2026-10-06 14:51:03 [INFO] === Part 2b: MEV series, transformed ===
+2026-10-06 14:51:10 [INFO] === Part 2c: ACF/PACF ===
+2026-10-06 14:51:24 [INFO] Fetching GDPC1 at native quarterly resolution for ACF/PACF...
+2026-10-06 14:51:25 [WARNING] GDPC1 (quarterly): capping ACF/PACF lags from 24 to 20 (sample size 43)
+2026-10-06 14:51:26 [WARNING] GDPC1 quarterly: dropping Ljung-Box lags [24] (exceed 20-quarter cap, only ~44 quarterly observations exist)
+2026-10-06 14:51:26 [INFO] === Part 2d: within-window MEV variance ===
+2026-10-06 14:51:27 [INFO] === Part 3a: MEVs vs target, static (train/test split design) ===
+2026-10-06 14:51:32 [INFO] USEPUINDXM-VIX Spearman (static_train): 0.5060
+2026-10-06 14:51:32 [INFO] SP500-RUSSELL2000 Spearman (static_train): 0.8196
+2026-10-06 14:51:38 [INFO] === Part 3b: MEVs vs target, dynamic (window-level, n=35) ===
+2026-10-06 14:51:39 [INFO] === Part 2e: crisis coverage / MEV limitation evidence ===
+2026-10-06 14:51:41 [INFO] Sanity check passed: E1 static_train n sums to 20240
+2026-10-06 14:51:41 [INFO] Sanity check passed: E1 train70 n sums to 404831
+2026-10-06 14:51:41 [INFO] E2: 115 months from 2007-06 to 2016-12, 0 with zero full-dataset loans; right-censored zone = 13 months from Dec-2015
+2026-10-06 14:51:41 [INFO] Sanity check passed: E2 full n_loans sums to 578331, n_defaults to 117324
+2026-10-06 14:51:41 [INFO] Sanity check passed: E2 full n_loans/default_rate match default_rate_by_month_full.csv in all 115 shared months
+2026-10-06 14:51:51 [INFO] E3: NBER recession spans 19 months of the monthly MEV table
+2026-10-06 14:52:14 [INFO] E6: oracle ceiling static_test=0.5701, static_train=0.5865; part3a mev_only_lr oot=0.4990
+2026-10-06 14:52:14 [INFO] Sanity check passed: E6 ceiling (0.5701) >= mev_only_lr oot AUROC (0.4990)
+2026-10-06 14:52:17 [INFO] EDA run complete. Writing OUTPUT_MANIFEST.csv as the final step.
+2026-10-06 14:52:20 [INFO] OUTPUT_MANIFEST.csv: 122 files ({'expected_unchanged': 72, 'expected_changed': 28, 'new': 22})
+2026-12-02 17:15:34 [INFO] Starting EDA run, parts=[1], out=C:\Users\User\OneDrive\Lending Club Thesis\p2p-loan-dissertation\results\eda, clean=False
+2026-12-02 17:15:34 [INFO] Loading 35 windows x 2 (train/test) from data_mev_per_loan + windows_with_issue_d...
+2026-12-02 17:16:03 [INFO] Decoding ordinal grade/sub_grade from one-hot columns...
+2026-12-02 17:16:05 [INFO] Building deduplicated dynamic-pool (unique-loan) DataFrame...
+2026-12-02 17:16:05 [INFO] Pooled rows: 881900, unique loans (dynamic_pool_df): 198740
+2026-12-02 17:16:05 [INFO] Building monthly MEV tables (FRED + Yahoo fetch)...
+2026-12-02 17:16:17 [INFO] Monthly MEV table: 132 months x 13 series
+2026-12-02 17:16:17 [INFO] Building static LR/RF population (static_train + static_test)...
+2026-12-02 17:16:44 [INFO] === Part 0 (static): verifying static LR/RF population ===
+2026-12-02 17:16:44 [INFO] Static population MEV spot-check: max_abs_diff=4.800e-03, fails=0, PASS=True
+2026-12-02 17:16:44 [INFO] Static training set loans-per-year: {2007: 8, 2008: 82, 2009: 242, 2010: 585, 2011: 1010, 2012: 2527, 2013: 6346, 2014: 7626, 2015: 1814}
+2026-12-02 17:16:44 [INFO] Static training set position within 70% train partition: median=203289 of 404831 (matches uniform random sample across the FULL 70%, not 'first 50%' -- see CONTEXT.md Section 3.3 discrepancy, NOT edited here per instructions): True
+2026-12-02 17:16:44 [INFO] Loading full dataset (70%% + 30%% intermediate partitions)...
+2026-12-02 17:16:58 [INFO] Full dataset: 578331 loans, issue_d range Jun-2007 to Dec-2016
+2026-12-02 17:16:58 [INFO] Full dataset OHE decode violations: grade=0, sub_grade=0
+2026-12-02 17:16:59 [INFO] 70/30 cutoff: static_train's last issue month and static_test's first issue month are BOTH 2015-03 (the split is by row count, not date). Line drawn at 2015-03. Loans in that month: static_train=385, static_test=3466
+2026-12-02 17:16:59 [INFO] Sanity check passed: cutoff month 2015-03 lies within the full dataset's issue_d range 2007-06..2016-12. Full-dataset loans in 2015-03: train70=7431, test30=3466
+2026-12-02 17:16:59 [INFO] === Part 1a: static dataset EDA (no MEV) ===
+2026-12-02 17:16:59 [INFO] Feature lists: 23 numeric ['acc_open_past_24mths', 'annual_inc', 'avg_cur_bal', 'bc_open_to_buy', 'bc_util', 'dti', 'fico_range_high', 'fico_range_low', 'inq_last_6mths', 'installment', 'int_rate', 'loan_amnt', 'open_acc', 'revol_bal', 'revol_util', 'tot_hi_cred_lim', 'total_acc', 'total_bal_ex_mort', 'total_bc_limit', 'total_il_high_credit_limit', 'total_rev_hi_lim', 'earliest_cr_line_month', 'earliest_cr_line_year']; 8 categorical ['grade', 'sub_grade', 'emp_length', 'home_ownership', 'verification_status', 'addr_state', 'initial_list_status', 'application_type']
+2026-12-02 17:17:00 [INFO] Columns with >0% missing: 1
+2026-12-02 17:17:23 [INFO] VIF: perfectly collinear (inf) features: []
+2026-12-02 17:17:23 [INFO] VIF > 10 flagged for: ['loan_amnt', 'installment', 'int_rate', 'grade_ord', 'sub_grade_ord', 'fico_range_low', 'fico_range_high', 'revol_bal', 'total_rev_hi_lim', 'total_bal_ex_mort', 'total_il_high_credit_limit']
+2026-12-02 17:17:26 [INFO] === Part 1b: drift across dynamic windows ===
+2026-12-02 17:17:26 [INFO] Feature lists: 23 numeric ['acc_open_past_24mths', 'annual_inc', 'avg_cur_bal', 'bc_open_to_buy', 'bc_util', 'dti', 'fico_range_high', 'fico_range_low', 'inq_last_6mths', 'installment', 'int_rate', 'loan_amnt', 'open_acc', 'revol_bal', 'revol_util', 'tot_hi_cred_lim', 'total_acc', 'total_bal_ex_mort', 'total_bc_limit', 'total_il_high_credit_limit', 'total_rev_hi_lim', 'earliest_cr_line_month', 'earliest_cr_line_year']; 8 categorical ['grade', 'sub_grade', 'emp_length', 'home_ownership', 'verification_status', 'addr_state', 'initial_list_status', 'application_type']
+2026-12-02 17:17:31 [INFO] === Part 1c: full dataset EDA (578331 loans) ===
+2026-12-02 17:17:31 [INFO] Feature lists: 23 numeric ['acc_open_past_24mths', 'annual_inc', 'avg_cur_bal', 'bc_open_to_buy', 'bc_util', 'dti', 'fico_range_high', 'fico_range_low', 'inq_last_6mths', 'installment', 'int_rate', 'loan_amnt', 'open_acc', 'revol_bal', 'revol_util', 'tot_hi_cred_lim', 'total_acc', 'total_bal_ex_mort', 'total_bc_limit', 'total_il_high_credit_limit', 'total_rev_hi_lim', 'earliest_cr_line_month', 'earliest_cr_line_year']; 8 categorical ['grade', 'sub_grade', 'emp_length', 'home_ownership', 'verification_status', 'addr_state', 'initial_list_status', 'application_type']
+2026-12-02 17:17:31 [INFO] Full dataset: 115 distinct issue months. Per-month loan counts:
+2026-12-02 17:17:31 [INFO]   2007-06: 1
+2026-12-02 17:17:31 [INFO]   2007-07: 30
+2026-12-02 17:17:31 [INFO]   2007-08: 33
+2026-12-02 17:17:31 [INFO]   2007-09: 18
+2026-12-02 17:17:31 [INFO]   2007-10: 47
+2026-12-02 17:17:31 [INFO]   2007-11: 37
+2026-12-02 17:17:31 [INFO]   2007-12: 85
+2026-12-02 17:17:31 [INFO]   2008-01: 171
+2026-12-02 17:17:31 [INFO]   2008-02: 174
+2026-12-02 17:17:31 [INFO]   2008-03: 236
+2026-12-02 17:17:31 [INFO]   2008-04: 155
+2026-12-02 17:17:31 [INFO]   2008-05: 71
+2026-12-02 17:17:31 [INFO]   2008-06: 66
+2026-12-02 17:17:31 [INFO]   2008-07: 83
+2026-12-02 17:17:31 [INFO]   2008-08: 71
+2026-12-02 17:17:31 [INFO]   2008-09: 32
+2026-12-02 17:17:31 [INFO]   2008-10: 96
+2026-12-02 17:17:31 [INFO]   2008-11: 184
+2026-12-02 17:17:31 [INFO]   2008-12: 223
+2026-12-02 17:17:31 [INFO]   2009-01: 239
+2026-12-02 17:17:31 [INFO]   2009-02: 260
+2026-12-02 17:17:31 [INFO]   2009-03: 276
+2026-12-02 17:17:31 [INFO]   2009-04: 290
+2026-12-02 17:17:31 [INFO]   2009-05: 319
+2026-12-02 17:17:31 [INFO]   2009-06: 356
+2026-12-02 17:17:31 [INFO]   2009-07: 374
+2026-12-02 17:17:31 [INFO]   2009-08: 408
+2026-12-02 17:17:31 [INFO]   2009-09: 449
+2026-12-02 17:17:31 [INFO]   2009-10: 545
+2026-12-02 17:17:31 [INFO]   2009-11: 602
+2026-12-02 17:17:31 [INFO]   2009-12: 598
+2026-12-02 17:17:31 [INFO]   2010-01: 589
+2026-12-02 17:17:31 [INFO]   2010-02: 627
+2026-12-02 17:17:31 [INFO]   2010-03: 737
+2026-12-02 17:17:31 [INFO]   2010-04: 827
+2026-12-02 17:17:31 [INFO]   2010-05: 920
+2026-12-02 17:17:31 [INFO]   2010-06: 1029
+2026-12-02 17:17:31 [INFO]   2010-07: 1119
+2026-12-02 17:17:31 [INFO]   2010-08: 1078
+2026-12-02 17:17:31 [INFO]   2010-09: 1087
+2026-12-02 17:17:31 [INFO]   2010-10: 1133
+2026-12-02 17:17:31 [INFO]   2010-11: 1121
+2026-12-02 17:17:31 [INFO]   2010-12: 1269
+2026-12-02 17:17:31 [INFO]   2011-01: 1380
+2026-12-02 17:17:31 [INFO]   2011-02: 1298
+2026-12-02 17:17:31 [INFO]   2011-03: 1448
+2026-12-02 17:17:31 [INFO]   2011-04: 1563
+2026-12-02 17:17:31 [INFO]   2011-05: 1704
+2026-12-02 17:17:31 [INFO]   2011-06: 1835
+2026-12-02 17:17:31 [INFO]   2011-07: 1875
+2026-12-02 17:17:31 [INFO]   2011-08: 1934
+2026-12-02 17:17:31 [INFO]   2011-09: 2067
+2026-12-02 17:17:31 [INFO]   2011-10: 2118
+2026-12-02 17:17:31 [INFO]   2011-11: 2232
+2026-12-02 17:17:31 [INFO]   2011-12: 2267
+2026-12-02 17:17:31 [INFO]   2012-01: 2601
+2026-12-02 17:17:31 [INFO]   2012-02: 2558
+2026-12-02 17:17:31 [INFO]   2012-03: 2912
+2026-12-02 17:17:31 [INFO]   2012-04: 3200
+2026-12-02 17:17:31 [INFO]   2012-05: 3286
+2026-12-02 17:17:31 [INFO]   2012-06: 3710
+2026-12-02 17:17:31 [INFO]   2012-07: 4475
+2026-12-02 17:17:31 [INFO]   2012-08: 5245
+2026-12-02 17:17:31 [INFO]   2012-09: 5887
+2026-12-02 17:17:31 [INFO]   2012-10: 6040
+2026-12-02 17:17:31 [INFO]   2012-11: 6121
+2026-12-02 17:17:31 [INFO]   2012-12: 5760
+2026-12-02 17:17:31 [INFO]   2013-01: 6542
+2026-12-02 17:17:31 [INFO]   2013-02: 7133
+2026-12-02 17:17:31 [INFO]   2013-03: 7752
+2026-12-02 17:17:31 [INFO]   2013-04: 8796
+2026-12-02 17:17:31 [INFO]   2013-05: 9593
+2026-12-02 17:17:31 [INFO]   2013-06: 10094
+2026-12-02 17:17:31 [INFO]   2013-07: 10940
+2026-12-02 17:17:31 [INFO]   2013-08: 11515
+2026-12-02 17:17:31 [INFO]   2013-09: 11668
+2026-12-02 17:17:31 [INFO]   2013-10: 12615
+2026-12-02 17:17:31 [INFO]   2013-11: 13350
+2026-12-02 17:17:31 [INFO]   2013-12: 13538
+2026-12-02 17:17:31 [INFO]   2014-01: 13993
+2026-12-02 17:17:31 [INFO]   2014-02: 13419
+2026-12-02 17:17:31 [INFO]   2014-03: 14343
+2026-12-02 17:17:31 [INFO]   2014-04: 15591
+2026-12-02 17:17:31 [INFO]   2014-05: 12362
+2026-12-02 17:17:31 [INFO]   2014-06: 10736
+2026-12-02 17:17:31 [INFO]   2014-07: 17815
+2026-12-02 17:17:31 [INFO]   2014-08: 11144
+2026-12-02 17:17:31 [INFO]   2014-09: 6104
+2026-12-02 17:17:31 [INFO]   2014-10: 21250
+2026-12-02 17:17:31 [INFO]   2014-11: 12749
+2026-12-02 17:17:31 [INFO]   2014-12: 4989
+2026-12-02 17:17:31 [INFO]   2015-01: 17181
+2026-12-02 17:17:31 [INFO]   2015-02: 10607
+2026-12-02 17:17:31 [INFO]   2015-03: 10897
+2026-12-02 17:17:31 [INFO]   2015-04: 14368
+2026-12-02 17:17:31 [INFO]   2015-05: 12676
+2026-12-02 17:17:31 [INFO]   2015-06: 10589
+2026-12-02 17:17:31 [INFO]   2015-07: 16222
+2026-12-02 17:17:31 [INFO]   2015-08: 11479
+2026-12-02 17:17:31 [INFO]   2015-09: 8888
+2026-12-02 17:17:31 [INFO]   2015-10: 14072
+2026-12-02 17:17:31 [INFO]   2015-11: 9970
+2026-12-02 17:17:31 [INFO]   2015-12: 11222
+2026-12-02 17:17:31 [INFO]   2016-01: 7571
+2026-12-02 17:17:31 [INFO]   2016-02: 8194
+2026-12-02 17:17:32 [INFO]   2016-03: 11708
+2026-12-02 17:17:32 [INFO]   2016-04: 6028
+2026-12-02 17:17:32 [INFO]   2016-05: 4331
+2026-12-02 17:17:32 [INFO]   2016-06: 4726
+2026-12-02 17:17:32 [INFO]   2016-07: 4486
+2026-12-02 17:17:32 [INFO]   2016-08: 4009
+2026-12-02 17:17:32 [INFO]   2016-09: 2824
+2026-12-02 17:17:32 [INFO]   2016-10: 2598
+2026-12-02 17:17:32 [INFO]   2016-11: 2167
+2026-12-02 17:17:32 [INFO]   2016-12: 1906
+2026-12-02 17:17:32 [INFO] Reference dates: static_train_start=Jul-2007, train_test_cutoff=Mar-2015, dynamic_start=Jan-2015
+2026-12-02 17:17:40 [INFO] Dropped level: grade -> G
+2026-12-02 17:17:41 [INFO] Dropped level: sub_grade -> G5
+2026-12-02 17:17:42 [INFO] Dropped level: emp_length -> < 1 year
+2026-12-02 17:17:42 [INFO] Dropped level: home_ownership -> RENT
+2026-12-02 17:17:42 [INFO] Dropped level: verification_status -> Verified
+2026-12-02 17:17:42 [INFO] Dropped level: addr_state -> WY
+2026-12-02 17:17:42 [INFO] Dropped level: initial_list_status -> w
+2026-12-02 17:17:43 [INFO] Dropped level: application_type -> JOINT
+2026-12-02 17:18:39 [WARNING] VIF: The design matrix is poorly conditioned (condition number=1.03e+04). VIF calculations may be numerically unstable.
+2026-12-02 17:18:39 [INFO] VIF: perfectly collinear (inf) features: []
+2026-12-02 17:18:39 [INFO] Full-dataset VIF > 10 flagged for: ['loan_amnt', 'installment', 'int_rate', 'grade_ord', 'sub_grade_ord', 'fico_range_low', 'fico_range_high', 'total_bal_ex_mort']
+2026-12-02 17:19:02 [INFO] EDA run complete. Writing OUTPUT_MANIFEST.csv as the final step.
+2026-12-02 17:19:03 [INFO] OUTPUT_MANIFEST.csv: 145 files ({'expected_unchanged': 95, 'expected_changed': 28, 'new': 22})
+2026-12-02 17:25:16 [INFO] Starting EDA run, parts=[1], out=C:\Users\User\OneDrive\Lending Club Thesis\p2p-loan-dissertation\results\eda, clean=False
+2026-12-02 17:25:16 [INFO] Loading 35 windows x 2 (train/test) from data_mev_per_loan + windows_with_issue_d...
+2026-12-02 17:25:43 [INFO] Decoding ordinal grade/sub_grade from one-hot columns...
+2026-12-02 17:25:44 [INFO] Building deduplicated dynamic-pool (unique-loan) DataFrame...
+2026-12-02 17:25:45 [INFO] Pooled rows: 881900, unique loans (dynamic_pool_df): 198740
+2026-12-02 17:25:45 [INFO] Building monthly MEV tables (FRED + Yahoo fetch)...
+2026-12-02 17:25:56 [INFO] Monthly MEV table: 132 months x 13 series
+2026-12-02 17:25:56 [INFO] Building static LR/RF population (static_train + static_test)...
+2026-12-02 17:26:20 [INFO] === Part 0 (static): verifying static LR/RF population ===
+2026-12-02 17:26:20 [INFO] Static population MEV spot-check: max_abs_diff=4.800e-03, fails=0, PASS=True
+2026-12-02 17:26:20 [INFO] Static training set loans-per-year: {2007: 8, 2008: 82, 2009: 242, 2010: 585, 2011: 1010, 2012: 2527, 2013: 6346, 2014: 7626, 2015: 1814}
+2026-12-02 17:26:20 [INFO] Static training set position within 70% train partition: median=203289 of 404831 (matches uniform random sample across the FULL 70%, not 'first 50%' -- see CONTEXT.md Section 3.3 discrepancy, NOT edited here per instructions): True
+2026-12-02 17:26:20 [INFO] Loading full dataset (70%% + 30%% intermediate partitions)...
+2026-12-02 17:26:33 [INFO] Full dataset: 578331 loans, issue_d range Jun-2007 to Dec-2016
+2026-12-02 17:26:34 [INFO] Full dataset OHE decode violations: grade=0, sub_grade=0
+2026-12-02 17:26:34 [INFO] 70/30 cutoff: static_train's last issue month and static_test's first issue month are BOTH 2015-03 (the split is by row count, not date). Line drawn at 2015-03. Loans in that month: static_train=385, static_test=3466
+2026-12-02 17:26:34 [INFO] Sanity check passed: cutoff month 2015-03 lies within the full dataset's issue_d range 2007-06..2016-12. Full-dataset loans in 2015-03: train70=7431, test30=3466
+2026-12-02 17:26:34 [INFO] === Part 1a: static dataset EDA (no MEV) ===
+2026-12-02 17:26:35 [INFO] Feature lists: 23 numeric ['acc_open_past_24mths', 'annual_inc', 'avg_cur_bal', 'bc_open_to_buy', 'bc_util', 'dti', 'fico_range_high', 'fico_range_low', 'inq_last_6mths', 'installment', 'int_rate', 'loan_amnt', 'open_acc', 'revol_bal', 'revol_util', 'tot_hi_cred_lim', 'total_acc', 'total_bal_ex_mort', 'total_bc_limit', 'total_il_high_credit_limit', 'total_rev_hi_lim', 'earliest_cr_line_month', 'earliest_cr_line_year']; 8 categorical ['grade', 'sub_grade', 'emp_length', 'home_ownership', 'verification_status', 'addr_state', 'initial_list_status', 'application_type']
+2026-12-02 17:26:35 [INFO] Columns with >0% missing: 1
+2026-12-02 17:26:56 [INFO] VIF: perfectly collinear (inf) features: []
+2026-12-02 17:26:56 [INFO] VIF > 10 flagged for: ['loan_amnt', 'installment', 'int_rate', 'grade_ord', 'sub_grade_ord', 'fico_range_low', 'fico_range_high', 'revol_bal', 'total_rev_hi_lim', 'total_bal_ex_mort', 'total_il_high_credit_limit']
+2026-12-02 17:26:58 [INFO] === Part 1b: drift across dynamic windows ===
+2026-12-02 17:26:58 [INFO] Feature lists: 23 numeric ['acc_open_past_24mths', 'annual_inc', 'avg_cur_bal', 'bc_open_to_buy', 'bc_util', 'dti', 'fico_range_high', 'fico_range_low', 'inq_last_6mths', 'installment', 'int_rate', 'loan_amnt', 'open_acc', 'revol_bal', 'revol_util', 'tot_hi_cred_lim', 'total_acc', 'total_bal_ex_mort', 'total_bc_limit', 'total_il_high_credit_limit', 'total_rev_hi_lim', 'earliest_cr_line_month', 'earliest_cr_line_year']; 8 categorical ['grade', 'sub_grade', 'emp_length', 'home_ownership', 'verification_status', 'addr_state', 'initial_list_status', 'application_type']
+2026-12-02 17:27:02 [INFO] === Part 1c: full dataset EDA (578331 loans) ===
+2026-12-02 17:27:02 [INFO] Feature lists: 23 numeric ['acc_open_past_24mths', 'annual_inc', 'avg_cur_bal', 'bc_open_to_buy', 'bc_util', 'dti', 'fico_range_high', 'fico_range_low', 'inq_last_6mths', 'installment', 'int_rate', 'loan_amnt', 'open_acc', 'revol_bal', 'revol_util', 'tot_hi_cred_lim', 'total_acc', 'total_bal_ex_mort', 'total_bc_limit', 'total_il_high_credit_limit', 'total_rev_hi_lim', 'earliest_cr_line_month', 'earliest_cr_line_year']; 8 categorical ['grade', 'sub_grade', 'emp_length', 'home_ownership', 'verification_status', 'addr_state', 'initial_list_status', 'application_type']
+2026-12-02 17:27:02 [INFO] Full dataset: 115 distinct issue months. Per-month loan counts:
+2026-12-02 17:27:02 [INFO]   2007-06: 1
+2026-12-02 17:27:02 [INFO]   2007-07: 30
+2026-12-02 17:27:02 [INFO]   2007-08: 33
+2026-12-02 17:27:02 [INFO]   2007-09: 18
+2026-12-02 17:27:02 [INFO]   2007-10: 47
+2026-12-02 17:27:02 [INFO]   2007-11: 37
+2026-12-02 17:27:02 [INFO]   2007-12: 85
+2026-12-02 17:27:02 [INFO]   2008-01: 171
+2026-12-02 17:27:02 [INFO]   2008-02: 174
+2026-12-02 17:27:02 [INFO]   2008-03: 236
+2026-12-02 17:27:02 [INFO]   2008-04: 155
+2026-12-02 17:27:02 [INFO]   2008-05: 71
+2026-12-02 17:27:02 [INFO]   2008-06: 66
+2026-12-02 17:27:02 [INFO]   2008-07: 83
+2026-12-02 17:27:02 [INFO]   2008-08: 71
+2026-12-02 17:27:02 [INFO]   2008-09: 32
+2026-12-02 17:27:02 [INFO]   2008-10: 96
+2026-12-02 17:27:02 [INFO]   2008-11: 184
+2026-12-02 17:27:02 [INFO]   2008-12: 223
+2026-12-02 17:27:02 [INFO]   2009-01: 239
+2026-12-02 17:27:02 [INFO]   2009-02: 260
+2026-12-02 17:27:02 [INFO]   2009-03: 276
+2026-12-02 17:27:02 [INFO]   2009-04: 290
+2026-12-02 17:27:02 [INFO]   2009-05: 319
+2026-12-02 17:27:02 [INFO]   2009-06: 356
+2026-12-02 17:27:02 [INFO]   2009-07: 374
+2026-12-02 17:27:02 [INFO]   2009-08: 408
+2026-12-02 17:27:02 [INFO]   2009-09: 449
+2026-12-02 17:27:02 [INFO]   2009-10: 545
+2026-12-02 17:27:02 [INFO]   2009-11: 602
+2026-12-02 17:27:02 [INFO]   2009-12: 598
+2026-12-02 17:27:02 [INFO]   2010-01: 589
+2026-12-02 17:27:02 [INFO]   2010-02: 627
+2026-12-02 17:27:02 [INFO]   2010-03: 737
+2026-12-02 17:27:02 [INFO]   2010-04: 827
+2026-12-02 17:27:02 [INFO]   2010-05: 920
+2026-12-02 17:27:02 [INFO]   2010-06: 1029
+2026-12-02 17:27:02 [INFO]   2010-07: 1119
+2026-12-02 17:27:02 [INFO]   2010-08: 1078
+2026-12-02 17:27:02 [INFO]   2010-09: 1087
+2026-12-02 17:27:02 [INFO]   2010-10: 1133
+2026-12-02 17:27:02 [INFO]   2010-11: 1121
+2026-12-02 17:27:02 [INFO]   2010-12: 1269
+2026-12-02 17:27:02 [INFO]   2011-01: 1380
+2026-12-02 17:27:02 [INFO]   2011-02: 1298
+2026-12-02 17:27:02 [INFO]   2011-03: 1448
+2026-12-02 17:27:02 [INFO]   2011-04: 1563
+2026-12-02 17:27:02 [INFO]   2011-05: 1704
+2026-12-02 17:27:02 [INFO]   2011-06: 1835
+2026-12-02 17:27:02 [INFO]   2011-07: 1875
+2026-12-02 17:27:02 [INFO]   2011-08: 1934
+2026-12-02 17:27:02 [INFO]   2011-09: 2067
+2026-12-02 17:27:02 [INFO]   2011-10: 2118
+2026-12-02 17:27:02 [INFO]   2011-11: 2232
+2026-12-02 17:27:02 [INFO]   2011-12: 2267
+2026-12-02 17:27:02 [INFO]   2012-01: 2601
+2026-12-02 17:27:02 [INFO]   2012-02: 2558
+2026-12-02 17:27:02 [INFO]   2012-03: 2912
+2026-12-02 17:27:02 [INFO]   2012-04: 3200
+2026-12-02 17:27:02 [INFO]   2012-05: 3286
+2026-12-02 17:27:02 [INFO]   2012-06: 3710
+2026-12-02 17:27:02 [INFO]   2012-07: 4475
+2026-12-02 17:27:02 [INFO]   2012-08: 5245
+2026-12-02 17:27:02 [INFO]   2012-09: 5887
+2026-12-02 17:27:02 [INFO]   2012-10: 6040
+2026-12-02 17:27:02 [INFO]   2012-11: 6121
+2026-12-02 17:27:02 [INFO]   2012-12: 5760
+2026-12-02 17:27:02 [INFO]   2013-01: 6542
+2026-12-02 17:27:02 [INFO]   2013-02: 7133
+2026-12-02 17:27:02 [INFO]   2013-03: 7752
+2026-12-02 17:27:02 [INFO]   2013-04: 8796
+2026-12-02 17:27:02 [INFO]   2013-05: 9593
+2026-12-02 17:27:02 [INFO]   2013-06: 10094
+2026-12-02 17:27:02 [INFO]   2013-07: 10940
+2026-12-02 17:27:02 [INFO]   2013-08: 11515
+2026-12-02 17:27:02 [INFO]   2013-09: 11668
+2026-12-02 17:27:02 [INFO]   2013-10: 12615
+2026-12-02 17:27:02 [INFO]   2013-11: 13350
+2026-12-02 17:27:02 [INFO]   2013-12: 13538
+2026-12-02 17:27:02 [INFO]   2014-01: 13993
+2026-12-02 17:27:02 [INFO]   2014-02: 13419
+2026-12-02 17:27:02 [INFO]   2014-03: 14343
+2026-12-02 17:27:02 [INFO]   2014-04: 15591
+2026-12-02 17:27:02 [INFO]   2014-05: 12362
+2026-12-02 17:27:02 [INFO]   2014-06: 10736
+2026-12-02 17:27:02 [INFO]   2014-07: 17815
+2026-12-02 17:27:02 [INFO]   2014-08: 11144
+2026-12-02 17:27:02 [INFO]   2014-09: 6104
+2026-12-02 17:27:02 [INFO]   2014-10: 21250
+2026-12-02 17:27:02 [INFO]   2014-11: 12749
+2026-12-02 17:27:02 [INFO]   2014-12: 4989
+2026-12-02 17:27:02 [INFO]   2015-01: 17181
+2026-12-02 17:27:02 [INFO]   2015-02: 10607
+2026-12-02 17:27:02 [INFO]   2015-03: 10897
+2026-12-02 17:27:02 [INFO]   2015-04: 14368
+2026-12-02 17:27:02 [INFO]   2015-05: 12676
+2026-12-02 17:27:02 [INFO]   2015-06: 10589
+2026-12-02 17:27:02 [INFO]   2015-07: 16222
+2026-12-02 17:27:02 [INFO]   2015-08: 11479
+2026-12-02 17:27:02 [INFO]   2015-09: 8888
+2026-12-02 17:27:02 [INFO]   2015-10: 14072
+2026-12-02 17:27:02 [INFO]   2015-11: 9970
+2026-12-02 17:27:02 [INFO]   2015-12: 11222
+2026-12-02 17:27:02 [INFO]   2016-01: 7571
+2026-12-02 17:27:02 [INFO]   2016-02: 8194
+2026-12-02 17:27:02 [INFO]   2016-03: 11708
+2026-12-02 17:27:02 [INFO]   2016-04: 6028
+2026-12-02 17:27:02 [INFO]   2016-05: 4331
+2026-12-02 17:27:02 [INFO]   2016-06: 4726
+2026-12-02 17:27:02 [INFO]   2016-07: 4486
+2026-12-02 17:27:02 [INFO]   2016-08: 4009
+2026-12-02 17:27:02 [INFO]   2016-09: 2824
+2026-12-02 17:27:02 [INFO]   2016-10: 2598
+2026-12-02 17:27:02 [INFO]   2016-11: 2167
+2026-12-02 17:27:02 [INFO]   2016-12: 1906
+2026-12-02 17:27:02 [INFO] Reference dates: static_train_start=Jul-2007, train_test_cutoff=Mar-2015, dynamic_start=Jan-2015
+2026-12-02 17:27:09 [INFO] Dropped level: grade -> G
+2026-12-02 17:27:09 [INFO] Dropped level: sub_grade -> G5
+2026-12-02 17:27:09 [INFO] Dropped level: emp_length -> < 1 year
+2026-12-02 17:27:10 [INFO] Dropped level: home_ownership -> RENT
+2026-12-02 17:27:10 [INFO] Dropped level: verification_status -> Verified
+2026-12-02 17:27:10 [INFO] Dropped level: addr_state -> WY
+2026-12-02 17:27:10 [INFO] Dropped level: initial_list_status -> w
+2026-12-02 17:27:10 [INFO] Dropped level: application_type -> JOINT
+2026-12-02 17:28:05 [WARNING] VIF: The design matrix is poorly conditioned (condition number=1.03e+04). VIF calculations may be numerically unstable.
+2026-12-02 17:28:05 [INFO] VIF: perfectly collinear (inf) features: []
+2026-12-02 17:28:05 [INFO] Full-dataset VIF > 10 flagged for: ['loan_amnt', 'installment', 'int_rate', 'grade_ord', 'sub_grade_ord', 'fico_range_low', 'fico_range_high', 'total_bal_ex_mort']
+2026-12-02 17:28:20 [INFO] EDA run complete. Writing OUTPUT_MANIFEST.csv as the final step.
+2026-12-02 17:28:21 [INFO] OUTPUT_MANIFEST.csv: 145 rows ({'unchanged': 143, 'changed': 2})
+2026-12-09 10:31:46 [INFO] Starting EDA run, parts=[0, 1, 2, 3], out=C:\Users\User\OneDrive\Lending Club Thesis\p2p-loan-dissertation\results\eda, clean=False
+2026-12-09 10:31:46 [INFO] Loading 35 windows x 2 (train/test) from data_mev_per_loan + windows_with_issue_d...
+2026-12-09 10:32:12 [INFO] Decoding ordinal grade/sub_grade from one-hot columns...
+2026-12-09 10:32:13 [INFO] Building deduplicated dynamic-pool (unique-loan) DataFrame...
+2026-12-09 10:32:13 [INFO] Pooled rows: 881900, unique loans (dynamic_pool_df): 198740
+2026-12-09 10:32:13 [INFO] Loading cached MEV tables (monthly series + publication-timed issue-month tables)...
+2026-12-09 10:32:13 [INFO] Monthly MEV table: 132 months x 13 series; issue-month table: 2007-04 to 2016-12
+2026-12-09 10:32:13 [INFO] === Part 0: verification ===
+2026-12-09 10:32:13 [INFO] Check (a) row-count match across all 70 window files: True
+2026-12-09 10:32:13 [INFO] Check (b) per-loan MEV spot-check on 1000 random rows: max_abs_diff=0.000e+00, rows exceeding tolerance (1e-02): 0, PASS=True
+2026-12-09 10:32:13 [INFO] OHE decode check: {'n_rows_checked': 881900, 'n_violations_grade': 0, 'n_violations_sub_grade': 0, 'pass': True}
+2026-12-09 10:32:14 [INFO] int_rate dtype=float64, numeric=True, nunique=174, sample values=[12.99, 12.99, 11.99]
+2026-12-09 10:32:14 [INFO] Target column: loan_status, values=[0, 1] (1=Charged Off/default, 0=Fully Paid per dataset_aggregator.ipynb cell 8's binarization)
+2026-12-09 10:32:14 [INFO] Total test loans across 35 windows: 173500 (expected 173500) -- match=True
+2026-12-09 10:32:14 [INFO] Part 0 PASSED both hard gates. Safe to proceed to Parts 1-3.
+2026-12-09 10:32:14 [INFO] Building static LR/RF population (static_train + static_test)...

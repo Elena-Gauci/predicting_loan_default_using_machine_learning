@@ -1,0 +1,54 @@
+{
+  "created_utc": "2026-12-08T18:10:16Z",
+  "script": "dissertation/scripts/national_mev/build_national_mev_by_issue_month.py",
+  "issue_months": [
+    "2007-04",
+    "2016-12"
+  ],
+  "n_rows": 117,
+  "rule": "value usable in issue month M if (end of reference period) + publication lag <= M",
+  "publication_lag_months": {
+    "UNRATE": 1,
+    "CPIAUCSL": 1,
+    "CSUSHPISA": 2,
+    "UMCSENT": 1,
+    "FEDFUNDS": 1,
+    "GDPC1": 1,
+    "INDPRO": 1,
+    "USEPUINDXM": 1,
+    "TB3MS": 1,
+    "NFCI": 1,
+    "SP500": 1,
+    "VIX": 1,
+    "RUSSELL2000": 1
+  },
+  "quarterly_series": [
+    "GDPC1"
+  ],
+  "transforms": {
+    "UNRATE": "diff",
+    "CPIAUCSL": "pct_change",
+    "CSUSHPISA": "pct_change",
+    "UMCSENT": "pct_change",
+    "FEDFUNDS": "level",
+    "GDPC1": "pct_change",
+    "INDPRO": "pct_change",
+    "USEPUINDXM": "pct_change",
+    "TB3MS": "diff",
+    "NFCI": "diff",
+    "SP500": "pct_change",
+    "VIX": "pct_change",
+    "RUSSELL2000": "pct_change"
+  },
+  "inputs": {
+    "monthly_raw_cache": "experiments\\Short term analysis\\data\\derived\\mev_raw_monthly.csv",
+    "checked_against": "experiments\\Short term analysis\\data\\derived\\mev_transformed_monthly.csv",
+    "gdpc1": "raw/fred/GDPC1.csv (fred 2026-12-08)"
+  },
+  "gdpc1_max_relative_difference_vs_cache": 0.0,
+  "checks_passed": {
+    "monthly_series_match_existing_arm_c_inputs": true,
+    "all_values_finite": true,
+    "no_value_before_publication": true
+  }
+}

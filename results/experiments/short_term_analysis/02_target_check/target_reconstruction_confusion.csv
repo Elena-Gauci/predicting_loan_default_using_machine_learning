@@ -1,0 +1,16 @@
+tolerance_usd,reconstructed,existing_loan_status,n_loans,rate
+0.5,charged_off,Charged Off,117324,
+0.5,charged_off,Fully Paid,0,
+0.5,fully_paid,Charged Off,0,
+0.5,fully_paid,Fully Paid,461007,
+0.5,AGREEMENT_RATE,,578331,1.0
+1.0,charged_off,Charged Off,117324,
+1.0,charged_off,Fully Paid,0,
+1.0,fully_paid,Charged Off,0,
+1.0,fully_paid,Fully Paid,461007,
+1.0,AGREEMENT_RATE,,578331,1.0
+5.0,charged_off,Charged Off,117323,
+5.0,charged_off,Fully Paid,0,
+5.0,fully_paid,Charged Off,1,
+5.0,fully_paid,Fully Paid,461007,
+5.0,AGREEMENT_RATE,,578330,0.9999982708863955

@@ -1,0 +1,80 @@
+{
+  "arm": "RU",
+  "study_name": "step3_RU",
+  "search_window": 0,
+  "objective": "validation AUROC (probabilities), window 0",
+  "best_value_val_auroc": 0.720377753493896,
+  "best_trial_number": 7,
+  "n_complete_trials": 30,
+  "architecture": {
+    "layer_1": 113,
+    "layer_2": 59,
+    "dropout_1": 0.4526142118058265,
+    "dropout_2": 0.20659329661874914,
+    "learning_rate": 0.00034484329059667677,
+    "batch_size": 32
+  },
+  "sampling_params": {
+    "sampling_strategy": 0.8837581271744401,
+    "random_state": 1
+  },
+  "feature_set": "national_mev",
+  "include_state_mev": false,
+  "input_dim": 135,
+  "search_space": {
+    "architecture": {
+      "layer_1": [
+        60,
+        160
+      ],
+      "layer_2": [
+        30,
+        80
+      ],
+      "dropout_1": [
+        0.2,
+        0.6
+      ],
+      "dropout_2": [
+        0.2,
+        0.6
+      ],
+      "learning_rate": [
+        0.0001,
+        0.003
+      ],
+      "batch_size": [
+        1,
+        32,
+        64,
+        128
+      ]
+    },
+    "batch_size_choices": [
+      1,
+      32,
+      64,
+      128
+    ],
+    "sampling": {
+      "sampling_strategy": [
+        0.5,
+        1.0
+      ],
+      "k_neighbors": [
+        3,
+        10
+      ],
+      "positive_class_multiplier": [
+        0.5,
+        3.0
+      ]
+    }
+  },
+  "sampler": "TPESampler(seed=935)",
+  "versions": {
+    "optuna": "2.10.1",
+    "tensorflow": "2.21.0"
+  },
+  "storage": "sqlite:///F:/Elena/mlp_extension/mlp_experiments/step3_national_mev/RU/optuna_study.db"
+}

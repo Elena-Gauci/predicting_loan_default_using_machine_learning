@@ -1,0 +1,122 @@
+{
+  "created": "2026-09-26T10:51:55",
+  "issue_months": [
+    "2015-01",
+    "2015-02",
+    "2015-03",
+    "2015-04",
+    "2015-05",
+    "2015-06",
+    "2015-07",
+    "2015-08",
+    "2015-09",
+    "2015-10",
+    "2015-11",
+    "2015-12",
+    "2016-01",
+    "2016-02",
+    "2016-03",
+    "2016-04",
+    "2016-05",
+    "2016-06",
+    "2016-07",
+    "2016-08",
+    "2016-09",
+    "2016-10",
+    "2016-11",
+    "2016-12"
+  ],
+  "sources": {
+    "population": {
+      "fred_pattern": "{s}POP",
+      "units": "thousands of persons",
+      "values": "current FRED vintage (revised)",
+      "timing": "ALFRED first-release date per state/year, releases since 2012-01-01"
+    },
+    "median_household_income": {
+      "fred_pattern": "MEHOINUS{s}A646N",
+      "units": "current (nominal) dollars",
+      "values": "current FRED vintage (revised)",
+      "timing": "ALFRED first-release date per state/year"
+    },
+    "rep_vote_share": {
+      "source": "MIT Election Data and Science Lab, U.S. President 1976-2024",
+      "doi": "doi:10.7910/DVN/42MVDX",
+      "file_id": 13887042,
+      "dataset_version": "10.1",
+      "license": "CC0 1.0",
+      "definition": "REPUBLICAN candidatevotes / totalvotes"
+    },
+    "believe_in_god_share": {
+      "source": "Pew Research Center 2014 Religious Landscape Study",
+      "file": "Dataset - Pew Research Center 2014 Religious Landscape Study National Telephone Survey - Version 1.1 - December 1 2016.sav",
+      "definition": "weighted (WEIGHT) share answering Yes to QG1 'Do you believe in God or a universal spirit?'",
+      "published": "2015-11-03 (accepted look-ahead for 2015-01..2015-10 issue months)"
+    }
+  },
+  "alignment_rules": {
+    "log_state_population / log_state_median_hh_income": "latest reference year first released STRICTLY before the issue month",
+    "state_rep_vote_share": {
+      "rule": "latest election with available month <= issue month",
+      "available_from": {
+        "2008": "2009-01",
+        "2012": "2013-01",
+        "2016": "2017-01"
+      }
+    },
+    "state_believe_in_god_share": "time-invariant (same value every month)"
+  },
+  "states": [
+    "AK",
+    "AL",
+    "AR",
+    "AZ",
+    "CA",
+    "CO",
+    "CT",
+    "DC",
+    "DE",
+    "FL",
+    "GA",
+    "HI",
+    "IA",
+    "ID",
+    "IL",
+    "IN",
+    "KS",
+    "KY",
+    "LA",
+    "MA",
+    "MD",
+    "ME",
+    "MI",
+    "MN",
+    "MO",
+    "MS",
+    "MT",
+    "NC",
+    "ND",
+    "NE",
+    "NH",
+    "NJ",
+    "NM",
+    "NV",
+    "NY",
+    "OH",
+    "OK",
+    "OR",
+    "PA",
+    "RI",
+    "SC",
+    "SD",
+    "TN",
+    "TX",
+    "UT",
+    "VA",
+    "VT",
+    "WA",
+    "WI",
+    "WV",
+    "WY"
+  ]
+}

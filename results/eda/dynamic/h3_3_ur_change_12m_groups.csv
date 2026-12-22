@@ -1,0 +1,7 @@
+grouping,group,n_loans,share,n_states,n_windows,min_change,max_change
+conditions,strongest improvement,72299,0.4167089337175793,29,34,-2.3,-1.0
+conditions,middle,44120,0.2542939481268012,37,35,-0.9,-0.7
+conditions,weakest improvement or worsening,57081,0.3289971181556196,47,35,-0.6,1.5
+size,small,9307,0.05364265129682997,17,35,-2.3,1.5
+size,medium,38067,0.2194063400576369,17,35,-2.0,1.1
+size,large,126126,0.7269510086455332,16,35,-2.1,0.4

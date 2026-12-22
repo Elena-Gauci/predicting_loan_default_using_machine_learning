@@ -1,0 +1,3 @@
+check,value,n,n_events
+"rank AUROC of issue_month_ordinal alone, test set, y_default",0.4920373673417977,89331,11071
+"rank AUROC of issue_month_ordinal alone, test set, y_early12",0.47160546999171615,89331,1424

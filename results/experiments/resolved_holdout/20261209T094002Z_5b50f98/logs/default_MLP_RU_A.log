@@ -1,0 +1,4 @@
+10:20:35 fit default MLP RU arm A: train (72566, 133), test (89331, 133), positives train 9,130 (0.1258), test 11,071 (0.1239)
+10:20:36 MLP/RU: 14 column(s) constant in the tuning block, set to 0 in the validation block
+10:21:01 MLP/RU: early stopping chose 6 epochs (validation AUROC 0.6247)
+10:21:06 done in 29s; best params {'epochs': 6, 'layer_1': 120, 'layer_2': 60, 'learning_rate': 0.001, 'batch_size': 32}; test AUROC 0.6594

@@ -1,0 +1,47 @@
+# environment.yml
+# Matched to Bernard Mizzi (2022) — Python 3.11.7 confirmed from notebook metadata
+# NOTE: TensorFlow installed via pip — conda has no Windows package for TF >= 2.11
+# FIX: optuna pinned to 2.10.1 to avoid sqlalchemy/typing_extensions conflict
+
+name: p2p-dissertation
+channels:
+  - conda-forge
+  - defaults
+
+dependencies:
+  - python=3.11.7
+
+  # Core ML
+  - scikit-learn=1.3.0
+
+  # imbalanced-learn compatible with sklearn 1.3
+  - imbalanced-learn=0.11.0
+
+  - pandas=2.0.3
+  - numpy=1.24.3
+
+  # Gradient boosting
+  - xgboost=1.7.6
+  - lightgbm=4.0.0
+
+  # Pin sqlalchemy to avoid typing_extensions conflict with optuna
+  - sqlalchemy=1.4.46
+
+  # typing_extensions pinned explicitly to safe version
+  - typing_extensions=4.7.1
+
+  - matplotlib=3.7.2
+  - jupyter
+  - ipykernel
+
+  - pip
+  - pip:
+      # Optuna pinned to version that works with sqlalchemy 1.4
+      - optuna==2.10.1
+      # TensorFlow must be pip-installed on Windows
+      - tensorflow==2.13.0
+      - tensorflow-intel==2.13.0
+      # Dissertation extensions
+      - fredapi
+      - yfinance
+      - shap

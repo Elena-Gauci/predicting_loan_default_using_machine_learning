@@ -1,0 +1,77 @@
+{
+  "arm": "baseline",
+  "study_name": "step4a_baseline",
+  "search_window": 0,
+  "objective": "validation AUROC (probabilities), window 0",
+  "best_value_val_auroc": 0.7281318317505713,
+  "best_trial_number": 22,
+  "n_complete_trials": 30,
+  "architecture": {
+    "layer_1": 93,
+    "layer_2": 45,
+    "dropout_1": 0.5048977205560465,
+    "dropout_2": 0.45033388415078657,
+    "learning_rate": 0.00015896247255993513,
+    "batch_size": 32
+  },
+  "sampling_params": {},
+  "feature_set": "state_mev",
+  "include_state_mev": true,
+  "input_dim": 135,
+  "search_space": {
+    "architecture": {
+      "layer_1": [
+        60,
+        160
+      ],
+      "layer_2": [
+        30,
+        80
+      ],
+      "dropout_1": [
+        0.2,
+        0.6
+      ],
+      "dropout_2": [
+        0.2,
+        0.6
+      ],
+      "learning_rate": [
+        0.0001,
+        0.003
+      ],
+      "batch_size": [
+        1,
+        32,
+        64,
+        128
+      ]
+    },
+    "batch_size_choices": [
+      1,
+      32,
+      64,
+      128
+    ],
+    "sampling": {
+      "sampling_strategy": [
+        0.5,
+        1.0
+      ],
+      "k_neighbors": [
+        3,
+        10
+      ],
+      "positive_class_multiplier": [
+        0.5,
+        3.0
+      ]
+    }
+  },
+  "sampler": "TPESampler(seed=935)",
+  "versions": {
+    "optuna": "2.10.1",
+    "tensorflow": "2.21.0"
+  },
+  "storage": "sqlite:///F:/Elena/mlp_extension/mlp_experiments/step4a_state_mev/baseline/optuna_study.db"
+}

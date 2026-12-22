@@ -1,0 +1,47 @@
+{
+  "model": "RF",
+  "sampler": "RU",
+  "arm": "C",
+  "target": "early12",
+  "best_params": {
+    "clf__max_depth": 5,
+    "clf__max_features": null,
+    "clf__n_estimators": 100,
+    "clf__random_state": 935,
+    "smt__sampling_strategy": 0.9
+  },
+  "info": {
+    "best_cv_score": 0.6524369223781512,
+    "n_candidates": 81,
+    "n_convergence_warnings": 0,
+    "pipeline_steps": [
+      "smt",
+      "clf"
+    ],
+    "fit_seconds": 12.410570859909058
+  },
+  "n_features": 146,
+  "added_features": [
+    "UNRATE",
+    "CPIAUCSL",
+    "CSUSHPISA",
+    "UMCSENT",
+    "FEDFUNDS",
+    "GDPC1",
+    "INDPRO",
+    "USEPUINDXM",
+    "TB3MS",
+    "NFCI",
+    "SP500",
+    "VIX",
+    "RUSSELL2000"
+  ],
+  "test_auroc": 0.6934601579708279,
+  "n_train": 72566,
+  "n_test": 89331,
+  "model_files": [
+    "models/early12/RF_RU_C.joblib"
+  ],
+  "finished_utc": "2026-12-17T10:14:04.838858+00:00",
+  "n_jobs": 16
+}

@@ -1,0 +1,9 @@
+hypothesis,n_tests,n_sig_gain,n_sig_loss,supported,detail,model,n_placebo_sig_gain,n_placebo_sig_loss
+H1.5,12,3,7,False,,,,
+H1.6,7,3,0,True,,,,
+H3.1,6,2,0,True,,LR,,
+H3.2,12,1,0,False,,LR,2.0,0.0
+H3.1,6,0,3,False,,RF,,
+H3.2,12,0,3,False,,RF,0.0,3.0
+H3.1,6,0,6,False,,MLP,,
+H3.2,12,0,1,False,,MLP,0.0,3.0

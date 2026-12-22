@@ -1,0 +1,9 @@
+population,loan_status,n,no_payment,flag_timing_inconsistent,flag_capped_primary,flag_capped_min,flag_capped_max,flag_last_pymnt_after_maturity,flag_chargeoff_after_maturity,flag_last_pymnt_before_issue,flag_impossible,n_prepaid,date_accuracy
+full,Charged Off,117324,1132,3761,9298,3761,9298,113,2193,0,0,,"monthly dates, +/-1 month"
+full,Fully Paid,461007,0,0,0,0,0,19329,0,0,0,380196.0,"monthly dates, +/-1 month"
+static_train,Charged Off,3881,17,50,125,50,125,5,96,0,0,,"monthly dates, +/-1 month"
+static_train,Fully Paid,16359,0,0,0,0,0,953,0,0,0,12333.0,"monthly dates, +/-1 month"
+static_test,Charged Off,41016,725,2610,6645,2610,6645,0,0,0,0,,"monthly dates, +/-1 month"
+static_test,Fully Paid,132484,0,0,0,0,0,0,0,0,0,132484.0,"monthly dates, +/-1 month"
+dynamic,Charged Off,47556,750,2826,7135,2826,7135,0,0,0,0,,"monthly dates, +/-1 month"
+dynamic,Fully Paid,151184,0,0,0,0,0,0,0,0,0,151184.0,"monthly dates, +/-1 month"

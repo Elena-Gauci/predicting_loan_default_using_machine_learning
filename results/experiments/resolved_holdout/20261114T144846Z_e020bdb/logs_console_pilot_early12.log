@@ -1,0 +1,13 @@
+﻿[grid pilot] 3 fit(s) to run (model, sampler, arm, target):
+   LR        none     A          early12 
+   LR        none     B          early12 
+   LR        none     C          early12 
+18:44:20 fit early12 LR none arm A: train (72566, 133), test (89331, 133), positives train 1,398 (0.0193), test 1,424 (0.0159)
+18:44:21 GridSearchCV LR/none: 28 candidates x 3 TimeSeriesSplit folds
+18:55:22 done in 662s; best params {'clf__C': 0.001, 'clf__solver': 'sag'}; test AUROC 0.7040
+18:55:27 fit early12 LR none arm B: train (72566, 134), test (89331, 134), positives train 1,398 (0.0193), test 1,424 (0.0159)
+18:55:27 GridSearchCV LR/none: 28 candidates x 3 TimeSeriesSplit folds
+19:08:09 done in 762s; best params {'clf__C': 0.001, 'clf__solver': 'sag'}; test AUROC 0.7040
+19:08:12 fit early12 LR none arm C: train (72566, 146), test (89331, 146), positives train 1,398 (0.0193), test 1,424 (0.0159)
+19:08:13 GridSearchCV LR/none: 28 candidates x 3 TimeSeriesSplit folds
+19:21:03 done in 771s; best params {'clf__C': 0.001, 'clf__solver': 'sag'}; test AUROC 0.7027

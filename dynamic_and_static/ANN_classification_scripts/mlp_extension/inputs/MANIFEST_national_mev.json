@@ -1,0 +1,46 @@
+{
+  "created": "2026-09-26T10:47:29",
+  "fred_series": [
+    "UNRATE",
+    "CSUSHPISA"
+  ],
+  "values": "current FRED vintage (revised), as for the state MEVs",
+  "transforms": {
+    "national_ur_diff_lag1": "UNRATE diff, value from issue_month-1",
+    "national_hpi_pct_pub": "CSUSHPISA m/m pct_change of month issue_month-2 (its publication month <= issue month)"
+  },
+  "alfred_measured_lags_months": {
+    "UNRATE": [
+      1
+    ],
+    "CSUSHPISA": [
+      2
+    ]
+  },
+  "issue_months": [
+    "2015-01",
+    "2015-02",
+    "2015-03",
+    "2015-04",
+    "2015-05",
+    "2015-06",
+    "2015-07",
+    "2015-08",
+    "2015-09",
+    "2015-10",
+    "2015-11",
+    "2015-12",
+    "2016-01",
+    "2016-02",
+    "2016-03",
+    "2016-04",
+    "2016-05",
+    "2016-06",
+    "2016-07",
+    "2016-08",
+    "2016-09",
+    "2016-10",
+    "2016-11",
+    "2016-12"
+  ]
+}

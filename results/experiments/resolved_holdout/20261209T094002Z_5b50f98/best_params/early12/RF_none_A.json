@@ -1,0 +1,31 @@
+{
+  "model": "RF",
+  "sampler": "none",
+  "arm": "A",
+  "target": "early12",
+  "best_params": {
+    "clf__max_depth": 5,
+    "clf__max_features": "sqrt",
+    "clf__n_estimators": 100,
+    "clf__random_state": 935
+  },
+  "info": {
+    "best_cv_score": 0.6561979762260934,
+    "n_candidates": 27,
+    "n_convergence_warnings": 0,
+    "pipeline_steps": [
+      "clf"
+    ],
+    "fit_seconds": 91.00449824333191
+  },
+  "n_features": 133,
+  "added_features": [],
+  "test_auroc": 0.6931810269548142,
+  "n_train": 72566,
+  "n_test": 89331,
+  "model_files": [
+    "models/early12/RF_none_A.joblib"
+  ],
+  "finished_utc": "2026-12-16T18:56:11.764412+00:00",
+  "n_jobs": 16
+}

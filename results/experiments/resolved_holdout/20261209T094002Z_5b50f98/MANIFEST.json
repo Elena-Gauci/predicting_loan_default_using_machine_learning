@@ -1,0 +1,1916 @@
+{
+  "run_id": "20261209T094002Z_5b50f98",
+  "git_commit": "5b50f9843dc68a89a8f7e6ef6f97a5c49ef9785d",
+  "config": {
+    "inputs": {
+      "source_csv": "dissertation/data/mev_issue_d_recovery/intermediate/p2p_lendingclub_filtered_sorted_by_issue_d_and_then_id_70_percent_with_ids.csv",
+      "source_csv_30": "dissertation/data/mev_issue_d_recovery/intermediate/p2p_lendingclub_filtered_sorted_by_issue_d_and_then_id_30_percent_with_ids.csv",
+      "chargeoff_dates_csv": "results/experiments/short_term_analysis/03_chargeoff_date/chargeoff_dates.csv",
+      "mev_transformed_csv": "experiments/Short term analysis/data/derived/mev_transformed_monthly.csv",
+      "mev_raw_csv": "experiments/Short term analysis/data/derived/mev_raw_monthly.csv",
+      "mev_issue_month_csv": "dissertation/data/national_mev/derived/national_mev_by_issue_month.csv",
+      "state_mev_csv": "dissertation/data/state_mev/derived/state_mev_by_issue_month.csv"
+    },
+    "data_dir": "experiments/resolved_holdout/data",
+    "output_root": "results/experiments/resolved_holdout",
+    "population": {
+      "term_months": 36,
+      "chargeoff_lag_months": 5,
+      "expected_snapshot_month": "2017-04",
+      "expected_cutoff_month": "2013-11",
+      "min_resolved_share_up_to_cutoff": 0.999,
+      "raw_check_issue_range": [
+        "2007-06",
+        "2016-12"
+      ],
+      "min_defaults_per_month": 100,
+      "early_default_months": 12
+    },
+    "split": {
+      "primary": {
+        "train_start": null,
+        "train_end": "2012-12",
+        "test_start": "2013-01",
+        "test_end": "cutoff"
+      },
+      "sensitivity": {
+        "train_start": null,
+        "train_end": "2011-12",
+        "test_start": "2012-01",
+        "test_end": "cutoff"
+      },
+      "active": "primary"
+    },
+    "composition": {
+      "issue_range": [
+        "2007-06",
+        "2016-12"
+      ],
+      "regression_window": [
+        "2010-01",
+        "2016-12"
+      ],
+      "regression_window_reason": "Monthly volume before 2010 is too small for stable composition means, and the US sample of Baumohl et al. (2024) also starts in 2010.",
+      "min_loans_per_month": 100,
+      "mev_lag_months": 1,
+      "spline_df": 3,
+      "hac_lags": 6,
+      "level_series": [
+        "UNRATE"
+      ]
+    },
+    "issue_month_ordinal": {
+      "origin": "2007-01"
+    },
+    "mev": {
+      "timing": "publication",
+      "lag_months": 1,
+      "source": "cached",
+      "live_fetch_start": "2006-09-01",
+      "live_fetch_end": "2014-03-31"
+    },
+    "state_mev": {
+      "enabled": true,
+      "series": [
+        "ur_diff",
+        "sthpi_yoy",
+        "phci_pct",
+        "epu_s_dlog",
+        "cpi_region_yoy"
+      ],
+      "placebo_seed": 935
+    },
+    "seed": 935,
+    "sampler_seed": 7013,
+    "samplers": {
+      "sampling_strategy_grid": [
+        0.8,
+        0.9,
+        1.0
+      ],
+      "boosting_sampling_strategy": 1.0,
+      "k_neighbors": 5
+    },
+    "lr_rf": {
+      "cv_method": "TimeSeriesSplit",
+      "cv_n_splits": 3,
+      "scoring": "roc_auc",
+      "n_jobs": 1,
+      "scaler": true,
+      "scaler_models": [
+        "LR"
+      ],
+      "lr_max_iter": 1000
+    },
+    "boosting": {
+      "n_trials": 100,
+      "pruner": "MedianPruner",
+      "validation_months": 12,
+      "max_boost_rounds": 1000,
+      "early_stopping_rounds": 50
+    },
+    "mlp": {
+      "hidden_layers": [
+        120,
+        60
+      ],
+      "learning_rate": 0.001,
+      "batch_size": 32,
+      "max_epochs": 300,
+      "patience": 20,
+      "validation_months": 12
+    },
+    "threshold": 0.5,
+    "bootstrap": {
+      "n_resamples": 1000,
+      "seed": 935,
+      "ci": 0.95
+    },
+    "ece_bins": 10,
+    "run_grid": {
+      "pilot": {
+        "models": [
+          "LR"
+        ],
+        "samplers": [
+          "none"
+        ],
+        "arms": [
+          "A",
+          "B",
+          "C"
+        ],
+        "targets": [
+          "default",
+          "early12"
+        ]
+      },
+      "full": {
+        "models": [
+          "LR",
+          "RF",
+          "XGBoost",
+          "LightGBM",
+          "MLP"
+        ],
+        "samplers": [
+          "none",
+          "RU",
+          "RO",
+          "SM",
+          "SM_BL_1",
+          "SM_BL_2"
+        ],
+        "arms": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "D_placebo"
+        ],
+        "targets": [
+          "default",
+          "early12"
+        ]
+      }
+    }
+  },
+  "seeds": {
+    "seed": 935,
+    "sampler_seed": 7013,
+    "bootstrap_seed": 935,
+    "state_placebo_seed": 935
+  },
+  "package_versions": {
+    "sklearn": "1.3.0",
+    "pandas": "2.0.3",
+    "numpy": "1.24.3",
+    "fredapi": null,
+    "yfinance": null,
+    "yaml": "6.0.3",
+    "python": "3.11.7 (main, Jan  8 2024, 05:55:31) [Clang 17.0.6 ]"
+  },
+  "row_counts": {
+    "train": 72566,
+    "test": 89331
+  },
+  "input_files": {
+    "/home/User/p2p-loan-dissertation/experiments/resolved_holdout/data/population_targets.csv": "39da6390fc9d1c4abed506899a8e5d6ce9121b975879ed9365256024aace8edf",
+    "/home/User/p2p-loan-dissertation/dissertation/data/national_mev/derived/national_mev_by_issue_month.csv": "0ccd64ceb69f4f1053f9c9a45f5fb480e01fe86f9665a76c5e5540f580385988",
+    "/home/User/p2p-loan-dissertation/dissertation/data/state_mev/derived/state_mev_by_issue_month.csv": "1cbee8a9d900108158be7efafd666cab6562c6a2ede6ad2b3afb955597e14b33"
+  },
+  "output_files": {
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/config.yaml": "e35a5d9a0cfe9601c6f533efd32023ca6af87026f42eb998a38aa8e3d3024f4c",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/run_info.json": "4a357a0b1334406ae6b4ae413a3ed9ba8431a474bd387b683bb6ec46bd44fbd2",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_MLP_RU_C.log": "aeed3afdc41cd8ecfe2f63289e5332324b9ff90ed93e5514feb080ed06f06354",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_LR_RU_D.log": "6d53ffc17abf9381d9854a2e7072c3e49d8c959bd77f78ca6796ce29212b629f",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_LR_RU_D_placebo.log": "b92dd3dd80149a88beb4ecf1648a9fc5dfbc4c32912dba8dbb57a8a682daea4b",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_LightGBM_RU_C.log": "d9ea0057ad895fabd254054e8cf18b784d9f6dd2a9de90ea79c5635c0d2afbc4",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_LR_RU_B.log": "eb24f14288000fb0469a48af8c2eeed0fd3a1eac2ab95c35973a52e6690edd16",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_MLP_RO_A.log": "0ae65bb9e489da265ef4d52bc66d7132d81c6367f8bb9eeab7961f8888fba285",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_MLP_none_B.log": "3891fe398369411e7c52d63a13d44dd3614309c8b39abcf4480862a520515af8",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_LR_none_C.log": "57ace59be9e0601dc8c4070c329d5715162836041b098e9147585fa6c61f9650",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_LR_none_D_placebo.log": "bf73a12240a5fe1b23746b804a99baa2b51fa6d3e945df5c743fccadcb8b1e86",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_LightGBM_none_C.log": "ffafac063539f395daa89f6baebd1bf739a540892755bc4131a3ee255dd5ab72",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_RF_none_D.log": "9e17864e4ed9c5e0cf1d3cb7143b0a1021e8ff04464bfb6f465d81a39ba74b8d",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_XGBoost_none_A.log": "b442f29e6cd3d82fd0d17e14a38c3d7ae03d4b0b010c6d9e2498d79520ac1a29",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_LightGBM_RU_A.log": "75acd6c383d4d3c5de1a1d9f8624d1fab2a776fd94ddae6c88caffe59da4ce16",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_LR_RO_A.log": "b72333b828c6108c69c13a8682ededaba75fc48d55b7b821963c45a7880e22b3",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_XGBoost_none_D.log": "f003f8b8726eee253592264746b3d3fe7f44ea839074778dd53337b33d0bd716",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_RF_none_A.log": "dd1f012f6a1fa1e0a001e387ef1b3d69f4989ab783114685570af297bbf68853",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_MLP_RU_B.log": "2503e95e17094c1100284b92a84317da70ce43e2592953dede82fd3b170f6596",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_RF_RU_A.log": "12146f5b3c0352c31faa6a89f7fa71b7689fe947f2d4730fadcea61898d75ca7",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_LightGBM_none_B.log": "cf5ea71e2b1d40aefbfddff260fa8ccedbb8564de65349f07c77f2b812141701",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_LightGBM_RO_D.log": "f1f1084ffb3aadbfa6f997af0ac30ab63095274e691a7f86403486be14d3ba59",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_XGBoost_RO_D_placebo.log": "15d960a02dd24b6a318f2afcbf30e7e4a5003a36a0d02dba52c08a8ca244c7f7",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_LightGBM_RU_D_placebo.log": "983cfab1d95b954ed3736c732d11879e084a7168eedf8bc04070b3ef359ba91c",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_XGBoost_RU_B.log": "16c746000522770d5f7a60b687bb270b92702c3f98f0a29e12f98c529bc3a9d2",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_XGBoost_RU_B.log": "69fbec1bc907c2fb7c42956cb3a4cc3e51f98535191117980311cb98761b08e5",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_LightGBM_RU_D.log": "96de2018f9981388c045d6a011336d3179e6af0a0c120b7c2304518357b5cda0",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_LR_RO_B.log": "86ff985691fff3269e7127d50b8c76a49c57510954fb4ef1ed616edeb6b90087",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_RF_RO_C.log": "ce767f13b78bd361c31b94639c87e16108801c312108cd91f95b48a5f7585f14",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_LightGBM_RO_B.log": "bdbfba351208b9143769ba5199bd00bd8dae9ed42d9787c4a475b976f6f4b42c",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_RF_RU_C.log": "147a84519e198aac87e0ef2f217a43097c99de3fe5d10824d4547f13c6120bdb",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_LR_none_B.log": "567a23b7346c58b7499b1485a690619b80f4daad3402183367756c045e02d131",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_LR_none_B.log": "bd1af74bf5bda48d847db9ef50104a76f4e9df67c502189ffc4082c9c052b1f3",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_RF_RO_C.log": "db439855ddb723e0637c8572e8cb710f407995dc18860b2fb28fd6ddae363fc3",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_LR_RU_B.log": "524b51f969171415657dc1c9baf3d970d64262a6b4dea339fe844fe211c41988",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_XGBoost_RO_B.log": "0a7dbfe6d46eaa5fb4d4feb162e3e2760225dd1f1cb23955a832f2ad85a9ab04",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_LR_RU_D_placebo.log": "39c9f36889a98e932cb947304c4f53fa3748cf274ad614cbf157955c87bd0ba6",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_RF_RO_B.log": "d4cc378882fc899e2b98b6702849b5d1c4aee0d6f4a8a7f5c3d3f25153266df0",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_LightGBM_none_D_placebo.log": "107fc06df4f3f4e8a07c95d43704541615771ca76abaee9e9ff38d49b3a80e23",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_LightGBM_RO_C.log": "0d5fb142a72161a44bb5aa2100ea6dff6019f887394673a5451db774a31c13a6",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_RF_none_B.log": "1ff34db4e4af3f96ace95dd9a8a9b33ff9a9a2ed57b802623fd488c1cb8efca5",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_RF_RU_A.log": "106e1b4507515947762782aa43f6f13b0293ce9825aa5590fc9d96cb9d79d336",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_LightGBM_RU_B.log": "5319c5bfb3ca2237cdc1229e5d41ead9105fc8053d99d66cef98215d95bb8df3",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_XGBoost_none_D.log": "162235c942060737251d01dc23ef3de71fe9098e45fb05380ffb986071c140cf",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_RF_RU_D_placebo.log": "8d24f818b65d74de100866a791af6df46711ab0b505902b806c5e1138a467fb5",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_MLP_none_C.log": "5c20e031395a0aea53ec74ea598c1235d9eaa94000b168228da9aaa851a0f061",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_MLP_RU_D.log": "1284b22f73e9210053d7dfa42dd323a29332e9abcd0c769a721356a6576d9e0a",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_RF_RO_D_placebo.log": "1deeeaeb405e22adb55b63f9a5c1ece585b31979cc5b2a4f6d480caae2f07147",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_RF_RU_C.log": "606180613ab4805d51bdff4800143694ed6ac543d2d1780a16231fbe51060d08",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_LR_RU_D.log": "21164834de0352301091cbe76c314ad225a4aace1833564fb38105c90e27dc18",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_MLP_none_D.log": "6d460698d45d9e2032567c9e2254724c8b399fc13c55caa573bd106199b0d559",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_XGBoost_none_C.log": "fbda2d1a04b6e99103c47b2c8983c458f4320ade507d653f2a1a5455bda03cba",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_RF_none_C.log": "e20aba72e28819946ed340b0e05bf91516d9300bf697ca555180578ad94a8206",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_LR_RU_C.log": "283c831a1a1b08505c6ba1e481963e3587168daa49e6474192135b17c166ab17",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_XGBoost_RU_C.log": "702d16ce7d0fb52265ac41d84ec15a47c7cb0b4feab6ce36d00d5bd1c1f14cca",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_RF_RU_D.log": "6a68c588619aa0c5cac417d60951070699a0ab3a456fa5f0e90768c24e0f887d",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_LR_none_A.log": "97dd60f5c03614926fc456fde0ec1d3712c1ead5e425ad1a71777b765a855a63",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_RF_RO_D.log": "c404352134eb829162de187e2e15cb521747526d5ec92d622e447d8ded77a05d",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_LightGBM_RO_D_placebo.log": "10f841f49d18468e9061c205d6bcb5c062ce6568aef5da91259b4ec42d7ef745",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_RF_none_C.log": "52827f7dc9b64038281512f2a965a355d3b214a14000f9dcef1b51b4ec175a1a",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_XGBoost_RO_D_placebo.log": "f3fa6b0040bbebcc3bc05518295fd62a54704ec6d38f4f7d740fe10457102318",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_RF_none_D.log": "9d248c9a11e7e8ba0a93ef75507aed892280b4f2c1456f08e2e8c3ffac2a817d",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_XGBoost_RO_B.log": "5cf8919337abc27aabbf09b5f4409278fc2a5b4023d167aa3777a4521dd2c4d6",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_LR_RO_C.log": "fd2ce26aea0820dd22f748cced3c47cb647c78e7ea79263c4dae6071bff88119",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_XGBoost_RU_A.log": "43eeef0071640e1dd924c27920892917d050f0fba95eb9dd0c937ed527092c13",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_LR_none_C.log": "ab7676a3d836ec2e93f239d888bd1afe16bffa0492caeb3877ed6d136091df12",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_MLP_none_D.log": "97b758bacc809bac92045ea710304660785ddb54d414cf4b8b26094740bbcc7f",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_XGBoost_RO_D.log": "2aacbba80af35a7cd2c9b3e5a7d4b055a0c894ed22753785c126d9508ebcec39",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_LightGBM_RU_B.log": "4796cfe7b6ad940b80f1f2f52b1b934812877e25a4e11664f9deb9718d28aef2",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_RF_none_B.log": "3de9283aab4f92b4b3fb69e86a33edbd76ff0effd71945c6508de9a27ef90e14",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_MLP_RO_A.log": "a2ed907c47d04e313fb9841efffd7b4c59e3cfc26746f2351401d9b9f2806e2a",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_RF_none_D_placebo.log": "12bd655ac6073e50bb93aacce7e6e6c7eab471e0187d526d0a47226af4e57deb",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_MLP_RU_D.log": "95b2873bca0ffd8d3514483ef5e518fc033b0af61ecc095d25b3d6a7acc0b0b6",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_LR_RO_A.log": "9c6a8699183ed1d07470bfec8753525693ca2378a09968afe15ca8aff469c3d1",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_LR_RO_D.log": "ea83cbeb8bacf4008953fcc29b22be70c0efb55839de139e4805cfa35c7c56ef",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_LightGBM_RO_A.log": "39a7236c6150b6c76f7ceceb81a09e131ea1484890f478e0a59f6cabebf6e765",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_MLP_RO_D.log": "e6004ad4fbf80a458e70a9bb2a723f65f54fc438ebf940c2f1ce732994e742ae",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_MLP_none_A.log": "46780e62da70dd031b8efccf17df7f268e45e85c8fa0091b00a416000a6f253c",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_MLP_RU_B.log": "0155f3924090d348fc7c423fd80880457699ab604258d67b2af754e9367329e1",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_LR_RU_A.log": "4bd80f82185c8b5879fbe9c22e57da55a49a04a73229adceda5513ca0692c5c2",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_RF_RO_B.log": "a3c85ba6d96fc6bb51cfef09dc878784bdcce2841a214a9c7e645e7768548202",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_MLP_RO_C.log": "a80946cc54d8de72a777c01fdc21fdc0dd1d51078dbd6ca932c6f77854cbde51",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_RF_RO_A.log": "65b3c8e7b61dbf70d6b467c31afe41711d9fd888e5f1827e9702dc79bb06724d",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_XGBoost_RO_D.log": "54723a6904476067540de54d2c13f51f38574ef8419bb073ab7c51b94f17a00e",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_MLP_RO_D.log": "06ed7c274156022a10b3aa97058ee67378197a9c9b872c5cc06b5f4df3c860a3",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_LightGBM_none_D.log": "e3e59966693fe8aaa684e81bf364048a4b11f751915ba2b85e15f015de95d9b9",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_XGBoost_RO_C.log": "85dcf2451adac05b70abb918668682fab5e40ac499da83412a20e81262ced63e",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_XGBoost_RU_A.log": "e1a928bc68fb8355c6318b8bd8f13079337d9dd6c54d0c20bf1fc20e2edff87c",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_MLP_RO_D_placebo.log": "5f677c802be141acaaf01796bd1267799ca7f942d69feef3ea80d2f22e2efc3a",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_LR_RO_D.log": "503939b75330b2155596e8a3d79b7c081f83ec90c0fb446bcd88dd8e911b0fea",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_XGBoost_none_D_placebo.log": "c77c803086c58aac9d05449f5088b323632cc9f1cda7f89dd8e377b84b236dbf",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_LightGBM_RU_C.log": "39e28cdc0c930ecd29ca634bb4f81084e6b4a1cb9e70a73674d6054655026979",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_MLP_RO_B.log": "dee515d8801ca8ad27c34f7fa63416ffb4c0ae1069b160083ee7046cef80f134",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_XGBoost_RU_D.log": "1c5f870e605ba59464127248964aacac2f29ad3769ae119f702da4bf41b84714",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_LR_RO_C.log": "b523683e8cf23bba934402fa5ac43765c3cae36ff4b624e61eaa941c11be464c",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_MLP_none_A.log": "23f6fdb357e50fd2bb6533331367b53c4d598095854ff950df31072f7235173e",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_MLP_none_B.log": "7f93764fa2d1bcd3aa6be962f343038281607e2c03d64bee600fb51399a6400a",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_XGBoost_RU_C.log": "78a21d557f53971537e88e3c00ad28049dabf704acf7aa57aae3dbbd8c83575a",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_LR_none_D.log": "e4a504abaa9109465948c1e3f73dfe0d78a98ddc7aaee536f11e160b870ba82e",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_XGBoost_none_A.log": "7d10c66f9ab29c4c7cac25c5760575d08aec95958764bfebc0940a050e60a588",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_LR_RO_B.log": "1dae7972e16bedfccebabcf6de110681c4c080d8afa2da6ffd465731e62aaf8a",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_MLP_RU_D_placebo.log": "d9751f4ab021cb61a5abbac24b16bc628d6b525add092563323bfcbe1dbb2f2e",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_LR_none_A.log": "a17ff0f6d877ce724f3f15a93f03c8e5e3cfc79e0068052407c804aef4b5516e",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_LR_RO_D_placebo.log": "aaffed458e9f0e4d09569f378174389fb4820698b4abcad438f8ff4e27e6a9e6",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_LightGBM_RU_D_placebo.log": "e019cc1dedeee4c003402a3f98600ed2076e1779d504dbc4c5795116d4767424",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_LightGBM_none_D_placebo.log": "f2489a103e989e1ab62049eb4338812605308f1d266a11cb9258612ad19079ca",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_LightGBM_RO_C.log": "a8042bec051439a2f95c0af01cdd2ed4eb05e70ab762debef6f83f92c8be6312",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_LightGBM_none_D.log": "c0066a10e721fc3566570be5748b2e6e81f0df38de043d4f9bdcca5514d65984",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_LightGBM_none_C.log": "a4c9f55b74c9ded92475838ed8e83ebc73f3f3c089e8fa1f5c0aa404649171c5",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_MLP_RO_C.log": "bab593c1ee9c7ee520a04838e127a45c5ec61639bf884b3a85d04103f67f436f",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_LightGBM_none_A.log": "1b03ec750a45f91fe4d02bf6bd3f8a0f51f30bf6cbb200bc90fd8ad835e28de2",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_RF_RU_D.log": "ecdfe2efd29dce4bb54515971dcabae1635a4be34484bc8380ac256a61982069",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_RF_RU_B.log": "dac4d15c7bc6360dee29d990d5aafff645b6a2306718a6807bc7b5387370f942",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_MLP_RO_D_placebo.log": "3bb6317d4a51cbd373687e8ec553191161024f6cba2b697cc1bde6adbb37130d",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_LightGBM_none_A.log": "73d29deab5ff9920ad2607721d49ed77b15943fca47a1e7f95b21934a00f0115",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_XGBoost_RO_A.log": "9453ca52c2a563a5929316dd2e17f2b2bd802a67d4a5250ae3a5989d27cd19fe",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_XGBoost_none_C.log": "fe9d362e66c4b5b15493026890d0ab9e239108123f276023f15fe26c9d3a2a6b",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_LR_RU_A.log": "a283336fd5211e250e7a618251d84450e2aac952a047299261291e70468c5ab7",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_RF_RO_D.log": "2ab86799e916e4c7fa13b005495b8a118ac97d9c2d8543d7c78e432bf656310a",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_XGBoost_none_D_placebo.log": "6a757e32029b7c3e29fc763dce8b7f44e47622757c8745fe13fc3e296965579d",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_LightGBM_RO_D_placebo.log": "9a6a2e4c4f733dd6bac1c87ff09fe1add08e7abc029a37ae0960b93fb9933c5b",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_XGBoost_RU_D_placebo.log": "fdc4d5cb75f0eb178947d4b5111b29ae1fa4d0db61256d5a91e6a7167cb6db6b",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_XGBoost_RO_C.log": "aa1c84d38037141884d3778abf3e6441ae30c22262795ae618a7586a211b3078",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_RF_none_A.log": "1f04b9ec7753618a192a40e72f9bddcc724324a988ea3cf64113876510ef4586",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_LR_none_D.log": "ed161f3257ec0a57b86002c8c1d9444eea4773b0a777ca1783b1d460ceb5d31f",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_XGBoost_RU_D.log": "1d505cbbc9a0cd1efc9c467b1512884db3d1253435ca21bb67a0360bf1d1be27",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_LR_none_D_placebo.log": "763cc07abdc597b1912f131a2f0f2ab58f396383c22d4c385d7d6dfded11e4e2",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_LR_RO_D_placebo.log": "3be536f8fb8c3dba5361596ca3f5d8bf52972084dc32235716be82c4c3dbaf07",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_XGBoost_none_B.log": "69ff4b5e4fff2ec8e72d243c042a1ef8282b696c5e2866d6868c89c99d593173",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_MLP_RU_D_placebo.log": "9bf88c142b1cf3627656b5ea27240aef085f323d9385c1109f8715f8b15f1814",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_RF_RO_A.log": "48dfb7cc31e7beab94365000b9dccd927cd02c0b36c8dccd58d6f0da0d2cbf8a",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_RF_RO_D_placebo.log": "9cdb4aed104067dd5aa49662ff0110f9080912746b7b952b2d2eca359addf4c6",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_RF_RU_D_placebo.log": "55853f0084bb75e4d38d5e50b53a25c272a5774077d63d85779c910647f03baf",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_LR_RU_C.log": "072ca5ff42905be04fca6e26ab957f75164186db8df8ef543ceb83f3a96fcde9",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_RF_none_D_placebo.log": "00335e99eae49b503748ecc1977a72437e1859a01fa56d58724f79303bde14a0",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_LightGBM_RO_D.log": "0c6b44e83cf38e03e90b87681155a739cf1a9b7c81ce93f8ffb5b0bbd8343cf1",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_XGBoost_RU_D_placebo.log": "58b990d2af2aa5e2ee2525e1cc39f18801d26c22ff2aa6cf558a4a538258fb72",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_MLP_none_C.log": "e40394b33e701d2781e5f13af5dfe66473bd7569592b7c37d49b03c791269433",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_LightGBM_RU_D.log": "1b5fdee4cce2428c9899ca9667059d69d4dd9075f48692f0b8233da2a6792af6",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_MLP_RU_A.log": "dcffca7c5c7ce21ca4548aca65f70824884f4f2176378e6f44cbad719ae706b2",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_LightGBM_none_B.log": "410a11d9e892ca35e2b5ecb53e97c9eb95a3c078867ec26796b50a50a61e7754",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_MLP_RU_C.log": "5a0ae04408ad57e75c2f0146415b75e0e2b92f535d2669ce2cfd6646b5d0d40a",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_LightGBM_RO_A.log": "3d03bd012b4faadf21df291d394b758882705931d26c04c01428ac3de0696401",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_LightGBM_RU_A.log": "d005b15c457ab701da9f432025d6cce9918d9b9c3f971e78b1874cc71e4feccf",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_RF_RU_B.log": "7788aeb0bcb665432c16e6f28812098515d5b75e5d278e7f0f28effffb41c0fa",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_XGBoost_none_B.log": "260d9f2fde7aabdff2c9ba3b3ba9bf89a0ff1de9fd772f78d8bafbee5ee99f2e",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_MLP_none_D_placebo.log": "2be8aebf4d474fc978e76acdb6d0b82965138acc67f46f9d160bbd5b9adc544b",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_MLP_RO_B.log": "e2c02ee9c66a7595086bcdde4e3700a0fcae1c87170ca452018293e8dbf77f8f",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_MLP_RU_A.log": "2267295c547b86cebf0160df29767c6b81cc23cf7b8cf2d1c4faf85296bcad5e",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_XGBoost_RO_A.log": "d45158a0075a7e9e68a49a17bb55b42e7d3934ec3f44794c245bc4dbc9222dbc",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/early12_MLP_none_D_placebo.log": "7066372e2c868491d8db3a2352d5d9548c6558d2a3edbc5d9e72df4045e5252e",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/logs/default_LightGBM_RO_B.log": "07150588180326878856fcd3e7a9ca7142580eab9db3c81f683dbcbb753f602b",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq4/per_month_auroc_citl__MLP_none.png": "0f23e2739f2d945dc77dcc42e574d9fe1c0dc287c14caf423f8e6eee055400fc",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq4/reliability_by_arm__LR_none.png": "38926ebd748dbbbb2d227637bcb73004ce36ffee57c1c0257b78fe61752426dc",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq4/reliability_by_arm__LightGBM_RO.png": "44829a8fb370995d81d7e8b2a6f2c82b5086168b1867f90fa642dd4cc161a02f",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq4/per_month_auroc_citl__LightGBM_RU.png": "6a350a227fd08c48ef534de363bb92a249d29017b32f00d412637e82f797ada0",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq4/reliability_by_arm__LightGBM_none.png": "e3e4866ab5273f7a0779022ac27d8f956d75e366f9dee5f87678e243a60f0ea2",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq4/per_month_auroc_citl__MLP_RO.png": "3b84f0662d0f48da95a2a1d1372a053e5f13329d2b6dd464de12b1730c09cb24",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq4/per_month.csv": "5c98c056bd6591e94e8ac3acbf69a5a743c2aceca9303995855186b80ed9b97a",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq4/per_month_auroc_citl__XGBoost_RU.png": "6d703480aeb4419b3f96accc9ba7101cc8f4714a1dfadc26d2bee57b36f18a63",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq4/reliability_by_arm__XGBoost_RU.png": "256fb1213f7fbbd2db76e5a1ff63c5e266bd7174006e89f43fc3c6220cf35ce8",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq4/reliability_bins.csv": "09d13bf522c33721184bbdf3587cd5a813fff47d429bf5dfb3df55a767c0a512",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq4/per_month_auroc_citl.png": "e4155afded4fdc12f7190264d91c96795e654bb21921acaa2cff268cf5abc3ae",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq4/reliability_by_arm__RF_RO.png": "329b842fee32aaf4101db29df8e197d7d29b440cb93571ca13f232ac1b036a2b",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq4/model_free.csv": "68c4d979a823333f7b464902d256869429903ebc0d5fa4310b9e5eff913419e4",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq4/per_month_auroc_citl__LR_RO.png": "d2e277f1af8f61ebc2f364dc041117c3891cc310d225988fa06f402d08005d72",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq4/reliability_by_arm__XGBoost_RO.png": "c49396b1393cd77dfb96e6e61347ab5f869d8cbb0557cae837c8415e63cf742d",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq4/reliability_by_arm__XGBoost_none.png": "cbaa57c65132e78fe822936ac8fbb771be90eb22e5e5a5c57bd32a020039533e",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq4/reliability_by_arm.png": "38926ebd748dbbbb2d227637bcb73004ce36ffee57c1c0257b78fe61752426dc",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq4/per_month_auroc_citl__MLP_RU.png": "578e2514d27b89a5b8c48ba1d34c2db294ed6b15dcbc4d03c05564b2b9466c4e",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq4/reliability_by_arm__LightGBM_RU.png": "938b16e9ecc7a8c1d11e1ea20c9163646ed28e46710276f23780142284b45821",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq4/reliability_by_arm__LR_RU.png": "e941f1e53dcfc83d160200285480d71cda088358caab65bf8044caf6208f22db",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq4/per_month_auroc_citl__LightGBM_none.png": "ca339d151a0e29b0cac3410f9fa6f09b8a375df5c7d0a0f8c96b665ce7f69a50",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq4/per_month_auroc_citl__LR_RU.png": "f0b04f7a13e5e51eaac55e3500d02c4d4e07283cda0934b9a6c61b7b3d7311b1",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq4/reliability_by_arm__RF_RU.png": "74828b55bbdc46f53bb99e75a843513d8e489f0d7cbdd338d18d7570d1e0e494",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq4/summary.csv": "37fe2e52abb037b17b738692e15c7951eb8bfe447ca8da6cf2c77cbc217e41d6",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq4/default_rate_by_issue_month.csv": "e380ddea8a20d208eb9af5992f1e072b6512d4aade7f50919bfab3d619a889cd",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq4/reliability_by_arm__RF_none.png": "a118a5dbccf5ef84105d93b7c2980cd641e4a99c5901381811a652d2794e6531",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq4/per_month_auroc_citl__RF_RU.png": "58cd8eda64d0a1f993d9b320e3f49eb7746cdfe58421ff075be64743ab9ed8e4",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq4/reliability_by_arm__MLP_RO.png": "da1a22f48dd423d103a7c6bbe36ff53f06092792af8bd27c193f8852d0ad795c",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq4/per_month_auroc_citl__RF_RO.png": "7220292f9a90d06954b6f2015f7d83f4511d64e1ed875d6553842eeff874e6a6",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq4/per_month_auroc_citl__XGBoost_RO.png": "3b99b8c4560879aa521aee667d55214208f52ed1c5c2957fc95bb8e3efbc1733",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq4/reliability_by_arm__MLP_RU.png": "54e09227a29bb5c3028c25440d5772bd7caf8862205ad5b890edf9fed842252d",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq4/per_month_auroc_citl__RF_none.png": "8773990bdd81a07ed19f81fa29d4a9bf35b45e9c117c4cf3e5d533d2752dccf4",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq4/per_month_auroc_citl__XGBoost_none.png": "f294ae54e29e66712394ffec4581248ab184c2387383201bbaa897a20d9506e9",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq4/README.md": "a161c14b7aa0f294be1d8a6aa4a8faa45ee41cc02b7772cdbb1ffa37845b33d5",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq4/comparisons.csv": "7625f8737d3cd0d122355c1af526e96347598641995ac368270ad954f4575b4e",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq4/reliability_by_arm__LR_RO.png": "e09d35f1fccb5a59ebc4990e1cced92a7981148f359baa3d7d9a34f531aa83ca",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq4/per_month_auroc_citl__LR_none.png": "e4155afded4fdc12f7190264d91c96795e654bb21921acaa2cff268cf5abc3ae",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq4/reliability_by_arm__MLP_none.png": "c60b820cbeff15a013e3e67feffc3a0656f7f1ff1e9b913c4a3a028f7b56d9f7",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq4/per_month_auroc_citl__LightGBM_RO.png": "a0c88d64ee5d47d76db12a5720bc559ce0b992819f8d6c3f1852feca572a77d5",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq5/early_model_per_month__RF_none.png": "555fbe0294531c0ac7e172a41c2961edebd6d4bc1087459edd6a3c3501acd095",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq5/early_model_reliability_by_arm__LR_RO.png": "780ca5be3b0cc2d5e4f7c574e7354edc783d34c60a6ea5311d347468b619440c",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq5/early_model_per_month__LightGBM_none.png": "dcccf8bb21ea702cc7df3c8ece3ac3ce7774e5465109550ec6c1032958411f31",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq5/early_model_comparisons.csv": "f9eec920518d8ae35e89e82e86090269c31d0ea74b996512142ff8e3599028a2",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq5/early_model_per_month__LR_none.png": "73a4b907c011821525d9e7969e8ce82cbe2a74e073a295baa17614c02ff7206d",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq5/early_model_reliability_by_arm__LightGBM_RO.png": "b19333317b0c8d5f3476fbf6b29b745a28d9269fb8b39e1278df9120e69620b5",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq5/early_model_per_month__MLP_RO.png": "5008b42a6462192fdf6b2f705ae1bb6ced44177fe0befec9f2a09206dadfcab9",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq5/early_model_per_month.csv": "a8ef1c74f9c0ce62a94096e089565742cfad66c5d56932a77578c1ad06579a31",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq5/early_model_per_month__MLP_none.png": "b5b688b8c02bbb68dd9aa22c617bf9ddfd251f845ff2c827aa4c840e6b6f3bb3",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq5/early_model_per_month__RF_RU.png": "80630f95451bbd8674e3540e0b45cdeb5f552d2482d120c2bb21cb260bb4baa6",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq5/early_model_reliability_by_arm__LR_RU.png": "5994309632dee559b5d8fa2a552948c09de5fda0818ecbd1005c0a079cc253e6",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq5/early_model_reliability_by_arm__LightGBM_none.png": "dbf512263234b0ffdb6d04a652a7ecf838487348a8088886cf04c60aeb401fbf",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq5/early_model_reliability_by_arm__MLP_none.png": "d7422a983b1d21ee28bfafbd44b37c0135071deded44584d414c51595a1d336f",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq5/early_model_reliability_by_arm__LR_none.png": "4138219f27cd68d03ad6a9b65a8050b6dfc91c57c0b06ca1065a78dffc5f8df0",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq5/early_model_per_month__LR_RO.png": "2e643e92fc1d300fea33403483515f7a16feac2709aca8e44e20af4c74d826e0",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq5/early_model_per_month__MLP_RU.png": "2b18ca8a121e6c0a69c346bb873f3394871e8636482a57c43a28e3f047c655df",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq5/dedicated_vs_general.csv": "bfd6e1c883ce2071b7860674b4b59dd684ec45793336494d7ba71bd551acaf98",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq5/early_model_per_month__RF_RO.png": "14d60518103c7cf2c6f1da9b277623b69dab52979af94e09a4da3cf0c0df4989",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq5/early_model_reliability_by_arm__MLP_RO.png": "52d9b91c4277089e0db6ef8a8be378d39bb7a278837dfa0b94e30e5ee2fed419",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq5/early_model_per_month__XGBoost_none.png": "ec09abd82f643ace2f1858c5ef93763102cee36b30446c906874ad5481072a5a",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq5/early_model_reliability_bins.csv": "7486bca5c2b99a79d229a0c16d239480352ff0e8c3552546dbd4916d65d7c2ea",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq5/early_model_per_month__XGBoost_RU.png": "45ea31118b64e518810f2f4b3dae8cf58c38b4b3976f33b0ad73f30ee7767674",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq5/early_model_reliability_by_arm__RF_RO.png": "7fcd63d8ba09f6d5437aa2613d34d7cd513cfce25dba4e5704764aa2dd2bdb34",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq5/early_model_reliability_by_arm__RF_none.png": "3692a675db49ee759438ff38ce6dd0d734aaf54b6dc0c6da1b57000e43d0a240",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq5/early_model_reliability_by_arm__LightGBM_RU.png": "735b1f45efb65d12382188860b9e95496558a754cac0ea53c64b2e526727e21e",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq5/early_model_reliability_by_arm__XGBoost_RO.png": "ff47af4a72bac7b633ec5c3a93f66ada9b07b47f3bc88a0d52b463d8d79cec6d",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq5/early_model_reliability_by_arm.png": "4138219f27cd68d03ad6a9b65a8050b6dfc91c57c0b06ca1065a78dffc5f8df0",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq5/early_late_gains.csv": "403b82c2aabf00c37d41baaf9d72e2c703bb9502670e6c1019b1b9704d38a559",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq5/early_model_per_month.png": "73a4b907c011821525d9e7969e8ce82cbe2a74e073a295baa17614c02ff7206d",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq5/early_model_reliability_by_arm__MLP_RU.png": "de6447ca7d1dc56e899d76cbf797074e7cbc0faeb448e6076be7b347f6eb9b96",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq5/early_model_per_month__LightGBM_RU.png": "8ef32a043868196137cb78db27f55dee885685ac40ca83c234d85aeef624f452",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq5/early_late_auroc.csv": "cf36b8d1f102cf9bbf5a176f7ee4c58af519478444fe80078323a2c021a15727",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq5/early_model_reliability_by_arm__XGBoost_none.png": "955d28c329f80881b87ae32ed2d01e2a553288add2118d4aa63ef7bafbf27ea2",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq5/README.md": "3de9e33e3926acd500f49bfe79e76bd46d003bc7fb5bcc695b520ba74b0a55bb",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq5/early_model_reliability_by_arm__XGBoost_RU.png": "1d600ef67f54323b7d575e2fba524f0784ff725eabbf3576cae0507abaa90433",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq5/early_model_per_month__LightGBM_RO.png": "906d350bd63613861e3434283a268d8572ab1b76f881bbef9978940b1d40a6f9",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq5/early_model_reliability_by_arm__RF_RU.png": "861cb4ea85901217143ef7718518aaca47d8aca8f6a61d11e79c7365a3656a8f",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq5/early_model_per_month__LR_RU.png": "5b2bdda87ef514ac9474cd698c15acf1905d0ac57a72bf05a019a503dd88ca3f",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq5/early_late_groups.csv": "b297b17d7543273d7ac866c8d06507c5a743777a21170a07fa63ebe4801d1f95",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq5/early_model_summary.csv": "070e70552e5b52a5363b60a9bafcbf4128a621ec1be25ed1eb4ad3c601379bd1",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/rq5/early_model_per_month__XGBoost_RO.png": "41cb9db0f01b5d09a41f8daf2afdb4619cc2d6e9b2db8fab3712dbce456d5c3a",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/LR_RU_C.json": "57178e7421b311212dc809d2b7693d06476e789e250d356902d6a1a4ef3f9e4f",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/MLP_none_D_placebo.json": "3a5055ae78ae7e191318fdf0badc8e309aa396b82ec08e4968cea2cd4269111f",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/XGBoost_none_B.json": "3fa37da7a07a3c5978a82deb89e8e1c20a82ea3abf86d90fdc78c01e160cf9ec",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/MLP_RU_C.json": "b1089a27216eac25c313c4deb92d0c39887f0aa806c3bc5aa7354209707b5369",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/RF_RU_A.json": "286a86412e0a9af93ad603559124f20e2311baa6284db325d46b76f8654d7ec4",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/LR_none_C.json": "071f70b737466392c7501322ce8a315374655a88fc1ebed07b17dce496a5082a",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/XGBoost_RU_D.json": "2987dae1aaaa02ba6f7a8722cb9351ed5f7af44382a595c33d7925acb12caebe",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/RF_none_A.json": "e4905801b76833a09d54b0f2e70e9991e6a213ca3d69454835a75922c2c51acd",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/LightGBM_RU_C.json": "a9bf37b8f4b1394106d5d37b6abf73a9448ba2496ef77912c1e0ce70712a6273",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/RF_RO_B.json": "fb587936074504e1dc92118e1f0371431d177066d7556949dfbc9f0eb10acd9e",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/XGBoost_RU_D_placebo.json": "c610bd5ba6620ee13a3fa92792598cdbf71186f01aa66e7650151acc4895f36a",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/MLP_none_C.json": "6c567e364b408fdd8e207f564fd2a73352963c4c174449859354663b8e8f187a",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/LightGBM_RO_A.json": "3916ffc30721d3f2916cb15ec4d3d97787d45170374acc9351627190fe74f346",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/LightGBM_RO_B.json": "9220eed6d1552b9e4689b1cdca8af0bad26cb3c3965d03f78288d4efbfadd13a",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/MLP_RU_D_placebo.json": "c1fe6000b94ed5a4c91a3ab0810285a00c8757a7c00e78be3ff9778ee3ed2ff2",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/MLP_RO_B.json": "917cfc806058435d1b8fd44ad61ed09a6687c9b267a6f2a3b0641def8e31ecce",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/LR_RO_C.json": "2a925d7c16a539a4eda16a5022bb8ffcc0864b5790d393511cd8943cdf4c0006",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/LightGBM_none_C.json": "933bbdbb1ec77b4b19f4d00355ee25349a4f4fad016b01ffb7abe0755e23f30a",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/LightGBM_RU_D.json": "4bff7e7a2849f5ce5c944a743ced485e1a733ce8056d2065536c2446f15ba0a9",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/MLP_RO_A.json": "e59f0dce8d1f96714b85167f51e5e09bf0f03b4a7238e6f0062049a667a8ce24",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/LightGBM_RO_D.json": "07d3ec7573274f6d0535fcdc940792642de4023bc8eaf5cb5fc8df6b0335a69e",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/RF_RO_D.json": "abb568dfa58939e05c21bf3b4dd3ed5f63261375edf5f032a48e5a3a9108fda5",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/RF_none_D.json": "32cfea3811e9bb19ef2399a735c886eb5d934311bfb31e297c30a889d4e21ac1",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/LR_RU_B.json": "fd14847dc9c38fed6a4d50d15775ec22e55b9defd156cf8240fba8e3e999902f",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/MLP_RO_D_placebo.json": "485974a3e4947282f61e5bc44053c7f552387dfed334ac63e1318016e5dd65ac",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/LR_none_D.json": "aa8f07eb4075d1e70bd6c924974f6cbf0be575c2056a1e5154c09f156b9f75df",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/LR_RU_A.json": "3db0530eaf2871d9e1cd8198a7a6fabb1706b3a488339e819faf97d170625c73",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/LR_none_B.json": "73c55deda49fedce32f2511d5a4281e81305c534658a706d412af705d7f083f3",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/RF_RO_A.json": "e85bbfd4dbb1eb2e8b3a4c8e9245e70d0d8ed448ee4d97665c8895581a02eff5",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/XGBoost_none_D.json": "76b01c24b3a84cf97003bcd9aacb944411760dbbe7e9285a188e635f86f89af4",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/RF_RO_D_placebo.json": "312c90d31f7909ef5f9a2f45e9b04fd717c2cb6fec96e23e5bcab65dd3fcd7e7",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/RF_RU_B.json": "baf9500376ffb462077bd5a5d3a66a68d193984001af69e1ad6aad587fe9a3cd",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/XGBoost_none_C.json": "7d2d821faf44d43c5806633e7d13a9e6ea121e1efd130f3e0e0edeacc2e904ef",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/LightGBM_none_D_placebo.json": "bcb8315217599ecad784a9fdd904e454cf1c4e4b24745b784633d0b2a3e867a5",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/LR_RO_A.json": "8c8e100d5eb6cf8c17b48582a9b756fd30c6410f2bd48694f7b7dc62a3b8ebcd",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/XGBoost_RO_D_placebo.json": "466c9f4abd9dedf1c12b80ce58d7085ffccd3b341e7e06bf45bc523e05806d72",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/LightGBM_none_B.json": "54c37cf6ec12f1083b101d45a0a59a628991d460731bb9b4581640c4e56d9743",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/LightGBM_RU_A.json": "37bfc0553d8204819f2663a2b64614d08b5f33407baabca2d52b08ffd10f434a",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/XGBoost_none_A.json": "2a6425204efb2b5af471a899335ffd05f600125a84452893b648d62727941010",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/LightGBM_RU_B.json": "0f0bea7939de6436a519f6ec5efda20e7334b5c2bc2f05a6bf945cd3963b24e7",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/LightGBM_none_D.json": "4fbe0b779190f219402297bf172c10d171f3291c809d2db0998a79a78d20f47b",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/LR_RO_D.json": "9a673652e75b3457c2d487c4ddb8cc3a984bae5010c1ebb1f151084a86987d60",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/LR_RU_D_placebo.json": "505dae034773b314a9d33df7510956990cead443c2ea03b3634af6cd3df3e363",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/XGBoost_RO_A.json": "b07e4e0dec00aa5252282998752d383c746e3cb6fdf6736d92b814e0c77349a1",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/MLP_RO_D.json": "857a149e355edb91717788aded95bc3ded94678c366df4d7dcd4d32b87f901db",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/LR_RO_B.json": "dfd27742807a7f2dd1803440a3fb1be4bbbd12f77104d6e5abf25cbfd7c4065c",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/XGBoost_RU_C.json": "edfa39e1c9f4cb8eefa17de87aca6572896ac45c87e58be44d630265247cbf5f",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/MLP_none_D.json": "655d1799ae854c603c2827da47df12b4b5c1c91bb7d76d642ffaecfb23d5b7b1",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/RF_RO_C.json": "beea23f54c4bfbd046e5400c82ed36c9b91d5e9fb347f79cc9bba919c9696bce",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/LightGBM_RU_D_placebo.json": "ab5ef7b60e54ab1fbed07fb96a9e16afd4779da386a846bc2236fc9f33b5d372",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/LightGBM_RO_C.json": "aed53b08196033a396208cf15f2f629f97cc6673a0adc436419e77157913e732",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/RF_RU_D_placebo.json": "94f9930a4a95db056a9b0ff0fef5ebc8d58ef74b0a3efa54a9486790f91905dd",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/MLP_RO_C.json": "e2175c2409a45b9560dede2ab535e44089d8a513185d2cc5558dbb5146d00142",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/XGBoost_RO_B.json": "31688095a28abfe3ce10243f45ed31dbe8dc4e15e3da30d3b2b060da913e5085",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/MLP_RU_B.json": "3ef4cbced147d2a12a85522fd783c839d88aaba58ca78af4b39b06b170e668a3",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/MLP_none_B.json": "b91d794f4ed6ae24cdecff46422c66dccb88fabf61730bd21b6cfa373448be6d",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/XGBoost_none_D_placebo.json": "80d0a6bfb05c1a319eded2772a05884ab08ad23be62f2b568f78466ae876b4a4",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/LR_none_A.json": "cde319d14ef3bc806364f141383ccd4c128d0107a1b34dac78645495019109f0",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/XGBoost_RO_C.json": "e88f54a0a35fe45e8272752d2cc398c9048ea9bab4cfb3ef468416c52e909061",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/XGBoost_RO_D.json": "31c462cdf5625685c9aa31e4954c1409a0c87b00070c27555e2f5c94f16594d5",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/LR_none_D_placebo.json": "a53a904148d660ce683003ff44edf7d7711fe4b5fea71acebcc16d93c68d78f5",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/RF_RU_C.json": "09c9ef88fc90d96f978fc204b6169523f61d740a80dfab5fb469ad66221df2c4",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/LightGBM_none_A.json": "dbc96f868c4daca1c640f2119164cf4481d906eae55bc0fb23aa85c8d68b63d6",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/RF_none_D_placebo.json": "6efa5de0c2bb329515fd1baefd0cf77faf7a798d38bf62b78f81b6f8f24ab635",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/LightGBM_RO_D_placebo.json": "75a8a4f55d7f512898a75008bf2fc3d482e5e38998c25382df83e631d51ad7d9",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/LR_RU_D.json": "bd8c7eefe9342e9b44cffacff596677352cec23817de3955a496ce687d9d0212",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/MLP_RU_A.json": "a28c135c85b22443c65c3a3f3139388165aea9b0d364445be1f67c4b0437b8ce",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/RF_RU_D.json": "ef68350ad4e7eee3dc279a8f2d26230cbc2fb3312a8c20856f409899da0bf9c0",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/RF_none_B.json": "65603abfdc2290a022aac5abe2b9233b39c4c4d7a460b08b562b5b97d12927fb",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/RF_none_C.json": "33d33f78a530c029550ec6088dba21d080748ab30f7bb8e17fe8244b3e0d0900",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/XGBoost_RU_A.json": "182cf9561978b0c3d19adc8b2553331d8da61bdcabe497801d0b20e0a2370c1b",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/LR_RO_D_placebo.json": "bc331f2b9908fa0eb835d3befd1cee4c6cc1b6388fb9850a3fdf7a5a3e6d2792",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/MLP_RU_D.json": "ef643aef9b015b7cc1f3f3a584fca8c4e60d439933814db1ac572445e5b47c2a",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/MLP_none_A.json": "c9c29df02d0186f6f36934542f51b9353c0d3710f8735926b1cce662b0f689f7",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/early12/XGBoost_RU_B.json": "05128a113f895a320f5c3c8772c9c086da9f02fade7315be98734c635f065389",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/LR_RU_C.json": "29118d3219f5933c4cab884c56068ac9a37e1369709efd8faa754dcbddbba28a",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/MLP_none_D_placebo.json": "563d4d202db03f4e580e3e37e48ecb5f89a6606ce028b0d38c3e2e63c1058060",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/XGBoost_none_B.json": "0339a0c1f12f04558ec4ca604aaaaabf928463a086234ffbd82cb649aa6f4e7a",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/MLP_RU_C.json": "01d256947d58d42ff7a648db87799260f9a2800681c2a4708b29fb086d603e0a",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/RF_RU_A.json": "943c73ed6461517659594a3909cc24febba93ea6c88cb7be6c76ce2c65f81f5a",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/LR_none_C.json": "f3697a79beaf1daf082c2087e27b9ebc8ba7085509b9f8cc83598229d610a4a3",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/XGBoost_RU_D.json": "e4d2ca6d1e25fd0792bee65f62c50f2cd8b429a9580c4b4e02adbe11048f4f1b",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/RF_none_A.json": "97e7cc8bfb533a08655fbb2d96fadc5603a7af00ec02ebcb30bfbcd42615aafc",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/LightGBM_RU_C.json": "2f7076c1399e7a87f064826d91e6ef9748d1d655e75fd15e972021e16f6dfc9e",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/RF_RO_B.json": "9a9eef13d174ee1d9cb2ed1fb6e3918e2e5cdc82d60353fcde97156d403f837e",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/XGBoost_RU_D_placebo.json": "2140e59d52504afeeb829ab40e0743f74dce5350786835c2d8aaa1cf899f4ab1",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/MLP_none_C.json": "a1f5ad2c41817febc5ba948c35444610e4ed6c0956b2458d0e457dc793eae562",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/LightGBM_RO_A.json": "2ec68c3318b462e6adbe7ddaef907906f129342eb03db465a6a1a05026c00fb7",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/LightGBM_RO_B.json": "196f8a1d1f17841d810f0911419403d0b6d1a6990b02efd6abe056d1577537cc",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/MLP_RU_D_placebo.json": "01e59071d213449589b21b4b473ffb5658e363e08e80b8749a0bd55da8886b2a",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/MLP_RO_B.json": "2fdd62b360bfa930ba4e6dc15777e58135f589782c17875ff15826ed9ce08f5b",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/LR_RO_C.json": "55ac012d4315b994d7184fbec04928f42258c1b9b35a0a9e7fe09d58367cd47d",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/LightGBM_none_C.json": "345c1dd378918d8db95fdb3d0a8b1151448959c79cd332925002dcd70da40624",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/LightGBM_RU_D.json": "b618cfcf49e11ae4a9cef52c94a448a465a91eb557dd8e02d48c233ac864e685",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/MLP_RO_A.json": "1534baeaebac391f0a48d92cd13359a274a1862279d8328564ea2d1ea4df3621",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/LightGBM_RO_D.json": "90feebd1ac1bbc0fd59212c034fa6956f937e54a164cc2930bae8842f38b6caf",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/RF_RO_D.json": "f930adbce40ef9113b0dfe1c893500bcc1076a449bb759b20df17f47eaac773c",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/RF_none_D.json": "d6847060462a99dfe188116814b0fac413a0749615ab70572b4d482d33977f04",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/LR_RU_B.json": "c05249700bfde282beab2296ca35f51597be8deafb62d967d9093149890c681a",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/MLP_RO_D_placebo.json": "02d61a284712b4caff3ffe61dff834b5b736070f58bb0f0f73fdc4a80c09e93a",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/LR_none_D.json": "241ef0fb6f4ead14fc82973bc7fd3ef7ecb4c972f7fc955e0655015d1cabdb9c",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/LR_RU_A.json": "ef8e13f89e17338b2f726af50d3de489b38f803a2405083ee07f8034f214b2a1",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/LR_none_B.json": "19a3b9313e672d411bcbd7fbbc970949a1756ea22059944be4b4eca6e685136a",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/RF_RO_A.json": "46cb0e8b7200d1af8cac902754afa918afe84584b904dcc970da46aba31167f4",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/XGBoost_none_D.json": "5625acf6e9869daa2ee9956fd537395980715bf1f44d7960a0d934a019e29d62",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/RF_RO_D_placebo.json": "17f2435447f185a2649e917a7e8489197147e0ab7c8f1ef0474f22bb1d2d0758",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/RF_RU_B.json": "93983ebe76cacb68eac71d0f8faabc96e6c85943c8a0ae1003f52f7910787bf8",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/XGBoost_none_C.json": "4892bb43510ea9cf2f52893bbaa3e114cbe0abf9226f18fde14900e9fbc6a4c9",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/LightGBM_none_D_placebo.json": "17e2d87322be08c2387c4ee7670100c0c62a4ae6a6e37f77cc4436817b99da5e",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/LR_RO_A.json": "a25aaee247c4c05dc40b9bd3fd23fb88cd243e15e274fac4b728c38a06ef70f7",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/XGBoost_RO_D_placebo.json": "bb5694fbe1544f95421c2f8e3536ca6aaeb429cbd11157481534644d1a473849",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/LightGBM_none_B.json": "ff14eff2ea292dde57006a490e4f03111acbce3e572b7e544f51743f7209fc93",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/LightGBM_RU_A.json": "c9f661b678cf060aad3f2ceb83086092a35281aef50c2fea205e66f8ae76c3a5",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/XGBoost_none_A.json": "d928a4b12d026268ecf6f433ef9c9f8eeececb11ba395060ecdd3d7a51414c64",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/LightGBM_RU_B.json": "48e3d1b8cb349d4caffe5b76af21e4b304de6705299eb3aa179fa1ae204fa637",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/LightGBM_none_D.json": "8e9179a46bdef1da82eb55ae03cecbbc339e81bfccff9bf1c15a089df9908b22",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/LR_RO_D.json": "620991c3ccf01ab4d8cbc0aa6c7540ce5e403e0af8f22e366eb7224cc17460bf",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/LR_RU_D_placebo.json": "f8480103749e1601c5510d954f02e6d7bd8088be1c3a9628743fc86ee0c505e2",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/XGBoost_RO_A.json": "76372a8f4ae4d11f440a00192a1dba7e888ce5fc3a4fc65c6e50005d1850fe59",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/MLP_RO_D.json": "3b7aca86f1fa87843d0260d31cc2db5dd93978d847f7188c3a8cf38ea2779b38",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/LR_RO_B.json": "389dfe98fdec9e9fabff25bfbf67a766654a50123f9a74dd400a3f77a6920d2c",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/XGBoost_RU_C.json": "d211d565e8d6f283354d19e68dc03b211ded9a9569432f0c0e877f6804379e4f",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/MLP_none_D.json": "13dd1fc528cd82c87e233f2baf2f74852b6f5e9189a7c03d5b16e810e5612dc7",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/RF_RO_C.json": "eb9f137e230d3f9c59f3e851f7e989f0ee03acc248e04304e20c6238cb1d9550",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/LightGBM_RU_D_placebo.json": "58da5191ee41dd330b75952b87fb5a691950e8dc78a464cd3bb705a8f59d0438",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/LightGBM_RO_C.json": "81b9d91031481644b8159884c73bf745186646beb73ec4d40fd7b8a046598cfc",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/RF_RU_D_placebo.json": "80cf20b0d5858bb0af3ed3f87df529e05b1435dc07ce81c7e65afd32cf6a5888",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/MLP_RO_C.json": "53a0a67d2ef9e25ba5b79ccccb56bd57dbc09d4a3f281f9545ed4fb1576c3bcf",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/XGBoost_RO_B.json": "b23f4e117e4781d8cbf3190e756fb5b57d450290b0348a70871d1c4a2a68e9d7",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/MLP_RU_B.json": "09014703c36f3c022d5873f4878593fdd3fe51ffceec1ffe441cc114bbfdf83d",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/MLP_none_B.json": "8e5530da4f0b8323a66183e0c673b4e9cd3de9b95f18effcbd99f199583d9610",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/XGBoost_none_D_placebo.json": "1a30c0b4f6439cf2b2a1042a6c28014ebb490879781091ece08f563d94a86724",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/LR_none_A.json": "71366a8fab1298613a4528b09d2457e04f801fe7a6c37bfdc61ac45b2a5f1198",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/XGBoost_RO_C.json": "7f9a50d4796c6a6fd8b604e9a13acb612230e221c3f6b30a8e23ad5f25548fac",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/XGBoost_RO_D.json": "fc1f585a6dd7ec8f20d9eded7d7b7ad25773914cd6ecf6ea1f53ac0466c566ca",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/LR_none_D_placebo.json": "4f7a380e7ad035dc05c273e4fac3e952ab0491b8c34a791feda4a7db3ae52a67",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/RF_RU_C.json": "79c5dd0333004a679f826fbd54cdf613ca2b131f53235a93f11ae3d5872a0933",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/LightGBM_none_A.json": "f0272289f61c225258e97ded61e40d5b7b51257a4228e1f8de6fc64d3410573f",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/RF_none_D_placebo.json": "c09d9ed9590c0131e7ad83b7215cc3e4c690f1c7edbb5f99cde035383bd98d87",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/LightGBM_RO_D_placebo.json": "231edeb9b4b31cc7641fa86abddece1c7e01b13dd183b8f3b7ba2742afeb4eea",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/LR_RU_D.json": "5cc443e53f3d69ede85c1f676809e768ce514206df0698a8d5bbb57a1874ffb4",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/MLP_RU_A.json": "9c44897ec0b8eeb92e663d11f04e7eadbfb4ea23f977f2843dc3650faa6a51ab",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/RF_RU_D.json": "4e0e2210f058cf725618f71dc31f060f22222ec7da80a6b18e07a23d38fb4c1e",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/RF_none_B.json": "54909137771e178c51ec0af5d33ce9fbde4351bb9c599fc7fa976006a17924ff",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/RF_none_C.json": "08e28757a83b514488137db928ca4929e5e4cdc94864731b607f7d6d4009673e",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/XGBoost_RU_A.json": "d8c492dbe172f45595f96128296c60c84a587273147c6dd88fe10358cfe127b5",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/LR_RO_D_placebo.json": "c5802d6ee0754118021747de74eb37be35b91feb58ea008d46aba806abb7e2b3",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/MLP_RU_D.json": "b25c7be210443d14fffbd82f8498a607f4964896557c9f2880542884358ce46a",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/MLP_none_A.json": "c38bd30a8b8ef66ff63382dcf45deda23f7901e1a90d64ea42c1e0d12b2ec12c",
+    "/home/User/p2p-loan-dissertation/results/experiments/resolved_holdout/20261209T094002Z_5b50f98/best_params/default/XGBoost_RU_B.json": "609ae067ba7b857380d344f740d4363ca8e2761d41ccdf17aa9119ebb94e5cf3"
+  },
+  "wall_clock_seconds": 10900.005965471268,
+  "deviations": [
+    "Temporal tuning: LR/RF use TimeSeriesSplit(3) instead of Bernard's 5-fold StratifiedKFold; XGBoost/LightGBM/MLP validate on the last 12 months of the training period instead of the preceding test window.",
+    "Optuna TPESampler(seed=935): Bernard's create_study() was unseeded (CONTEXT.md 16.5).",
+    "LightGBM min_child_samples searched over the documented range 10-100 (Table 4.16), not the max_depth range 3-7 used by Bernard's code (CONTEXT.md 16.5).",
+    "XGBoost/LightGBM: number of boosting rounds chosen by early stopping on the validation block (cap and patience in config.yaml) and reused for the refit; Bernard used the library default (100 rounds) and did not refit.",
+    "XGBoost/LightGBM Optuna objective is the probability AUROC (sklearn roc_auc_score) on the validation block, not Bernard's 21-threshold trapezoid AUROC.",
+    "Samplers use random_state = sampler_seed (7013, Bernard's sampling_technique_seed in the boosting files) for every model; Bernard's LR/RF scripts used random_state=1.",
+    "MLP: refit on the whole training period for the early-stopping epoch count (Bernard predicted with the early-stopped model trained on the training window only).",
+    "Feature matrices are float32 (memory), as Exp01.",
+    "Kept as Bernard (not changed): LightGBM subsample has no effect (subsample_freq left at 0); scale_pos_weight, reg_alpha and reg_lambda are not searched.",
+    "StandardScaler inside the pipeline for LR (scaler -> sampler -> classifier, fitted on the training folds only). Deviation from the project's no-scaler convention, adopted after the unscaled LR pilot (run 20261114T142126Z_e4245f2) failed to converge and left the MEV coefficients at ~0. The replication LR (CONTEXT.md Sections 6, 12) remains unscaled.",
+    "LR max_iter raised to 1000 (sklearn default 100) for this design only, because convergence warnings remained with the scaler. The replication LR keeps the default (CONTEXT.md 12: raising it there is not a fix for the replication gap)."
+  ],
+  "extra": {
+    "git_head_at_finalize": "5b50f9843dc68a89a8f7e6ef6f97a5c49ef9785d",
+    "uncommitted_at_finalize": [],
+    "git_head_at_prep": "5b50f9843dc68a89a8f7e6ef6f97a5c49ef9785d",
+    "package_versions_full": {
+      "scikit-learn": "1.3.0",
+      "imbalanced-learn": "0.11.0",
+      "xgboost": "1.7.6",
+      "lightgbm": "4.0.0",
+      "optuna": "2.10.1",
+      "tensorflow": "2.13.0",
+      "statsmodels": null,
+      "scipy": "1.15.2",
+      "pandas": "2.0.3",
+      "numpy": "1.24.3",
+      "matplotlib": "3.7.2",
+      "pyyaml": "6.0.3",
+      "joblib": "1.5.3"
+    },
+    "input_sha256_at_prep": {
+      "source_csv": "d8181f6775a52a7eb56ec05026c5c2785ee8ff851ea2a390012668eea3fcbb66",
+      "population_table": "39da6390fc9d1c4abed506899a8e5d6ce9121b975879ed9365256024aace8edf",
+      "mev_table": "b922fe5a5e23bf7c723582b27c88da5fd7c771e725a55a0158e11a34742a1a42",
+      "state_mev_table": "8ec95511bc852cef395dbf5d118b8761452756e1e7833fffe27a3dcb1642a7c0"
+    },
+    "inputs_not_present_at_finalize": [
+      "dissertation/data/mev_issue_d_recovery/intermediate/p2p_lendingclub_filtered_sorted_by_issue_d_and_then_id_70_percent_with_ids.csv"
+    ],
+    "fits": [
+      {
+        "model": "LR",
+        "sampler": "RO",
+        "arm": "A",
+        "target": "default",
+        "test_auroc": 0.6647568329899919,
+        "fit_seconds": 173.06003594398499
+      },
+      {
+        "model": "LR",
+        "sampler": "RO",
+        "arm": "B",
+        "target": "default",
+        "test_auroc": 0.6647527137238367,
+        "fit_seconds": 176.40807914733887
+      },
+      {
+        "model": "LR",
+        "sampler": "RO",
+        "arm": "C",
+        "target": "default",
+        "test_auroc": 0.6643385145291445,
+        "fit_seconds": 188.49353575706482
+      },
+      {
+        "model": "LR",
+        "sampler": "RO",
+        "arm": "D",
+        "target": "default",
+        "test_auroc": 0.6646629278026412,
+        "fit_seconds": 190.01210260391235
+      },
+      {
+        "model": "LR",
+        "sampler": "RO",
+        "arm": "D_placebo",
+        "target": "default",
+        "test_auroc": 0.664720167019911,
+        "fit_seconds": 183.39274382591248
+      },
+      {
+        "model": "LR",
+        "sampler": "RU",
+        "arm": "A",
+        "target": "default",
+        "test_auroc": 0.6620824505111549,
+        "fit_seconds": 47.984858751297
+      },
+      {
+        "model": "LR",
+        "sampler": "RU",
+        "arm": "B",
+        "target": "default",
+        "test_auroc": 0.6620564151101191,
+        "fit_seconds": 49.332621812820435
+      },
+      {
+        "model": "LR",
+        "sampler": "RU",
+        "arm": "C",
+        "target": "default",
+        "test_auroc": 0.662074554770116,
+        "fit_seconds": 52.94080352783203
+      },
+      {
+        "model": "LR",
+        "sampler": "RU",
+        "arm": "D",
+        "target": "default",
+        "test_auroc": 0.6630203043464802,
+        "fit_seconds": 49.99326157569885
+      },
+      {
+        "model": "LR",
+        "sampler": "RU",
+        "arm": "D_placebo",
+        "target": "default",
+        "test_auroc": 0.6620421754221983,
+        "fit_seconds": 49.52781701087952
+      },
+      {
+        "model": "LR",
+        "sampler": "none",
+        "arm": "A",
+        "target": "default",
+        "test_auroc": 0.6653627506107167,
+        "fit_seconds": 94.41494584083557
+      },
+      {
+        "model": "LR",
+        "sampler": "none",
+        "arm": "B",
+        "target": "default",
+        "test_auroc": 0.6653314371474429,
+        "fit_seconds": 71.87887477874756
+      },
+      {
+        "model": "LR",
+        "sampler": "none",
+        "arm": "C",
+        "target": "default",
+        "test_auroc": 0.6653228488987848,
+        "fit_seconds": 107.06716275215149
+      },
+      {
+        "model": "LR",
+        "sampler": "none",
+        "arm": "D",
+        "target": "default",
+        "test_auroc": 0.6657882919260328,
+        "fit_seconds": 70.27315902709961
+      },
+      {
+        "model": "LR",
+        "sampler": "none",
+        "arm": "D_placebo",
+        "target": "default",
+        "test_auroc": 0.66533309743446,
+        "fit_seconds": 74.26111674308777
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "RO",
+        "arm": "A",
+        "target": "default",
+        "test_auroc": 0.6667528453926186,
+        "fit_seconds": 13.861773490905762
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "RO",
+        "arm": "B",
+        "target": "default",
+        "test_auroc": 0.6669233592353496,
+        "fit_seconds": 18.78049397468567
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "RO",
+        "arm": "C",
+        "target": "default",
+        "test_auroc": 0.6645203958844457,
+        "fit_seconds": 17.965102672576904
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "RO",
+        "arm": "D",
+        "target": "default",
+        "test_auroc": 0.6691375530884998,
+        "fit_seconds": 19.422227144241333
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "RO",
+        "arm": "D_placebo",
+        "target": "default",
+        "test_auroc": 0.6674158002492243,
+        "fit_seconds": 16.816113710403442
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "RU",
+        "arm": "A",
+        "target": "default",
+        "test_auroc": 0.6514020203401953,
+        "fit_seconds": 6.450275421142578
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "RU",
+        "arm": "B",
+        "target": "default",
+        "test_auroc": 0.6484633804163877,
+        "fit_seconds": 6.680073499679565
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "RU",
+        "arm": "C",
+        "target": "default",
+        "test_auroc": 0.6649284294529677,
+        "fit_seconds": 8.427181720733643
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "RU",
+        "arm": "D",
+        "target": "default",
+        "test_auroc": 0.669301576980659,
+        "fit_seconds": 8.776853322982788
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "RU",
+        "arm": "D_placebo",
+        "target": "default",
+        "test_auroc": 0.6578938297178704,
+        "fit_seconds": 7.85073709487915
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "none",
+        "arm": "A",
+        "target": "default",
+        "test_auroc": 0.6681095035983042,
+        "fit_seconds": 14.956526279449463
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "none",
+        "arm": "B",
+        "target": "default",
+        "test_auroc": 0.6698130261745028,
+        "fit_seconds": 12.233242273330688
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "none",
+        "arm": "C",
+        "target": "default",
+        "test_auroc": 0.6667067013015888,
+        "fit_seconds": 15.220396041870117
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "none",
+        "arm": "D",
+        "target": "default",
+        "test_auroc": 0.6698481466984134,
+        "fit_seconds": 12.682214736938477
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "none",
+        "arm": "D_placebo",
+        "target": "default",
+        "test_auroc": 0.6696727541395047,
+        "fit_seconds": 14.921626806259155
+      },
+      {
+        "model": "MLP",
+        "sampler": "RO",
+        "arm": "A",
+        "target": "default",
+        "test_auroc": 0.6582629639792392,
+        "fit_seconds": 96.65872597694397
+      },
+      {
+        "model": "MLP",
+        "sampler": "RO",
+        "arm": "B",
+        "target": "default",
+        "test_auroc": 0.6590344619029975,
+        "fit_seconds": 63.005523681640625
+      },
+      {
+        "model": "MLP",
+        "sampler": "RO",
+        "arm": "C",
+        "target": "default",
+        "test_auroc": 0.6480726814677551,
+        "fit_seconds": 138.17887139320374
+      },
+      {
+        "model": "MLP",
+        "sampler": "RO",
+        "arm": "D",
+        "target": "default",
+        "test_auroc": 0.6510795991802834,
+        "fit_seconds": 140.8172812461853
+      },
+      {
+        "model": "MLP",
+        "sampler": "RO",
+        "arm": "D_placebo",
+        "target": "default",
+        "test_auroc": 0.6580192659313051,
+        "fit_seconds": 97.41149950027466
+      },
+      {
+        "model": "MLP",
+        "sampler": "RU",
+        "arm": "A",
+        "target": "default",
+        "test_auroc": 0.6593768538284694,
+        "fit_seconds": 29.40448522567749
+      },
+      {
+        "model": "MLP",
+        "sampler": "RU",
+        "arm": "B",
+        "target": "default",
+        "test_auroc": 0.6583675522507964,
+        "fit_seconds": 37.10498547554016
+      },
+      {
+        "model": "MLP",
+        "sampler": "RU",
+        "arm": "C",
+        "target": "default",
+        "test_auroc": 0.658019906500853,
+        "fit_seconds": 37.95717453956604
+      },
+      {
+        "model": "MLP",
+        "sampler": "RU",
+        "arm": "D",
+        "target": "default",
+        "test_auroc": 0.6603870429700747,
+        "fit_seconds": 37.46532464027405
+      },
+      {
+        "model": "MLP",
+        "sampler": "RU",
+        "arm": "D_placebo",
+        "target": "default",
+        "test_auroc": 0.659920009483661,
+        "fit_seconds": 37.28996467590332
+      },
+      {
+        "model": "MLP",
+        "sampler": "none",
+        "arm": "A",
+        "target": "default",
+        "test_auroc": 0.6588990154919263,
+        "fit_seconds": 57.63424587249756
+      },
+      {
+        "model": "MLP",
+        "sampler": "none",
+        "arm": "B",
+        "target": "default",
+        "test_auroc": 0.6592125102286261,
+        "fit_seconds": 54.08360934257507
+      },
+      {
+        "model": "MLP",
+        "sampler": "none",
+        "arm": "C",
+        "target": "default",
+        "test_auroc": 0.6587781169346667,
+        "fit_seconds": 45.03747367858887
+      },
+      {
+        "model": "MLP",
+        "sampler": "none",
+        "arm": "D",
+        "target": "default",
+        "test_auroc": 0.6600630619367505,
+        "fit_seconds": 44.79115915298462
+      },
+      {
+        "model": "MLP",
+        "sampler": "none",
+        "arm": "D_placebo",
+        "target": "default",
+        "test_auroc": 0.6588779147847676,
+        "fit_seconds": 54.011902809143066
+      },
+      {
+        "model": "RF",
+        "sampler": "RO",
+        "arm": "A",
+        "target": "default",
+        "test_auroc": 0.6597327906258845,
+        "fit_seconds": 310.7721858024597
+      },
+      {
+        "model": "RF",
+        "sampler": "RO",
+        "arm": "B",
+        "target": "default",
+        "test_auroc": 0.6594366293548948,
+        "fit_seconds": 317.69524455070496
+      },
+      {
+        "model": "RF",
+        "sampler": "RO",
+        "arm": "C",
+        "target": "default",
+        "test_auroc": 0.6593893697495081,
+        "fit_seconds": 391.93373227119446
+      },
+      {
+        "model": "RF",
+        "sampler": "RO",
+        "arm": "D",
+        "target": "default",
+        "test_auroc": 0.6592930315520553,
+        "fit_seconds": 331.98456621170044
+      },
+      {
+        "model": "RF",
+        "sampler": "RO",
+        "arm": "D_placebo",
+        "target": "default",
+        "test_auroc": 0.6598181825862357,
+        "fit_seconds": 369.9552652835846
+      },
+      {
+        "model": "RF",
+        "sampler": "RU",
+        "arm": "A",
+        "target": "default",
+        "test_auroc": 0.6605423822395988,
+        "fit_seconds": 48.845542907714844
+      },
+      {
+        "model": "RF",
+        "sampler": "RU",
+        "arm": "B",
+        "target": "default",
+        "test_auroc": 0.6607906444898335,
+        "fit_seconds": 50.30728197097778
+      },
+      {
+        "model": "RF",
+        "sampler": "RU",
+        "arm": "C",
+        "target": "default",
+        "test_auroc": 0.6582551651892671,
+        "fit_seconds": 60.62937140464783
+      },
+      {
+        "model": "RF",
+        "sampler": "RU",
+        "arm": "D",
+        "target": "default",
+        "test_auroc": 0.6603924133666621,
+        "fit_seconds": 49.372539043426514
+      },
+      {
+        "model": "RF",
+        "sampler": "RU",
+        "arm": "D_placebo",
+        "target": "default",
+        "test_auroc": 0.6595727728903027,
+        "fit_seconds": 49.63477444648743
+      },
+      {
+        "model": "RF",
+        "sampler": "none",
+        "arm": "A",
+        "target": "default",
+        "test_auroc": 0.6626180636041934,
+        "fit_seconds": 118.999258518219
+      },
+      {
+        "model": "RF",
+        "sampler": "none",
+        "arm": "B",
+        "target": "default",
+        "test_auroc": 0.6626652453024726,
+        "fit_seconds": 121.92117667198181
+      },
+      {
+        "model": "RF",
+        "sampler": "none",
+        "arm": "C",
+        "target": "default",
+        "test_auroc": 0.6623850867283847,
+        "fit_seconds": 148.48990750312805
+      },
+      {
+        "model": "RF",
+        "sampler": "none",
+        "arm": "D",
+        "target": "default",
+        "test_auroc": 0.6622033542622217,
+        "fit_seconds": 141.85163950920105
+      },
+      {
+        "model": "RF",
+        "sampler": "none",
+        "arm": "D_placebo",
+        "target": "default",
+        "test_auroc": 0.6622566398380751,
+        "fit_seconds": 143.25033473968506
+      },
+      {
+        "model": "XGBoost",
+        "sampler": "RO",
+        "arm": "A",
+        "target": "default",
+        "test_auroc": 0.6677655229449357,
+        "fit_seconds": 51.727049589157104
+      },
+      {
+        "model": "XGBoost",
+        "sampler": "RO",
+        "arm": "B",
+        "target": "default",
+        "test_auroc": 0.6683039447334599,
+        "fit_seconds": 61.21843338012695
+      },
+      {
+        "model": "XGBoost",
+        "sampler": "RO",
+        "arm": "C",
+        "target": "default",
+        "test_auroc": 0.6699499164639601,
+        "fit_seconds": 54.775917291641235
+      },
+      {
+        "model": "XGBoost",
+        "sampler": "RO",
+        "arm": "D",
+        "target": "default",
+        "test_auroc": 0.6699636408107944,
+        "fit_seconds": 54.04108452796936
+      },
+      {
+        "model": "XGBoost",
+        "sampler": "RO",
+        "arm": "D_placebo",
+        "target": "default",
+        "test_auroc": 0.6662820810214063,
+        "fit_seconds": 44.594990491867065
+      },
+      {
+        "model": "XGBoost",
+        "sampler": "RU",
+        "arm": "A",
+        "target": "default",
+        "test_auroc": 0.6700046765039529,
+        "fit_seconds": 23.070188999176025
+      },
+      {
+        "model": "XGBoost",
+        "sampler": "RU",
+        "arm": "B",
+        "target": "default",
+        "test_auroc": 0.6686068706497104,
+        "fit_seconds": 19.114771366119385
+      },
+      {
+        "model": "XGBoost",
+        "sampler": "RU",
+        "arm": "C",
+        "target": "default",
+        "test_auroc": 0.6680747091300643,
+        "fit_seconds": 20.5215961933136
+      },
+      {
+        "model": "XGBoost",
+        "sampler": "RU",
+        "arm": "D",
+        "target": "default",
+        "test_auroc": 0.6698999560788583,
+        "fit_seconds": 19.60607123374939
+      },
+      {
+        "model": "XGBoost",
+        "sampler": "RU",
+        "arm": "D_placebo",
+        "target": "default",
+        "test_auroc": 0.6658330169535329,
+        "fit_seconds": 17.02225947380066
+      },
+      {
+        "model": "XGBoost",
+        "sampler": "none",
+        "arm": "A",
+        "target": "default",
+        "test_auroc": 0.6721041068402601,
+        "fit_seconds": 31.509488582611084
+      },
+      {
+        "model": "XGBoost",
+        "sampler": "none",
+        "arm": "B",
+        "target": "default",
+        "test_auroc": 0.6715592533872221,
+        "fit_seconds": 48.19315695762634
+      },
+      {
+        "model": "XGBoost",
+        "sampler": "none",
+        "arm": "C",
+        "target": "default",
+        "test_auroc": 0.672078996513986,
+        "fit_seconds": 60.78640913963318
+      },
+      {
+        "model": "XGBoost",
+        "sampler": "none",
+        "arm": "D",
+        "target": "default",
+        "test_auroc": 0.6723955573281699,
+        "fit_seconds": 36.69321632385254
+      },
+      {
+        "model": "XGBoost",
+        "sampler": "none",
+        "arm": "D_placebo",
+        "target": "default",
+        "test_auroc": 0.6688520010342371,
+        "fit_seconds": 30.890825271606445
+      },
+      {
+        "model": "LR",
+        "sampler": "RO",
+        "arm": "A",
+        "target": "early12",
+        "test_auroc": 0.7040961588875272,
+        "fit_seconds": 207.43849301338196
+      },
+      {
+        "model": "LR",
+        "sampler": "RO",
+        "arm": "B",
+        "target": "early12",
+        "test_auroc": 0.7033682924996194,
+        "fit_seconds": 218.1128089427948
+      },
+      {
+        "model": "LR",
+        "sampler": "RO",
+        "arm": "C",
+        "target": "early12",
+        "test_auroc": 0.7024251513633599,
+        "fit_seconds": 230.52352643013
+      },
+      {
+        "model": "LR",
+        "sampler": "RO",
+        "arm": "D",
+        "target": "early12",
+        "test_auroc": 0.7034526912570909,
+        "fit_seconds": 216.3276607990265
+      },
+      {
+        "model": "LR",
+        "sampler": "RO",
+        "arm": "D_placebo",
+        "target": "early12",
+        "test_auroc": 0.7036127892692521,
+        "fit_seconds": 212.2680184841156
+      },
+      {
+        "model": "LR",
+        "sampler": "RU",
+        "arm": "A",
+        "target": "early12",
+        "test_auroc": 0.6991592909155909,
+        "fit_seconds": 10.213661193847656
+      },
+      {
+        "model": "LR",
+        "sampler": "RU",
+        "arm": "B",
+        "target": "early12",
+        "test_auroc": 0.6992252441708379,
+        "fit_seconds": 10.181375741958618
+      },
+      {
+        "model": "LR",
+        "sampler": "RU",
+        "arm": "C",
+        "target": "early12",
+        "test_auroc": 0.6982308646407854,
+        "fit_seconds": 10.935791969299316
+      },
+      {
+        "model": "LR",
+        "sampler": "RU",
+        "arm": "D",
+        "target": "early12",
+        "test_auroc": 0.6986456847334702,
+        "fit_seconds": 10.331608295440674
+      },
+      {
+        "model": "LR",
+        "sampler": "RU",
+        "arm": "D_placebo",
+        "target": "early12",
+        "test_auroc": 0.6982838365443153,
+        "fit_seconds": 10.582900047302246
+      },
+      {
+        "model": "LR",
+        "sampler": "none",
+        "arm": "A",
+        "target": "early12",
+        "test_auroc": 0.7039601822239873,
+        "fit_seconds": 72.73656916618347
+      },
+      {
+        "model": "LR",
+        "sampler": "none",
+        "arm": "B",
+        "target": "early12",
+        "test_auroc": 0.7039776091893847,
+        "fit_seconds": 90.30700993537903
+      },
+      {
+        "model": "LR",
+        "sampler": "none",
+        "arm": "C",
+        "target": "early12",
+        "test_auroc": 0.7026865798098935,
+        "fit_seconds": 95.68318748474121
+      },
+      {
+        "model": "LR",
+        "sampler": "none",
+        "arm": "D",
+        "target": "early12",
+        "test_auroc": 0.7032554266363981,
+        "fit_seconds": 73.29335308074951
+      },
+      {
+        "model": "LR",
+        "sampler": "none",
+        "arm": "D_placebo",
+        "target": "early12",
+        "test_auroc": 0.7037204985401452,
+        "fit_seconds": 74.8550181388855
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "RO",
+        "arm": "A",
+        "target": "early12",
+        "test_auroc": 0.6790068607682047,
+        "fit_seconds": 17.83477210998535
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "RO",
+        "arm": "B",
+        "target": "early12",
+        "test_auroc": 0.6825894462265599,
+        "fit_seconds": 22.331713914871216
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "RO",
+        "arm": "C",
+        "target": "early12",
+        "test_auroc": 0.6989452024630728,
+        "fit_seconds": 23.34381651878357
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "RO",
+        "arm": "D",
+        "target": "early12",
+        "test_auroc": 0.6871327196144342,
+        "fit_seconds": 19.78921866416931
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "RO",
+        "arm": "D_placebo",
+        "target": "early12",
+        "test_auroc": 0.6857475494722909,
+        "fit_seconds": 22.30849814414978
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "RU",
+        "arm": "A",
+        "target": "early12",
+        "test_auroc": 0.6865338838683321,
+        "fit_seconds": 6.550597190856934
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "RU",
+        "arm": "B",
+        "target": "early12",
+        "test_auroc": 0.6687602844259696,
+        "fit_seconds": 9.813535451889038
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "RU",
+        "arm": "C",
+        "target": "early12",
+        "test_auroc": 0.698409583902702,
+        "fit_seconds": 5.403644800186157
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "RU",
+        "arm": "D",
+        "target": "early12",
+        "test_auroc": 0.6788568722333345,
+        "fit_seconds": 7.265196800231934
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "RU",
+        "arm": "D_placebo",
+        "target": "early12",
+        "test_auroc": 0.6893031976272677,
+        "fit_seconds": 6.799375772476196
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "none",
+        "arm": "A",
+        "target": "early12",
+        "test_auroc": 0.7000344537057358,
+        "fit_seconds": 9.975348472595215
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "none",
+        "arm": "B",
+        "target": "early12",
+        "test_auroc": 0.6926756609353373,
+        "fit_seconds": 12.512682437896729
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "none",
+        "arm": "C",
+        "target": "early12",
+        "test_auroc": 0.6966923268180635,
+        "fit_seconds": 12.206995487213135
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "none",
+        "arm": "D",
+        "target": "early12",
+        "test_auroc": 0.6914727689426121,
+        "fit_seconds": 12.032573223114014
+      },
+      {
+        "model": "LightGBM",
+        "sampler": "none",
+        "arm": "D_placebo",
+        "target": "early12",
+        "test_auroc": 0.6939454448348951,
+        "fit_seconds": 12.730645179748535
+      },
+      {
+        "model": "MLP",
+        "sampler": "RO",
+        "arm": "A",
+        "target": "early12",
+        "test_auroc": 0.654285506081951,
+        "fit_seconds": 60.98943853378296
+      },
+      {
+        "model": "MLP",
+        "sampler": "RO",
+        "arm": "B",
+        "target": "early12",
+        "test_auroc": 0.6561784907262183,
+        "fit_seconds": 60.64399290084839
+      },
+      {
+        "model": "MLP",
+        "sampler": "RO",
+        "arm": "C",
+        "target": "early12",
+        "test_auroc": 0.6487900205886635,
+        "fit_seconds": 61.08492302894592
+      },
+      {
+        "model": "MLP",
+        "sampler": "RO",
+        "arm": "D",
+        "target": "early12",
+        "test_auroc": 0.6452286167020485,
+        "fit_seconds": 61.36494278907776
+      },
+      {
+        "model": "MLP",
+        "sampler": "RO",
+        "arm": "D_placebo",
+        "target": "early12",
+        "test_auroc": 0.6566727207430528,
+        "fit_seconds": 61.12115240097046
+      },
+      {
+        "model": "MLP",
+        "sampler": "RU",
+        "arm": "A",
+        "target": "early12",
+        "test_auroc": 0.6874777519602879,
+        "fit_seconds": 28.152921199798584
+      },
+      {
+        "model": "MLP",
+        "sampler": "RU",
+        "arm": "B",
+        "target": "early12",
+        "test_auroc": 0.6790608991397061,
+        "fit_seconds": 35.80382752418518
+      },
+      {
+        "model": "MLP",
+        "sampler": "RU",
+        "arm": "C",
+        "target": "early12",
+        "test_auroc": 0.6592016278567122,
+        "fit_seconds": 50.02991533279419
+      },
+      {
+        "model": "MLP",
+        "sampler": "RU",
+        "arm": "D",
+        "target": "early12",
+        "test_auroc": 0.6886749441410438,
+        "fit_seconds": 28.665526628494263
+      },
+      {
+        "model": "MLP",
+        "sampler": "RU",
+        "arm": "D_placebo",
+        "target": "early12",
+        "test_auroc": 0.6832579179375343,
+        "fit_seconds": 36.47649264335632
+      },
+      {
+        "model": "MLP",
+        "sampler": "none",
+        "arm": "A",
+        "target": "early12",
+        "test_auroc": 0.6702223441128986,
+        "fit_seconds": 42.2378990650177
+      },
+      {
+        "model": "MLP",
+        "sampler": "none",
+        "arm": "B",
+        "target": "early12",
+        "test_auroc": 0.6699477186244963,
+        "fit_seconds": 44.663246870040894
+      },
+      {
+        "model": "MLP",
+        "sampler": "none",
+        "arm": "C",
+        "target": "early12",
+        "test_auroc": 0.6755129039908493,
+        "fit_seconds": 45.77859592437744
+      },
+      {
+        "model": "MLP",
+        "sampler": "none",
+        "arm": "D",
+        "target": "early12",
+        "test_auroc": 0.6742006650797836,
+        "fit_seconds": 44.40522837638855
+      },
+      {
+        "model": "MLP",
+        "sampler": "none",
+        "arm": "D_placebo",
+        "target": "early12",
+        "test_auroc": 0.6650085419690855,
+        "fit_seconds": 38.3743941783905
+      },
+      {
+        "model": "RF",
+        "sampler": "RO",
+        "arm": "A",
+        "target": "early12",
+        "test_auroc": 0.6886960338447565,
+        "fit_seconds": 268.60895323753357
+      },
+      {
+        "model": "RF",
+        "sampler": "RO",
+        "arm": "B",
+        "target": "early12",
+        "test_auroc": 0.6818042861435663,
+        "fit_seconds": 274.79951906204224
+      },
+      {
+        "model": "RF",
+        "sampler": "RO",
+        "arm": "C",
+        "target": "early12",
+        "test_auroc": 0.6855110971464609,
+        "fit_seconds": 336.2797210216522
+      },
+      {
+        "model": "RF",
+        "sampler": "RO",
+        "arm": "D",
+        "target": "early12",
+        "test_auroc": 0.6837248631501908,
+        "fit_seconds": 310.79513478279114
+      },
+      {
+        "model": "RF",
+        "sampler": "RO",
+        "arm": "D_placebo",
+        "target": "early12",
+        "test_auroc": 0.6830751405053579,
+        "fit_seconds": 310.97636103630066
+      },
+      {
+        "model": "RF",
+        "sampler": "RU",
+        "arm": "A",
+        "target": "early12",
+        "test_auroc": 0.686008878062273,
+        "fit_seconds": 9.374188899993896
+      },
+      {
+        "model": "RF",
+        "sampler": "RU",
+        "arm": "B",
+        "target": "early12",
+        "test_auroc": 0.673063586543133,
+        "fit_seconds": 11.586181640625
+      },
+      {
+        "model": "RF",
+        "sampler": "RU",
+        "arm": "C",
+        "target": "early12",
+        "test_auroc": 0.6934601579708279,
+        "fit_seconds": 12.410570859909058
+      },
+      {
+        "model": "RF",
+        "sampler": "RU",
+        "arm": "D",
+        "target": "early12",
+        "test_auroc": 0.676329271243371,
+        "fit_seconds": 10.48452877998352
+      },
+      {
+        "model": "RF",
+        "sampler": "RU",
+        "arm": "D_placebo",
+        "target": "early12",
+        "test_auroc": 0.6787450009413677,
+        "fit_seconds": 13.378870248794556
+      },
+      {
+        "model": "RF",
+        "sampler": "none",
+        "arm": "A",
+        "target": "early12",
+        "test_auroc": 0.6931810269548142,
+        "fit_seconds": 91.00449824333191
+      },
+      {
+        "model": "RF",
+        "sampler": "none",
+        "arm": "B",
+        "target": "early12",
+        "test_auroc": 0.6921608245204999,
+        "fit_seconds": 92.74026703834534
+      },
+      {
+        "model": "RF",
+        "sampler": "none",
+        "arm": "C",
+        "target": "early12",
+        "test_auroc": 0.6891459315469118,
+        "fit_seconds": 114.22141647338867
+      },
+      {
+        "model": "RF",
+        "sampler": "none",
+        "arm": "D",
+        "target": "early12",
+        "test_auroc": 0.6871761612086726,
+        "fit_seconds": 109.98010993003845
+      },
+      {
+        "model": "RF",
+        "sampler": "none",
+        "arm": "D_placebo",
+        "target": "early12",
+        "test_auroc": 0.6900044182929278,
+        "fit_seconds": 109.34799575805664
+      },
+      {
+        "model": "XGBoost",
+        "sampler": "RO",
+        "arm": "A",
+        "target": "early12",
+        "test_auroc": 0.6908325566357602,
+        "fit_seconds": 37.23769807815552
+      },
+      {
+        "model": "XGBoost",
+        "sampler": "RO",
+        "arm": "B",
+        "target": "early12",
+        "test_auroc": 0.6879305534909659,
+        "fit_seconds": 36.516077280044556
+      },
+      {
+        "model": "XGBoost",
+        "sampler": "RO",
+        "arm": "C",
+        "target": "early12",
+        "test_auroc": 0.6983877073293623,
+        "fit_seconds": 43.20554804801941
+      },
+      {
+        "model": "XGBoost",
+        "sampler": "RO",
+        "arm": "D",
+        "target": "early12",
+        "test_auroc": 0.6586814311421814,
+        "fit_seconds": 43.55572533607483
+      },
+      {
+        "model": "XGBoost",
+        "sampler": "RO",
+        "arm": "D_placebo",
+        "target": "early12",
+        "test_auroc": 0.6707872166486466,
+        "fit_seconds": 33.77314209938049
+      },
+      {
+        "model": "XGBoost",
+        "sampler": "RU",
+        "arm": "A",
+        "target": "early12",
+        "test_auroc": 0.6953716640082988,
+        "fit_seconds": 12.4122474193573
+      },
+      {
+        "model": "XGBoost",
+        "sampler": "RU",
+        "arm": "B",
+        "target": "early12",
+        "test_auroc": 0.6925666974661552,
+        "fit_seconds": 10.653945684432983
+      },
+      {
+        "model": "XGBoost",
+        "sampler": "RU",
+        "arm": "C",
+        "target": "early12",
+        "test_auroc": 0.6971261036785172,
+        "fit_seconds": 11.661491870880127
+      },
+      {
+        "model": "XGBoost",
+        "sampler": "RU",
+        "arm": "D",
+        "target": "early12",
+        "test_auroc": 0.6916922057120376,
+        "fit_seconds": 11.571773767471313
+      },
+      {
+        "model": "XGBoost",
+        "sampler": "RU",
+        "arm": "D_placebo",
+        "target": "early12",
+        "test_auroc": 0.6857274503455708,
+        "fit_seconds": 11.152825593948364
+      },
+      {
+        "model": "XGBoost",
+        "sampler": "none",
+        "arm": "A",
+        "target": "early12",
+        "test_auroc": 0.6984631269857073,
+        "fit_seconds": 30.15300989151001
+      },
+      {
+        "model": "XGBoost",
+        "sampler": "none",
+        "arm": "B",
+        "target": "early12",
+        "test_auroc": 0.6791411518531523,
+        "fit_seconds": 30.989880561828613
+      },
+      {
+        "model": "XGBoost",
+        "sampler": "none",
+        "arm": "C",
+        "target": "early12",
+        "test_auroc": 0.695780289000518,
+        "fit_seconds": 23.174654722213745
+      },
+      {
+        "model": "XGBoost",
+        "sampler": "none",
+        "arm": "D",
+        "target": "early12",
+        "test_auroc": 0.7070802441177941,
+        "fit_seconds": 40.8520565032959
+      },
+      {
+        "model": "XGBoost",
+        "sampler": "none",
+        "arm": "D_placebo",
+        "target": "early12",
+        "test_auroc": 0.6976762453757629,
+        "fit_seconds": 28.27901315689087
+      }
+    ],
+    "mev_source": "cached",
+    "mev_table": "dissertation/data/national_mev/derived/national_mev_by_issue_month.csv",
+    "state_mev": "enabled",
+    "evaluation_outputs": [
+      "rq4/summary.csv",
+      "rq4/comparisons.csv",
+      "rq4/per_month.csv",
+      "rq4/model_free.csv",
+      "rq4/default_rate_by_issue_month.csv",
+      "rq4/reliability_bins.csv",
+      "rq4/README.md",
+      "rq4/per_month_auroc_citl.png",
+      "rq4/per_month_auroc_citl__LR_RO.png",
+      "rq4/per_month_auroc_citl__LR_RU.png",
+      "rq4/per_month_auroc_citl__LR_none.png",
+      "rq4/per_month_auroc_citl__LightGBM_RO.png",
+      "rq4/per_month_auroc_citl__LightGBM_RU.png",
+      "rq4/per_month_auroc_citl__LightGBM_none.png",
+      "rq4/per_month_auroc_citl__MLP_RO.png",
+      "rq4/per_month_auroc_citl__MLP_RU.png",
+      "rq4/per_month_auroc_citl__MLP_none.png",
+      "rq4/per_month_auroc_citl__RF_RO.png",
+      "rq4/per_month_auroc_citl__RF_RU.png",
+      "rq4/per_month_auroc_citl__RF_none.png",
+      "rq4/per_month_auroc_citl__XGBoost_RO.png",
+      "rq4/per_month_auroc_citl__XGBoost_RU.png",
+      "rq4/per_month_auroc_citl__XGBoost_none.png",
+      "rq4/reliability_by_arm.png",
+      "rq4/reliability_by_arm__LR_RO.png",
+      "rq4/reliability_by_arm__LR_RU.png",
+      "rq4/reliability_by_arm__LR_none.png",
+      "rq4/reliability_by_arm__LightGBM_RO.png",
+      "rq4/reliability_by_arm__LightGBM_RU.png",
+      "rq4/reliability_by_arm__LightGBM_none.png",
+      "rq4/reliability_by_arm__MLP_RO.png",
+      "rq4/reliability_by_arm__MLP_RU.png",
+      "rq4/reliability_by_arm__MLP_none.png",
+      "rq4/reliability_by_arm__RF_RO.png",
+      "rq4/reliability_by_arm__RF_RU.png",
+      "rq4/reliability_by_arm__RF_none.png",
+      "rq4/reliability_by_arm__XGBoost_RO.png",
+      "rq4/reliability_by_arm__XGBoost_RU.png",
+      "rq4/reliability_by_arm__XGBoost_none.png",
+      "rq5/early_late_auroc.csv",
+      "rq5/early_late_gains.csv",
+      "rq5/early_late_groups.csv",
+      "rq5/early_model_summary.csv",
+      "rq5/early_model_comparisons.csv",
+      "rq5/early_model_per_month.csv",
+      "rq5/dedicated_vs_general.csv",
+      "rq5/early_model_reliability_bins.csv",
+      "rq5/early_model_per_month.png",
+      "rq5/early_model_per_month__LR_RO.png",
+      "rq5/early_model_per_month__LR_RU.png",
+      "rq5/early_model_per_month__LR_none.png",
+      "rq5/early_model_per_month__LightGBM_RO.png",
+      "rq5/early_model_per_month__LightGBM_RU.png",
+      "rq5/early_model_per_month__LightGBM_none.png",
+      "rq5/early_model_per_month__MLP_RO.png",
+      "rq5/early_model_per_month__MLP_RU.png",
+      "rq5/early_model_per_month__MLP_none.png",
+      "rq5/early_model_per_month__RF_RO.png",
+      "rq5/early_model_per_month__RF_RU.png",
+      "rq5/early_model_per_month__RF_none.png",
+      "rq5/early_model_per_month__XGBoost_RO.png",
+      "rq5/early_model_per_month__XGBoost_RU.png",
+      "rq5/early_model_per_month__XGBoost_none.png",
+      "rq5/early_model_reliability_by_arm.png",
+      "rq5/early_model_reliability_by_arm__LR_RO.png",
+      "rq5/early_model_reliability_by_arm__LR_RU.png",
+      "rq5/early_model_reliability_by_arm__LR_none.png",
+      "rq5/early_model_reliability_by_arm__LightGBM_RO.png",
+      "rq5/early_model_reliability_by_arm__LightGBM_RU.png",
+      "rq5/early_model_reliability_by_arm__LightGBM_none.png",
+      "rq5/early_model_reliability_by_arm__MLP_RO.png",
+      "rq5/early_model_reliability_by_arm__MLP_RU.png",
+      "rq5/early_model_reliability_by_arm__MLP_none.png",
+      "rq5/early_model_reliability_by_arm__RF_RO.png",
+      "rq5/early_model_reliability_by_arm__RF_RU.png",
+      "rq5/early_model_reliability_by_arm__RF_none.png",
+      "rq5/early_model_reliability_by_arm__XGBoost_RO.png",
+      "rq5/early_model_reliability_by_arm__XGBoost_RU.png",
+      "rq5/early_model_reliability_by_arm__XGBoost_none.png",
+      "rq5/README.md"
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+2026-11-07 15:43:32 [INFO] Part 0 verification started; outputs -> results\experiments\short_term_analysis\00_verification
+2026-11-07 15:43:32 [INFO] Inventory: static_train done (1 files)
+2026-11-07 15:43:34 [INFO] Inventory: static_test done (35 files)
+2026-11-07 15:43:48 [INFO] Inventory: dynamic_train done (35 files)
+2026-11-07 15:43:53 [INFO] Inventory: dynamic_test done (35 files)
+2026-11-07 15:44:16 [INFO] Inventory: windows_with_issue_d done (70 files)
+2026-11-07 15:44:24 [INFO] Inventory: xgb_validation done (37 files)
+2026-11-07 15:44:29 [INFO] Inventory: mlp_validation done (37 files)
+2026-11-07 15:44:29 [INFO] Identity checks: {'mlp_validation: validation_k == dynamic_test_(k-1)': {'sum': 34, 'count': 34}, 'static_test_k == dynamic_test_k': {'sum': 35, 'count': 35}, 'xgb_validation == mlp_validation (same name)': {'sum': 37, 'count': 37}, 'xgb_validation: validation_k == dynamic_test_(k-1)': {'sum': 34, 'count': 34}}
+2026-11-07 15:44:48 [INFO] Column presence:
+                         file  n_cols   id  issue_d  term  last_pymnt_d  purpose  funded_amnt  total_pymnt  total_rec_prncp  out_prncp  recoveries  last_pymnt_amnt  installment  loan_status
+    p2p_lendingclub_clean.csv      93 True     True  True          True     True         True         True             True       True        True             True         True         True
+     LoanStats3a_securev1.csv     128 True     True  True          True     True         True         True             True       True        True             True         True         True
+     LoanStats3b_securev1.csv     128 True     True  True          True     True         True         True             True       True        True             True         True         True
+     LoanStats3c_securev1.csv     128 True     True  True          True     True         True         True             True       True        True             True         True         True
+     LoanStats3d_securev1.csv     128 True     True  True          True     True         True         True             True       True        True             True         True         True
+LoanStats_securev1_2016Q1.csv     128 True     True  True          True     True         True         True             True       True        True             True         True         True
+LoanStats_securev1_2016Q2.csv     128 True     True  True          True     True         True         True             True       True        True             True         True         True
+LoanStats_securev1_2016Q3.csv     128 True     True  True          True     True         True         True             True       True        True             True         True         True
+LoanStats_securev1_2016Q4.csv     128 True     True  True          True     True         True         True             True       True        True             True         True         True
+2026-11-07 15:45:28 [INFO] SNAPSHOT_MONTH (max last_pymnt_d, clean file) = 2017-04; raw all-status max = 2017-04
+2026-11-07 15:46:05 [INFO] Dynamic id recovery: 70/70 positional matches
+2026-11-07 15:46:27 [INFO] Static train fingerprint: {'file': 'ohe_sorted_by_issue_d_and_then_id_train_data_20461_20240.csv', 'n_rows': 20240, 'n_shared_cols': 134, 'n_total_cols': 134, 'n_matched': 20240, 'n_ambiguous_extra_rows': 0, 'n_unique_ids': 20240}
+2026-11-07 15:48:19 [INFO] Validation fingerprint location:
+         group                                                                                                  file   rows  cols  n_shared_cols  n_matched  n_ambiguous_extra_rows              partitions issue_d_min issue_d_max  located                                                                                                                                                                                                                   note
+xgb_validation                                                              dynamic_and_static\data\validation_0.csv   5000   134            134       5000                       0            train70=5000     2015-03     2015-03     True                                                                                                                                                                                                                    NaN
+xgb_validation                                                                dynamic_and_static\data\validation.csv 173498    32             24     173498                       0 train70=173496;test30=2     2014-02     2015-03    False schema differs from pipeline files (match on shared columns only, not used for ids); non-shared columns: addr_state,application_type,emp_length,grade,home_ownership,initial_list_status,sub_grade,verification_status
+xgb_validation                                                            dynamic_and_static\data\ohe_validation.csv 173500   134            134     173500                       0          train70=173500     2014-02     2015-03     True                                                                                                                                                                                                                    NaN
+mlp_validation   dynamic_and_static\ANN_classification_scripts\p2p-mlp-handoff\p2p-mlp-handoff\data\validation_0.csv   5000   134            134       5000                       0            train70=5000     2015-03     2015-03     True                                                                                                                                                                                                                    NaN
+mlp_validation     dynamic_and_static\ANN_classification_scripts\p2p-mlp-handoff\p2p-mlp-handoff\data\validation.csv 173498    32             24     173498                       0 train70=173496;test30=2     2014-02     2015-03    False schema differs from pipeline files (match on shared columns only, not used for ids); non-shared columns: addr_state,application_type,emp_length,grade,home_ownership,initial_list_status,sub_grade,verification_status
+mlp_validation dynamic_and_static\ANN_classification_scripts\p2p-mlp-handoff\p2p-mlp-handoff\data\ohe_validation.csv 173500   134            134     173500                       0          train70=173500     2014-02     2015-03     True                                                                                                                                                                                                                    NaN
+2026-11-07 15:49:03 [INFO] Join check totals: unmatched=0, issue_d disagreements=0, rows checked=2350971
+2026-11-07 15:49:04 [INFO] Term / payment checks:
+  population  n_loans  n_defaults  n_term_36  n_term_60  share_term_36  share_term_60  n_defaults_no_last_pymnt_d  n_fully_paid_no_last_pymnt_d  n_defaults_last_pymnt_after_maturity  n_fully_paid_last_pymnt_after_maturity
+        full   578331      117324     440120     138211       0.761017       0.238983                        1132                             0                                   113                                   19329
+static_train    20240        3881      15770       4470       0.779150       0.220850                          17                             0                                     5                                     953
+ static_test   173500       41016     125018      48482       0.720565       0.279435                         725                             0                                     0                                       0
+     dynamic   198740       47556     143017      55723       0.719619       0.280381                         750                             0                                     0                                       0
+2026-11-07 15:49:04 [INFO] Part 0 passed all hard gates.

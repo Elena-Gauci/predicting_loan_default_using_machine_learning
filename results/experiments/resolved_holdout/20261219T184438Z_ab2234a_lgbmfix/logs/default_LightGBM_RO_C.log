@@ -1,0 +1,3 @@
+19:00:52 fit default LightGBM RO arm C: train (72566, 146), test (89331, 146), positives train 9,130 (0.1258), test 11,071 (0.1239)
+19:00:53 Optuna LightGBM/RO: 100 trials; tuning block 29096 rows (after resampling 51738), validation block 43470 rows
+19:01:50 done in 57s; best params {'objective': 'binary', 'boosting_type': 'gbdt', 'learning_rate': 0.07788666662622912, 'num_leaves': 10, 'max_depth': 7, 'min_child_weight': 2.8956222219676713, 'subsample': 0.4481681601811347, 'colsample_bytree': 0.4563859844606515, 'min_child_samples': 56, 'n_estimators': 79}; test AUROC 0.6703

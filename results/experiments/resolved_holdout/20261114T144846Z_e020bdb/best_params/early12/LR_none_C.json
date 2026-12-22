@@ -1,0 +1,46 @@
+{
+  "model": "LR",
+  "sampler": "none",
+  "arm": "C",
+  "target": "early12",
+  "best_params": {
+    "clf__C": 0.001,
+    "clf__solver": "sag"
+  },
+  "info": {
+    "best_cv_score": 0.6455494604868885,
+    "n_candidates": 28,
+    "n_convergence_warnings": 26,
+    "pipeline_steps": [
+      "scaler",
+      "clf"
+    ],
+    "final_n_iter": 44,
+    "final_max_iter": 1000,
+    "final_converged": true,
+    "fit_seconds": 770.5106580257416
+  },
+  "n_features": 146,
+  "added_features": [
+    "UNRATE",
+    "CPIAUCSL",
+    "CSUSHPISA",
+    "UMCSENT",
+    "FEDFUNDS",
+    "GDPC1",
+    "INDPRO",
+    "USEPUINDXM",
+    "TB3MS",
+    "NFCI",
+    "SP500",
+    "VIX",
+    "RUSSELL2000"
+  ],
+  "test_auroc": 0.702685169835384,
+  "n_train": 72566,
+  "n_test": 89331,
+  "model_files": [
+    "models\\early12\\LR_none_C.joblib"
+  ],
+  "finished_utc": "2026-11-14T18:21:03.999144+00:00"
+}

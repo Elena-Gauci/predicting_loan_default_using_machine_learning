@@ -1,0 +1,24 @@
+{
+  "run_id": "20261219T184438Z_ab2234a_lgbmfix_combined",
+  "type": "combined tables, no fits of its own",
+  "created_utc": "2026-12-19T20:17:26.657138+00:00",
+  "LightGBM_from": "20261219T184438Z_ab2234a_lgbmfix",
+  "other_models_from": "20261209T094002Z_5b50f98",
+  "files": {
+    "rq4/comparisons.csv": "LightGBM rows: new run; other rows: old run",
+    "rq4/default_rate_by_issue_month.csv": "old run (identical in the new run)",
+    "rq4/model_free.csv": "old run (identical in the new run)",
+    "rq4/per_month.csv": "LightGBM rows: new run; other rows: old run",
+    "rq4/reliability_bins.csv": "LightGBM rows: new run; other rows: old run",
+    "rq4/summary.csv": "LightGBM rows: new run; other rows: old run",
+    "rq5/dedicated_vs_general.csv": "LightGBM rows: new run; other rows: old run",
+    "rq5/early_late_auroc.csv": "LightGBM rows: new run; other rows: old run",
+    "rq5/early_late_gains.csv": "LightGBM rows: new run; other rows: old run",
+    "rq5/early_late_groups.csv": "old run (identical in the new run)",
+    "rq5/early_model_comparisons.csv": "LightGBM rows: new run; other rows: old run",
+    "rq5/early_model_per_month.csv": "LightGBM rows: new run; other rows: old run",
+    "rq5/early_model_reliability_bins.csv": "LightGBM rows: new run; other rows: old run",
+    "rq5/early_model_summary.csv": "LightGBM rows: new run; other rows: old run"
+  },
+  "why": "LightGBM refitted with early stopping on AUROC only (CONTEXT.md Section 30)"
+}

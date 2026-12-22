@@ -1,0 +1,6 @@
+2026-12-09 10:34:07 [INFO] Raw loans issued 2007-06..2016-12: 1321847 (credit-policy loans 2749, 2007-06..2010-12); main population 1319098
+2026-12-09 10:34:07 [INFO] Missing values (main): {'fico_mid': 0, 'grade': 0, 'dti': 0, 'int_rate_num': 0, 'loan_amnt': 0, 'annual_inc': 0}
+2026-12-09 10:34:08 [INFO] main: 115 months in total, 13 with < 100 loans; 84 months in the regression window
+2026-12-09 10:34:09 [INFO] incl_credit_policy: 115 months in total, 5 with < 100 loans; 84 months in the regression window
+2026-12-09 10:34:17 [INFO] State-by-month panel: 15 tests, 0 significant after BH (5%); state_panel.csv
+2026-12-09 10:34:17 [INFO] Part 1 complete.

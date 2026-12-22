@@ -1,0 +1,7 @@
+grouping,model,n_state_tests,n_placebo_tests,state_significant,state_significant_directions,placebo_significant,complete,supported
+size,LR,18,18,4,"expected,opposite",3,True,False
+conditions,LR,18,18,1,opposite,2,True,False
+size,RF,18,18,9,"expected,opposite",6,True,False
+conditions,RF,18,18,4,opposite,1,True,False
+size,MLP,18,18,11,"expected,opposite",6,True,False
+conditions,MLP,18,18,4,expected,2,True,False

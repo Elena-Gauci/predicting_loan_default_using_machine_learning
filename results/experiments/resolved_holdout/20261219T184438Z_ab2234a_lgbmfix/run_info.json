@@ -1,0 +1,120 @@
+{
+  "run_id": "20261219T184438Z_ab2234a_lgbmfix",
+  "records": [
+    {
+      "stage": "prep",
+      "utc": "2026-12-09T09:40:08.323450+00:00",
+      "git_head": "5b50f9843dc68a89a8f7e6ef6f97a5c49ef9785d",
+      "uncommitted": [],
+      "python": "3.11.7",
+      "os": "Windows 10",
+      "cpu_count": 8,
+      "packages": {
+        "scikit-learn": "1.3.0",
+        "imbalanced-learn": "0.11.0",
+        "xgboost": null,
+        "lightgbm": "4.0.0",
+        "optuna": "2.10.1",
+        "tensorflow": "2.13.0",
+        "statsmodels": "0.15.0",
+        "scipy": "1.15.2",
+        "pandas": "2.0.3",
+        "numpy": "1.24.3",
+        "matplotlib": "3.7.2",
+        "pyyaml": "6.0.3",
+        "joblib": "1.5.3"
+      },
+      "seeds": {
+        "seed": 935,
+        "sampler_seed": 7013,
+        "bootstrap_seed": 935,
+        "state_placebo_seed": 935
+      },
+      "input_sha256": {
+        "source_csv": "d8181f6775a52a7eb56ec05026c5c2785ee8ff851ea2a390012668eea3fcbb66",
+        "population_table": "39da6390fc9d1c4abed506899a8e5d6ce9121b975879ed9365256024aace8edf",
+        "mev_table": "b922fe5a5e23bf7c723582b27c88da5fd7c771e725a55a0158e11a34742a1a42",
+        "state_mev_table": "8ec95511bc852cef395dbf5d118b8761452756e1e7833fffe27a3dcb1642a7c0"
+      },
+      "inputs": {
+        "source_csv": "dissertation/data/mev_issue_d_recovery/intermediate/p2p_lendingclub_filtered_sorted_by_issue_d_and_then_id_70_percent_with_ids.csv",
+        "population_table": "experiments/resolved_holdout/data/population_targets.csv",
+        "mev_table": "dissertation/data/national_mev/derived/national_mev_by_issue_month.csv",
+        "state_mev_table": "dissertation/data/state_mev/derived/state_mev_by_issue_month.csv"
+      },
+      "copied_from_run": "20261209T094002Z_5b50f98"
+    },
+    {
+      "stage": "fit: 30 LightGBM fits, early stopping on AUROC only (CONTEXT 29.1)",
+      "utc": "2026-12-19T18:44:45.847123+00:00",
+      "git_head": "ab2234a004632f5436b3495b759f9bb751e2eb9e",
+      "uncommitted": [
+        "M experiments/resolved_holdout/models.py"
+      ],
+      "python": "3.11.18",
+      "os": "Linux 6.8.0-149-generic",
+      "cpu_count": 4,
+      "packages": {
+        "scikit-learn": "1.3.0",
+        "imbalanced-learn": "0.11.0",
+        "xgboost": null,
+        "lightgbm": "4.0.0",
+        "optuna": "2.10.1",
+        "tensorflow": null,
+        "statsmodels": "0.15.0",
+        "scipy": "1.15.2",
+        "pandas": "2.0.3",
+        "numpy": "1.24.3",
+        "matplotlib": "3.7.2",
+        "pyyaml": "6.0.3",
+        "joblib": "1.5.3"
+      },
+      "seeds": {
+        "seed": 935,
+        "sampler_seed": 7013,
+        "bootstrap_seed": 935,
+        "state_placebo_seed": 935
+      },
+      "n_fits": 30,
+      "arrays_sha256": "a9a0205551a06e9fb231103d8b63c1b3017288ac39fadf42da3628eab64dca49",
+      "models_py_sha256": "386ac846fde25fd93dccbdca4be3046a107dd0e0b22781ebe557bfe886d791ba",
+      "env": {
+        "NPY_DISABLE_CPU_FEATURES": "AVX512F AVX512CD AVX512_SKX AVX512_CLX AVX512_CNL AVX512_ICL",
+        "reason": "laptop CPU has AVX-512; off, the old tuning of run 20261209T094002Z_5b50f98 is reproduced exactly"
+      }
+    },
+    {
+      "stage": "finalize",
+      "utc": "2026-12-19T19:27:07.104314+00:00",
+      "git_head": "ab2234a004632f5436b3495b759f9bb751e2eb9e",
+      "uncommitted": [
+        "M experiments/resolved_holdout/models.py"
+      ],
+      "python": "3.11.18",
+      "os": "Linux 6.8.0-149-generic",
+      "cpu_count": 4,
+      "packages": {
+        "scikit-learn": "1.3.0",
+        "imbalanced-learn": "0.11.0",
+        "xgboost": null,
+        "lightgbm": "4.0.0",
+        "optuna": "2.10.1",
+        "tensorflow": null,
+        "statsmodels": "0.15.0",
+        "scipy": "1.15.2",
+        "pandas": "2.0.3",
+        "numpy": "1.24.3",
+        "matplotlib": "3.7.2",
+        "pyyaml": "6.0.3",
+        "joblib": "1.5.3"
+      },
+      "seeds": {
+        "seed": 935,
+        "sampler_seed": 7013,
+        "bootstrap_seed": 935,
+        "state_placebo_seed": 935
+      },
+      "n_fits": 30
+    }
+  ]
+}

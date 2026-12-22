@@ -1,0 +1,9 @@
+feature,dropped_level,label_of_all_zero_rows,n_all_zero_rows
+grade,G,G,4356
+sub_grade,G5,G5,442
+emp_length,< 1 year,< 1 year or missing,73980
+home_ownership,RENT,RENT,232914
+verification_status,Verified,Verified,200108
+addr_state,WY,WY,1336
+initial_list_status,w,w,248385
+application_type,JOINT,JOINT,958

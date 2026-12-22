@@ -1,0 +1,11 @@
+# Core dependencies for train_mlp.py
+# Versions are floors, not hard pins — tested against tensorflow>=2.13 (Keras 3),
+# pandas 2.0.3, scikit-learn 1.3.0. If your cluster's CUDA/cuDNN setup requires
+# a specific TensorFlow build, install that version first and the rest should
+# still be compatible (the script has no other hard version dependencies).
+
+tensorflow>=2.13
+pandas>=2.0
+numpy>=1.24
+scikit-learn>=1.3
+matplotlib>=3.7

@@ -1,0 +1,35 @@
+{
+  "model": "LR",
+  "sampler": "RO",
+  "arm": "A",
+  "target": "early12",
+  "best_params": {
+    "clf__C": 0.001,
+    "clf__solver": "liblinear",
+    "smt__sampling_strategy": 0.8
+  },
+  "info": {
+    "best_cv_score": 0.6377480458407538,
+    "n_candidates": 84,
+    "n_convergence_warnings": 0,
+    "pipeline_steps": [
+      "scaler",
+      "smt",
+      "clf"
+    ],
+    "final_n_iter": 5,
+    "final_max_iter": 1000,
+    "final_converged": true,
+    "fit_seconds": 207.43849301338196
+  },
+  "n_features": 133,
+  "added_features": [],
+  "test_auroc": 0.7040961588875272,
+  "n_train": 72566,
+  "n_test": 89331,
+  "model_files": [
+    "models/early12/LR_RO_A.joblib"
+  ],
+  "finished_utc": "2026-12-17T10:33:31.965371+00:00",
+  "n_jobs": 16
+}

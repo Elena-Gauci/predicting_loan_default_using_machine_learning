@@ -1,0 +1,25 @@
+2026-11-07 16:14:50 [INFO] SNAPSHOT_MONTH = 2017-04 (derived)
+2026-11-07 16:14:59 [INFO] 2b: raw loans 2007-2016 = 1321847; in 578,331 = 578331
+2026-11-07 16:14:59 [INFO] 2b crosstab:
+ferreira_target                                      0 (Fully Paid)  1 (Charged Off)  not in 578,331      All
+loan_status                                                                                                  
+Charged Off                                                       0           117324               0   117324
+Current                                                           0                0          707753   707753
+Default                                                           0                0             159      159
+Does not meet the credit policy. Status:Charged Off               0                0             761      761
+Does not meet the credit policy. Status:Fully Paid                0                0            1988     1988
+Fully Paid                                                   461007                0               0   461007
+In Grace Period                                                   0                0           10267    10267
+Late (16-30 days)                                                 0                0            4002     4002
+Late (31-120 days)                                                0                0           18586    18586
+All                                                          461007           117324          743516  1321847
+2026-11-07 16:15:01 [INFO] tol=0.5: agreement 1.000000 (0 / 578331 disagree)
+2026-11-07 16:15:02 [INFO] tol=1.0: agreement 1.000000 (0 / 578331 disagree)
+2026-11-07 16:15:02 [INFO] tol=5.0: agreement 0.999998 (1 / 578331 disagree)
+2026-11-07 16:15:04 [INFO] Timing fails: 3761; by issue year {2012: 15, 2013: 109, 2014: 722, 2015: 1663, 2016: 1252}; recoveries>0 share 0.073 (all CO 0.598); last payment < instalment share 0.230 (all CO 0.063)
+2026-11-07 16:15:04 [INFO] Mismatch categories:
+Empty DataFrame
+Columns: [category, n, median_shortfall, max_shortfall, share_recoveries_gt_0, share_last_pymnt_after_maturity, median_total_pymnt_over_funded, n_no_payment, issue_year_min, issue_year_max]
+Index: []
+2026-11-07 16:15:04 [INFO] Defaults with last payment after maturity: 113; recon labels: {'charged_off': 113}
+2026-11-07 16:15:04 [INFO] Part 2 done.

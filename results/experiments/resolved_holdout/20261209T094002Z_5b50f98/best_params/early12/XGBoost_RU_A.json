@@ -1,0 +1,35 @@
+{
+  "model": "XGBoost",
+  "sampler": "RU",
+  "arm": "A",
+  "target": "early12",
+  "best_params": {
+    "objective": "binary:logistic",
+    "learning_rate": 0.019829621972133126,
+    "gamma": 2,
+    "max_depth": 6,
+    "min_child_weight": 3,
+    "subsample": 0.39856628813962336,
+    "colsample_bytree": 0.5125459086437887,
+    "colsample_bylevel": 0.31932982083689304,
+    "colsample_bynode": 0.3221629396344198,
+    "n_estimators": 349
+  },
+  "info": {
+    "best_val_auroc": 0.6369087410421782,
+    "n_trials": 100,
+    "n_pruned": 88,
+    "model_seed": 8091,
+    "fit_seconds": 12.4122474193573
+  },
+  "n_features": 133,
+  "added_features": [],
+  "test_auroc": 0.6953716640082988,
+  "n_train": 72566,
+  "n_test": 89331,
+  "model_files": [
+    "models/early12/XGBoost_RU_A.joblib"
+  ],
+  "finished_utc": "2026-12-17T10:16:54.622579+00:00",
+  "n_jobs": 16
+}

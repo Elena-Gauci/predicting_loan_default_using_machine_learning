@@ -1,0 +1,44 @@
+# RQ3 dynamic LR/RF: which machine runs which configuration (split of 2026-12-12; replaces that of 2026-12-09).
+# One line per configuration: 33. 'order' is the run number of run_rq3_resume.sh.
+# Read by run_rq3_lane.sh, which runs only the lines of its own host and lane and checks that the 33 lines
+# are exactly the 33 unfinished configurations, each once.
+#   vm1-loop  run_rq3_resume.sh on VM1 (instance-20261003-193543), runs 1-28; stopped by rq3_vm1_watcher.sh
+#             at the start of run 29. Never run by the lane script.
+#   vm2       mlp-cpu (c2d-standard-16, europe-west1-b), runs 29-33, lane a.
+# If a VM1 run has to be repeated after its loop has ended, give its line host vm1 and lane a.
+# n_jobs = nproc = 16 and no thread variables on both, as in every run so far (CONTEXT.md 22).
+# The 3 finished configurations (H3.2 LR baseline/RU/RO, 2026-12-09) are not listed.
+host	lane	order	group	variant	classifier	sampler
+vm1-loop	-	1	H3.1	data_mev_per_loan_pub	Logistic Regression	baseline
+vm1-loop	-	2	H3.1	data_mev_per_loan_pub	Logistic Regression	RU
+vm1-loop	-	3	H3.1	data_mev_per_loan_pub	Logistic Regression	RO
+vm1-loop	-	4	H3.1	data_mev_per_loan_pub	Logistic Regression	SM
+vm1-loop	-	5	H3.1	data_mev_per_loan_pub	Random Forest	baseline
+vm1-loop	-	6	H3.1	data_mev_per_loan_pub	Random Forest	RU
+vm1-loop	-	7	H3.1	data_mev_per_loan_pub	Random Forest	RO
+vm1-loop	-	8	H3.1	data_mev_per_loan_pub	Random Forest	SM
+vm1-loop	-	9	H3.2	data_state_mev_pub	Logistic Regression	SM
+vm1-loop	-	10	H3.2	data_state_mev_pub	Random Forest	baseline
+vm1-loop	-	11	H3.2	data_state_mev_pub	Random Forest	RU
+vm1-loop	-	12	H3.2	data_state_mev_pub	Random Forest	RO
+vm1-loop	-	13	H3.2	data_state_mev_pub	Random Forest	SM
+vm1-loop	-	14	placebo	data_state_mev_placebo_pub	Logistic Regression	baseline
+vm1-loop	-	15	placebo	data_state_mev_placebo_pub	Logistic Regression	RU
+vm1-loop	-	16	placebo	data_state_mev_placebo_pub	Logistic Regression	RO
+vm1-loop	-	17	placebo	data_state_mev_placebo_pub	Logistic Regression	SM
+vm1-loop	-	18	placebo	data_state_mev_placebo_pub	Random Forest	baseline
+vm1-loop	-	19	placebo	data_state_mev_placebo_pub	Random Forest	RU
+vm1-loop	-	20	placebo	data_state_mev_placebo_pub	Random Forest	RO
+vm1-loop	-	21	placebo	data_state_mev_placebo_pub	Random Forest	SM
+vm1-loop	-	22	H3.1	data_mev_per_loan_pub	Logistic Regression	SM_BL_1
+vm1-loop	-	23	H3.1	data_mev_per_loan_pub	Logistic Regression	SM_BL_2
+vm1-loop	-	24	H3.1	data_mev_per_loan_pub	Random Forest	SM_BL_1
+vm1-loop	-	25	H3.1	data_mev_per_loan_pub	Random Forest	SM_BL_2
+vm1-loop	-	26	H3.2	data_state_mev_pub	Logistic Regression	SM_BL_1
+vm1-loop	-	27	H3.2	data_state_mev_pub	Logistic Regression	SM_BL_2
+vm1-loop	-	28	H3.2	data_state_mev_pub	Random Forest	SM_BL_1
+vm2	a	29	H3.2	data_state_mev_pub	Random Forest	SM_BL_2
+vm2	a	30	placebo	data_state_mev_placebo_pub	Logistic Regression	SM_BL_1
+vm2	a	31	placebo	data_state_mev_placebo_pub	Logistic Regression	SM_BL_2
+vm2	a	32	placebo	data_state_mev_placebo_pub	Random Forest	SM_BL_1
+vm2	a	33	placebo	data_state_mev_placebo_pub	Random Forest	SM_BL_2

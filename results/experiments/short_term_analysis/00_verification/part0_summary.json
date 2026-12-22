@@ -1,0 +1,33 @@
+{
+  "identity": {
+    "mlp_validation: validation_k == dynamic_test_(k-1)": {
+      "sum": 34,
+      "count": 34
+    },
+    "static_test_k == dynamic_test_k": {
+      "sum": 35,
+      "count": 35
+    },
+    "xgb_validation == mlp_validation (same name)": {
+      "sum": 37,
+      "count": 37
+    },
+    "xgb_validation: validation_k == dynamic_test_(k-1)": {
+      "sum": 34,
+      "count": 34
+    }
+  },
+  "SNAPSHOT_MONTH": "2017-04",
+  "raw_rows_dropped_non_loan": {
+    "LoanStats3a_securev1.csv": 3,
+    "LoanStats3b_securev1.csv": 2,
+    "LoanStats3c_securev1.csv": 2,
+    "LoanStats3d_securev1.csv": 2,
+    "LoanStats_securev1_2016Q1.csv": 2,
+    "LoanStats_securev1_2016Q2.csv": 2,
+    "LoanStats_securev1_2016Q3.csv": 2,
+    "LoanStats_securev1_2016Q4.csv": 2
+  },
+  "hard_stops": [],
+  "generated": "2026-11-07 15:49"
+}

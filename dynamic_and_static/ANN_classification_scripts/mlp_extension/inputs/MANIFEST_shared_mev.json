@@ -1,0 +1,16 @@
+{
+  "created_utc": "2026-12-08T18:48:18Z",
+  "script": "prepare_shared_mev_inputs.py",
+  "files": {
+    "national_mev_pub_by_issue_month.csv": {
+      "source": "dissertation/data/national_mev/derived/national_mev_by_issue_month.csv",
+      "sha256": "b922fe5a5e23bf7c723582b27c88da5fd7c771e725a55a0158e11a34742a1a42",
+      "check": "117 months 2007-04..2016-12, 13 series"
+    },
+    "state_mev_pub_by_issue_month.csv": {
+      "source": "dissertation/data/state_mev/derived/state_mev_by_issue_month.csv",
+      "sha256": "8ec95511bc852cef395dbf5d118b8761452756e1e7833fffe27a3dcb1642a7c0",
+      "check": "6120 state-months, features ['ur_diff', 'sthpi_yoy', 'phci_pct', 'epu_s_dlog', 'cpi_region_yoy']"
+    }
+  }
+}

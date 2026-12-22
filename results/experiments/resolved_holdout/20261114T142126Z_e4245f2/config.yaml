@@ -1,0 +1,128 @@
+inputs:
+  source_csv: dissertation/data/mev_issue_d_recovery/intermediate/p2p_lendingclub_filtered_sorted_by_issue_d_and_then_id_70_percent_with_ids.csv
+  source_csv_30: dissertation/data/mev_issue_d_recovery/intermediate/p2p_lendingclub_filtered_sorted_by_issue_d_and_then_id_30_percent_with_ids.csv
+  chargeoff_dates_csv: results/experiments/short_term_analysis/03_chargeoff_date/chargeoff_dates.csv
+  mev_transformed_csv: experiments/Short term analysis/data/derived/mev_transformed_monthly.csv
+  mev_raw_csv: experiments/Short term analysis/data/derived/mev_raw_monthly.csv
+data_dir: experiments/resolved_holdout/data
+output_root: results/experiments/resolved_holdout
+population:
+  term_months: 36
+  chargeoff_lag_months: 5
+  expected_snapshot_month: 2017-04
+  expected_cutoff_month: 2013-11
+  min_resolved_share_up_to_cutoff: 0.999
+  raw_check_issue_range:
+  - 2007-06
+  - 2016-12
+  min_defaults_per_month: 100
+  early_default_months: 12
+split:
+  primary:
+    train_start: null
+    train_end: 2012-12
+    test_start: 2013-01
+    test_end: cutoff
+  sensitivity:
+    train_start: null
+    train_end: 2011-12
+    test_start: 2012-01
+    test_end: cutoff
+  active: primary
+composition:
+  issue_range:
+  - 2007-06
+  - 2016-12
+  regression_window:
+  - 2010-01
+  - 2016-12
+  regression_window_reason: Monthly volume before 2010 is too small for stable composition
+    means, and the US sample of Baumohl et al. (2024) also starts in 2010.
+  min_loans_per_month: 100
+  mev_lag_months: 1
+  spline_df: 3
+  hac_lags: 6
+  level_series:
+  - UNRATE
+issue_month_ordinal:
+  origin: 2007-01
+mev:
+  lag_months: 1
+  source: cached
+  live_fetch_start: '2006-09-01'
+  live_fetch_end: '2014-03-31'
+state_mev:
+  enabled: false
+  series: []
+  hpi_extra_lag_months: 2
+  placebo_seed: 935
+seed: 935
+sampler_seed: 7013
+samplers:
+  sampling_strategy_grid:
+  - 0.8
+  - 0.9
+  - 1.0
+  boosting_sampling_strategy: 1.0
+  k_neighbors: 5
+lr_rf:
+  cv_method: TimeSeriesSplit
+  cv_n_splits: 3
+  scoring: roc_auc
+  n_jobs: 1
+  scaler: false
+boosting:
+  n_trials: 100
+  pruner: MedianPruner
+  validation_months: 12
+  max_boost_rounds: 1000
+  early_stopping_rounds: 50
+mlp:
+  hidden_layers:
+  - 120
+  - 60
+  learning_rate: 0.001
+  batch_size: 32
+  max_epochs: 300
+  patience: 20
+  validation_months: 12
+threshold: 0.5
+bootstrap:
+  n_resamples: 1000
+  seed: 935
+  ci: 0.95
+ece_bins: 10
+run_grid:
+  pilot:
+    models:
+    - LR
+    samplers:
+    - none
+    arms:
+    - A
+    - B
+    - C
+    targets:
+    - default
+    - early12
+  full:
+    models:
+    - LR
+    - RF
+    - XGBoost
+    - LightGBM
+    - MLP
+    samplers:
+    - none
+    - RU
+    - RO
+    - SM
+    - SM_BL_1
+    - SM_BL_2
+    arms:
+    - A
+    - B
+    - C
+    targets:
+    - default
+    - early12

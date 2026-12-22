@@ -1,0 +1,11 @@
+loan_status,0 (Fully Paid),1 (Charged Off),"not in 578,331",All
+Charged Off,0,117324,0,117324
+Current,0,0,707753,707753
+Default,0,0,159,159
+Does not meet the credit policy. Status:Charged Off,0,0,761,761
+Does not meet the credit policy. Status:Fully Paid,0,0,1988,1988
+Fully Paid,461007,0,0,461007
+In Grace Period,0,0,10267,10267
+Late (16-30 days),0,0,4002,4002
+Late (31-120 days),0,0,18586,18586
+All,461007,117324,743516,1321847

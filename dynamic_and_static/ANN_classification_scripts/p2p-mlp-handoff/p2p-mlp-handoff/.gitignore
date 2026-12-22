@@ -1,0 +1,25 @@
+# data (transfer separately, do not commit)
+data/
+mlp/hyperparameters_and_final_results/hyperparameters.csv
+
+# generated outputs (recreated automatically when the script runs)
+mlp/logs/
+mlp/epoch_metric_results/
+mlp/epoch_mlp_models/
+mlp/epoch_predictions/
+mlp/epoch_confusion_matrices/
+mlp/epoch_auc_roc_curve_plots/
+mlp/epoch_metric_plots/
+mlp/epoch_my_auc_roc_curves/
+mlp/final_test_results/
+mlp/final_test_predictions/
+mlp/final_test_confusion_matrices/
+mlp/final_test_auc_roc_curve_plots/
+mlp/final_history_plots/
+mlp/final_model_my_auc_roc_curves/
+mlp/mlp_structures/
+
+# python
+venv/
+__pycache__/
+*.pyc

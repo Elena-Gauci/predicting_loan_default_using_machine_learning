@@ -1,0 +1,16 @@
+2026-11-14 14:35:19 [INFO] Source 70% file: 136 columns, 133 borrower features (50 addr_state_* dummies) + id, issue_d, loan_status
+2026-11-14 14:35:35 [INFO] SNAPSHOT_MONTH = 2017-04 (max last_pymnt_d); CUTOFF_MONTH = 2017-04 - 36 - 5 = 2013-11
+2026-11-14 14:35:37 [INFO] 70% file issue range 2007-06..2015-03; 30% file starts 2015-03
+2026-11-14 14:35:39 [INFO] Loans issued 2007-06..2013-11 in the 70% file: 201579 (36m: 161897, 60m: 39682)
+2026-11-14 14:36:08 [INFO] Raw files: 1321847 loans issued 2007-06..2016-12 (footer/separator lines dropped: {'LoanStats3a_securev1.csv': 3, 'LoanStats3b_securev1.csv': 2, 'LoanStats3c_securev1.csv': 2, 'LoanStats3d_securev1.csv': 2, 'LoanStats_securev1_2016Q1.csv': 2, 'LoanStats_securev1_2016Q2.csv': 2, 'LoanStats_securev1_2016Q3.csv': 2, 'LoanStats_securev1_2016Q4.csv': 2})
+2026-11-14 14:36:10 [INFO] 36m raw: min monthly resolved share up to 2013-11 = 0.99989 (2013-09); pooled = 0.99999
+2026-11-14 14:36:10 [INFO]   36m 2013-11: 0.9999 resolved (10897 of 10898)
+2026-11-14 14:36:10 [INFO]   36m 2013-12: 0.9996 resolved (11085 of 11089)
+2026-11-14 14:36:10 [INFO]   36m 2014-01: 0.9981 resolved (11473 of 11495)
+2026-11-14 14:36:10 [INFO]   36m 2014-02: 0.9965 resolved (10905 of 10943)
+2026-11-14 14:36:10 [INFO]   36m 2014-03: 0.9889 resolved (11507 of 11636)
+2026-11-14 14:36:10 [INFO]   36m 2014-04: 0.9298 resolved (12334 of 13265)
+2026-11-14 14:36:10 [INFO]   36m 2014-05: 0.6897 resolved (9041 of 13108)
+2026-11-14 14:36:10 [INFO] 60m: the same rule would end the sample at 2011-11; resolved share 60m loans issued 2013-11: 0.6418
+2026-11-14 14:36:11 [INFO] Charged-off loans: 20201, each with one mob_at_chargeoff. Flags inside the population: {'flag_timing_inconsistent': 7, 'flag_capped_primary': 12, 'flag_capped_min': 7, 'flag_capped_max': 12, 'flag_last_pymnt_after_maturity': 101, 'flag_chargeoff_after_maturity': 1719, 'flag_impossible': 0}
+2026-11-14 14:36:13 [INFO] Part 0 complete: 161897 loans (train 72566, test 89331)

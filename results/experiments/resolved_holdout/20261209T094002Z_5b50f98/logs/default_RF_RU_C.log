@@ -1,0 +1,3 @@
+10:12:48 fit default RF RU arm C: train (72566, 146), test (89331, 146), positives train 9,130 (0.1258), test 11,071 (0.1239)
+10:12:48 GridSearchCV RF/RU: 81 candidates x 3 TimeSeriesSplit folds
+10:13:50 done in 61s; best params {'clf__max_depth': 5, 'clf__max_features': None, 'clf__n_estimators': 100, 'clf__random_state': 935, 'smt__sampling_strategy': 1.0}; test AUROC 0.6583

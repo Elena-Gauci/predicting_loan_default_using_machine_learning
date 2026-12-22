@@ -1,0 +1,36 @@
+{
+  "model": "MLP",
+  "sampler": "RO",
+  "arm": "D",
+  "target": "default",
+  "best_params": {
+    "epochs": 20,
+    "layer_1": 120,
+    "layer_2": 60,
+    "learning_rate": 0.001,
+    "batch_size": 32
+  },
+  "info": {
+    "best_val_auroc": 0.6109668349688993,
+    "epochs_run_phase1": 40,
+    "phase1_constant_cols_zeroed": 14,
+    "fit_seconds": 140.8172812461853
+  },
+  "n_features": 138,
+  "added_features": [
+    "state_ur_diff",
+    "state_sthpi_yoy",
+    "state_phci_pct",
+    "state_epu_s_dlog",
+    "state_cpi_region_yoy"
+  ],
+  "test_auroc": 0.6510795991802834,
+  "n_train": 72566,
+  "n_test": 89331,
+  "model_files": [
+    "models/default/MLP_RO_D.keras",
+    "models/default/MLP_RO_D_scaler.joblib"
+  ],
+  "finished_utc": "2026-12-17T12:16:49.465922+00:00",
+  "n_jobs": 16
+}

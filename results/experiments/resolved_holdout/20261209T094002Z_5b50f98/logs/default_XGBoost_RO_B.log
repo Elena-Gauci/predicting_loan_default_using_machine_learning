@@ -1,0 +1,3 @@
+11:56:15 fit default XGBoost RO arm B: train (72566, 134), test (89331, 134), positives train 9,130 (0.1258), test 11,071 (0.1239)
+11:56:16 Optuna XGBoost/RO: 100 trials; tuning block 29096 rows (after resampling 51738), validation block 43470 rows
+11:57:17 done in 61s; best params {'objective': 'binary:logistic', 'learning_rate': 0.05305395996115941, 'gamma': 3, 'max_depth': 5, 'min_child_weight': 2, 'subsample': 0.39211017182335983, 'colsample_bytree': 0.6417981930308311, 'colsample_bylevel': 0.5193980865054236, 'colsample_bynode': 0.5887212192641087, 'n_estimators': 102}; test AUROC 0.6683

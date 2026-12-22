@@ -1,0 +1,10 @@
+file,n_cols,id,issue_d,term,last_pymnt_d,purpose,funded_amnt,total_pymnt,total_rec_prncp,out_prncp,recoveries,last_pymnt_amnt,installment,loan_status
+p2p_lendingclub_clean.csv,93,True,True,True,True,True,True,True,True,True,True,True,True,True
+LoanStats3a_securev1.csv,128,True,True,True,True,True,True,True,True,True,True,True,True,True
+LoanStats3b_securev1.csv,128,True,True,True,True,True,True,True,True,True,True,True,True,True
+LoanStats3c_securev1.csv,128,True,True,True,True,True,True,True,True,True,True,True,True,True
+LoanStats3d_securev1.csv,128,True,True,True,True,True,True,True,True,True,True,True,True,True
+LoanStats_securev1_2016Q1.csv,128,True,True,True,True,True,True,True,True,True,True,True,True,True
+LoanStats_securev1_2016Q2.csv,128,True,True,True,True,True,True,True,True,True,True,True,True,True
+LoanStats_securev1_2016Q3.csv,128,True,True,True,True,True,True,True,True,True,True,True,True,True
+LoanStats_securev1_2016Q4.csv,128,True,True,True,True,True,True,True,True,True,True,True,True,True

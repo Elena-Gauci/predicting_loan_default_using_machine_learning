@@ -1,0 +1,166 @@
+# Resolved temporal holdout: RQ2 (H2.3), RQ4 (H4.1-H4.3) and RQ5 (H5.1-H5.2).
+# Design: dissertation/design/research_design.tex; CONTEXT.md Section 18.
+# Every script in experiments/resolved_holdout/ reads its settings from this
+# file. Nothing that changes a result is hard-coded in a script.
+
+# ---------------------------------------------------------------------------
+# Inputs (paths relative to the repo root)
+# ---------------------------------------------------------------------------
+inputs:
+  # 70% intermediate file with id/issue_d (experiments/common/data_loading.SOURCE_CSV)
+  source_csv: "dissertation/data/mev_issue_d_recovery/intermediate/p2p_lendingclub_filtered_sorted_by_issue_d_and_then_id_70_percent_with_ids.csv"
+  # 30% partition, read only to prove no loan issued up to the cutoff lives there
+  source_csv_30: "dissertation/data/mev_issue_d_recovery/intermediate/p2p_lendingclub_filtered_sorted_by_issue_d_and_then_id_30_percent_with_ids.csv"
+  # Charge-off timing from the short-term analysis (CONTEXT.md Section 17)
+  chargeoff_dates_csv: "results/experiments/short_term_analysis/03_chargeoff_date/chargeoff_dates.csv"
+  # Cached national MEV table (transformed as CONTEXT.md 13.1) and raw levels
+  mev_transformed_csv: "experiments/Short term analysis/data/derived/mev_transformed_monthly.csv"
+  mev_raw_csv: "experiments/Short term analysis/data/derived/mev_raw_monthly.csv"
+  # National MEVs keyed by issue month, timed by publication date (arm C since 2026-12-08;
+  # built by dissertation/scripts/national_mev/build_national_mev_by_issue_month.py)
+  mev_issue_month_csv: "dissertation/data/national_mev/derived/national_mev_by_issue_month.csv"
+  # State MEVs by state x issue month, publication-timed (build_state_mev.py; CONTEXT.md Section 19)
+  state_mev_csv: "dissertation/data/state_mev/derived/state_mev_by_issue_month.csv"
+
+# Untracked derived data written by Part 0 (ids, targets, term). *.csv is git-ignored.
+data_dir: "experiments/resolved_holdout/data"
+
+# All tracked outputs (fixed file names; the run id is only a folder name)
+output_root: "results/experiments/resolved_holdout"
+
+# ---------------------------------------------------------------------------
+# Part 0: population, cutoff, split and targets
+# ---------------------------------------------------------------------------
+population:
+  term_months: 36                 # keep 36-month loans only; term is not a feature
+  chargeoff_lag_months: 5         # LendingClub charges off no later than 150 days past due (CONTEXT.md 17)
+  # CUTOFF_MONTH = SNAPSHOT_MONTH - term_months - chargeoff_lag_months, derived in code.
+  # The values below are only CHECKS: the script stops if the derived values differ.
+  expected_snapshot_month: "2017-04"
+  expected_cutoff_month: "2013-11"
+  min_resolved_share_up_to_cutoff: 0.999   # hard stop below this
+  raw_check_issue_range: ["2007-06", "2016-12"]
+  min_defaults_per_month: 100     # months below this are flagged (informational)
+  early_default_months: 12        # y_early12: charged off with mob_at_chargeoff <= 12
+
+split:
+  primary:
+    train_start: null             # null = first issue month in the data
+    train_end: "2012-12"
+    test_start: "2013-01"
+    test_end: "cutoff"            # "cutoff" = derived CUTOFF_MONTH
+  sensitivity:                    # configured, NOT run (research_design.tex, RQ4 limitations)
+    train_start: null
+    train_end: "2011-12"
+    test_start: "2012-01"
+    test_end: "cutoff"
+  active: "primary"
+
+# ---------------------------------------------------------------------------
+# Part 1: RQ2 H2.3, borrower composition vs MEVs
+# ---------------------------------------------------------------------------
+composition:
+  issue_range: ["2007-06", "2016-12"]
+  regression_window: ["2010-01", "2016-12"]
+  regression_window_reason: >-
+    Monthly volume before 2010 is too small for stable composition means, and
+    the US sample of Baumohl et al. (2024) also starts in 2010.
+  min_loans_per_month: 100
+  mev_lag_months: 1
+  spline_df: 3                    # natural cubic spline of the month index (trend)
+  hac_lags: 6                     # Newey-West lags
+  level_series: ["UNRATE"]        # raw levels added next to the 13 transformed series
+
+# ---------------------------------------------------------------------------
+# Arms (features)
+# ---------------------------------------------------------------------------
+issue_month_ordinal:
+  origin: "2007-01"               # Jan-2007 -> 0 (experiments/common/data_loading.issue_month_ordinal)
+
+mev:
+  # "publication" (default since 2026-12-08): each series is used once it has been published
+  # (CSUSHPISA M-2, GDPC1 latest published quarter, the other eleven M-1), read from
+  # inputs.mev_issue_month_csv. "lag": the earlier rule, every series at issue month - lag_months
+  # (kept only to reproduce runs prepared before 2026-12-08; it lets GDPC1 and CSUSHPISA be seen
+  # before publication).
+  timing: "publication"
+  lag_months: 1                   # used only when timing is "lag"
+  source: "cached"                # timing "lag" only: "cached" = inputs.mev_transformed_csv; "live" = merge_national_mevs
+  live_fetch_start: "2006-09-01"
+  live_fetch_end: "2014-03-31"
+
+state_mev:                        # H4.3: arm D = A + these five state MEVs; D_placebo = same, joint within-month shuffle
+  enabled: true                   # set false to stop D, D_placebo and the Part 1 state panel
+  # Final set (2026-12-08), columns of inputs.state_mev_csv; publication timing is applied by the builder
+  # ({ST}STHPI quarter end + 2 <= M, the monthly series M-1) and re-checked by experiments/common/state_mev.py.
+  series: ["ur_diff", "sthpi_yoy", "phci_pct", "epu_s_dlog", "cpi_region_yoy"]
+  placebo_seed: 935               # one permutation of the 51 areas per issue month, applied to all five series
+
+# ---------------------------------------------------------------------------
+# Models, samplers, tuning
+# ---------------------------------------------------------------------------
+seed: 935                         # RF random_state, Optuna TPESampler, MLP, bootstrap
+sampler_seed: 7013                # imblearn samplers (Bernard's sampling_technique_seed)
+
+samplers:
+  sampling_strategy_grid: [0.8, 0.9, 1.0]   # LR/RF: searched inside GridSearchCV, as Bernard's scripts
+  boosting_sampling_strategy: 1.0           # XGBoost/LightGBM/MLP: 1:1, as Mizzi Tables 4.14/4.17
+  k_neighbors: 5
+
+lr_rf:
+  cv_method: "TimeSeriesSplit"
+  cv_n_splits: 3
+  scoring: "roc_auc"
+  n_jobs: 1                       # serial, RAM-limited machine (CONTEXT.md 15.3)
+  # StandardScaler inside the pipeline, BEFORE the sampler (scaler -> sampler -> clf), so it is
+  # fitted on the training folds only. LR only: the unscaled pilot (run 20261114T142126Z_e4245f2)
+  # did not converge (features range from SD ~90,000 to ~0.003), so the MEV coefficients stayed
+  # at ~0. Deviation from the project convention; the replication LR (Sections 6, 12) stays unscaled.
+  # RF and the boosting models are scale-invariant; the MLP scales in its own path.
+  scaler: true
+  scaler_models: ["LR"]
+  # Raised from the sklearn default (100): with the scaler, a probe of the arm C grid still hit the
+  # cap (selected C=0.1/sag stopped at n_iter = 100). This design only; the replication LR keeps 100.
+  lr_max_iter: 1000
+
+boosting:
+  n_trials: 100
+  pruner: "MedianPruner"
+  validation_months: 12           # tune on train minus its last 12 months, validate on those 12
+  max_boost_rounds: 1000
+  early_stopping_rounds: 50
+
+mlp:
+  hidden_layers: [120, 60]        # Mizzi, ANN hyperparameters.csv rows 245-279
+  learning_rate: 0.001
+  batch_size: 32
+  max_epochs: 300
+  patience: 20
+  validation_months: 12
+
+threshold: 0.5
+
+# ---------------------------------------------------------------------------
+# Evaluation
+# ---------------------------------------------------------------------------
+bootstrap:
+  n_resamples: 1000
+  seed: 935
+  ci: 0.95
+ece_bins: 10
+
+# ---------------------------------------------------------------------------
+# Run grid. The runner prints the exact list before fitting.
+# ONLY run_grid.pilot may be run until the full grid is approved.
+# ---------------------------------------------------------------------------
+run_grid:
+  pilot:
+    models: ["LR"]
+    samplers: ["none"]
+    arms: ["A", "B", "C"]
+    targets: ["default", "early12"]
+  full:
+    models: ["LR", "RF", "XGBoost", "LightGBM", "MLP"]
+    samplers: ["none", "RU", "RO", "SM", "SM_BL_1", "SM_BL_2"]
+    arms: ["A", "B", "C", "D", "D_placebo"]
+    targets: ["default", "early12"]

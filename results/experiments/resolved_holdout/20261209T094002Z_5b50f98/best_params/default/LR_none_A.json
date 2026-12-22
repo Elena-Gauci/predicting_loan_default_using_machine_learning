@@ -1,0 +1,33 @@
+{
+  "model": "LR",
+  "sampler": "none",
+  "arm": "A",
+  "target": "default",
+  "best_params": {
+    "clf__C": 0.001,
+    "clf__solver": "newton-cg"
+  },
+  "info": {
+    "best_cv_score": 0.6464517275618872,
+    "n_candidates": 28,
+    "n_convergence_warnings": 1,
+    "pipeline_steps": [
+      "scaler",
+      "clf"
+    ],
+    "final_n_iter": 11,
+    "final_max_iter": 1000,
+    "final_converged": true,
+    "fit_seconds": 94.41494584083557
+  },
+  "n_features": 133,
+  "added_features": [],
+  "test_auroc": 0.6653627506107167,
+  "n_train": 72566,
+  "n_test": 89331,
+  "model_files": [
+    "models/default/LR_none_A.joblib"
+  ],
+  "finished_utc": "2026-12-16T18:39:43.374699+00:00",
+  "n_jobs": 16
+}

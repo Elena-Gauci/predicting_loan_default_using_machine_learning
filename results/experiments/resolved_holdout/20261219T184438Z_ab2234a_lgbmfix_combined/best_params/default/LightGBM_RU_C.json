@@ -1,0 +1,49 @@
+{
+  "model": "LightGBM",
+  "sampler": "RU",
+  "arm": "C",
+  "target": "default",
+  "best_params": {
+    "objective": "binary",
+    "boosting_type": "gbdt",
+    "learning_rate": 0.07011443491314576,
+    "num_leaves": 57,
+    "max_depth": 3,
+    "min_child_weight": 1.5429097832454781,
+    "subsample": 0.5418708233273931,
+    "colsample_bytree": 0.6756302017453769,
+    "min_child_samples": 86,
+    "n_estimators": 58
+  },
+  "info": {
+    "best_val_auroc": 0.6401787527837609,
+    "n_trials": 100,
+    "n_pruned": 71,
+    "model_seed": 8091,
+    "fit_seconds": 41.867167711257935
+  },
+  "n_features": 146,
+  "added_features": [
+    "UNRATE",
+    "CPIAUCSL",
+    "CSUSHPISA",
+    "UMCSENT",
+    "FEDFUNDS",
+    "GDPC1",
+    "INDPRO",
+    "USEPUINDXM",
+    "TB3MS",
+    "NFCI",
+    "SP500",
+    "VIX",
+    "RUSSELL2000"
+  ],
+  "test_auroc": 0.666193615481405,
+  "n_train": 72566,
+  "n_test": 89331,
+  "model_files": [
+    "models/default/LightGBM_RU_C.joblib"
+  ],
+  "finished_utc": "2026-12-19T18:54:45.139703+00:00",
+  "n_jobs": 1
+}

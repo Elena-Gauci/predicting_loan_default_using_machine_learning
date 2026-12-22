@@ -1,0 +1,125 @@
+run_label,n,n_default,labels_identical_to_reference,reference_run
+LR | static | RO | mev=none,173500,41016,True,LR | static | RO | mev=none
+LR | static | RU | mev=none,173500,41016,True,LR | static | RO | mev=none
+LR | static | SM | mev=none,173500,41016,True,LR | static | RO | mev=none
+LR | static | SM_BL_1 | mev=none,173500,41016,True,LR | static | RO | mev=none
+LR | static | SM_BL_2 | mev=none,173500,41016,True,LR | static | RO | mev=none
+LR | static | none | mev=none,173500,41016,True,LR | static | RO | mev=none
+RF | static | RO | mev=none,173500,41016,True,LR | static | RO | mev=none
+RF | static | RU | mev=none,173500,41016,True,LR | static | RO | mev=none
+RF | static | SM | mev=none,173500,41016,True,LR | static | RO | mev=none
+RF | static | SM_BL_1 | mev=none,173500,41016,True,LR | static | RO | mev=none
+RF | static | SM_BL_2 | mev=none,173500,41016,True,LR | static | RO | mev=none
+RF | static | none | mev=none,173500,41016,True,LR | static | RO | mev=none
+LR | dynamic | RO | mev=none,173500,41016,True,LR | static | RO | mev=none
+LR | dynamic | RO | mev=national_per_loan,173500,41016,True,LR | static | RO | mev=none
+LR | dynamic | RO | mev=state_placebo,173500,41016,True,LR | static | RO | mev=none
+LR | dynamic | RO | mev=state,173500,41016,True,LR | static | RO | mev=none
+LR | dynamic | RU | mev=none,173500,41016,True,LR | static | RO | mev=none
+LR | dynamic | RU | mev=national_per_loan,173500,41016,True,LR | static | RO | mev=none
+LR | dynamic | RU | mev=state_placebo,173500,41016,True,LR | static | RO | mev=none
+LR | dynamic | RU | mev=state,173500,41016,True,LR | static | RO | mev=none
+LR | dynamic | SM | mev=none,173500,41016,True,LR | static | RO | mev=none
+LR | dynamic | SM_BL_1 | mev=none,173500,41016,True,LR | static | RO | mev=none
+LR | dynamic | SM_BL_1 | mev=national_per_loan,173500,41016,True,LR | static | RO | mev=none
+LR | dynamic | SM_BL_1 | mev=state_placebo,173500,41016,True,LR | static | RO | mev=none
+LR | dynamic | SM_BL_1 | mev=state,173500,41016,True,LR | static | RO | mev=none
+LR | dynamic | SM_BL_2 | mev=none,173500,41016,True,LR | static | RO | mev=none
+LR | dynamic | SM_BL_2 | mev=national_per_loan,173500,41016,True,LR | static | RO | mev=none
+LR | dynamic | SM_BL_2 | mev=state_placebo,173500,41016,True,LR | static | RO | mev=none
+LR | dynamic | SM_BL_2 | mev=state,173500,41016,True,LR | static | RO | mev=none
+LR | dynamic | SM | mev=national_per_loan,173500,41016,True,LR | static | RO | mev=none
+LR | dynamic | SM | mev=state_placebo,173500,41016,True,LR | static | RO | mev=none
+LR | dynamic | SM | mev=state,173500,41016,True,LR | static | RO | mev=none
+LR | dynamic | none | mev=none,173500,41016,True,LR | static | RO | mev=none
+LR | dynamic | none | mev=national_per_loan,173500,41016,True,LR | static | RO | mev=none
+LR | dynamic | none | mev=state_placebo,173500,41016,True,LR | static | RO | mev=none
+LR | dynamic | none | mev=state,173500,41016,True,LR | static | RO | mev=none
+RF | dynamic | RO | mev=none,173500,41016,True,LR | static | RO | mev=none
+RF | dynamic | RO | mev=national_per_loan,173500,41016,True,LR | static | RO | mev=none
+RF | dynamic | RO | mev=state_placebo,173500,41016,True,LR | static | RO | mev=none
+RF | dynamic | RO | mev=state,173500,41016,True,LR | static | RO | mev=none
+RF | dynamic | RU | mev=none,173500,41016,True,LR | static | RO | mev=none
+RF | dynamic | RU | mev=national_per_loan,173500,41016,True,LR | static | RO | mev=none
+RF | dynamic | RU | mev=state_placebo,173500,41016,True,LR | static | RO | mev=none
+RF | dynamic | RU | mev=state,173500,41016,True,LR | static | RO | mev=none
+RF | dynamic | SM | mev=none,173500,41016,True,LR | static | RO | mev=none
+RF | dynamic | SM_BL_1 | mev=none,173500,41016,True,LR | static | RO | mev=none
+RF | dynamic | SM_BL_1 | mev=national_per_loan,173500,41016,True,LR | static | RO | mev=none
+RF | dynamic | SM_BL_1 | mev=state_placebo,173500,41016,True,LR | static | RO | mev=none
+RF | dynamic | SM_BL_1 | mev=state,173500,41016,True,LR | static | RO | mev=none
+RF | dynamic | SM_BL_2 | mev=none,173500,41016,True,LR | static | RO | mev=none
+RF | dynamic | SM_BL_2 | mev=national_per_loan,173500,41016,True,LR | static | RO | mev=none
+RF | dynamic | SM_BL_2 | mev=state_placebo,173500,41016,True,LR | static | RO | mev=none
+RF | dynamic | SM_BL_2 | mev=state,173500,41016,True,LR | static | RO | mev=none
+RF | dynamic | SM | mev=national_per_loan,173500,41016,True,LR | static | RO | mev=none
+RF | dynamic | SM | mev=state_placebo,173500,41016,True,LR | static | RO | mev=none
+RF | dynamic | SM | mev=state,173500,41016,True,LR | static | RO | mev=none
+RF | dynamic | none | mev=none,173500,41016,True,LR | static | RO | mev=none
+RF | dynamic | none | mev=national_per_loan,173500,41016,True,LR | static | RO | mev=none
+RF | dynamic | none | mev=state_placebo,173500,41016,True,LR | static | RO | mev=none
+RF | dynamic | none | mev=state,173500,41016,True,LR | static | RO | mev=none
+XGBoost | dynamic | none | mev=none,173500,41016,True,LR | static | RO | mev=none
+XGBoost | dynamic | RO | mev=none,173500,41016,True,LR | static | RO | mev=none
+XGBoost | dynamic | RU | mev=none,173500,41016,True,LR | static | RO | mev=none
+XGBoost | dynamic | SM | mev=none,173500,41016,True,LR | static | RO | mev=none
+XGBoost | dynamic | SM_BL_1 | mev=none,173500,41016,True,LR | static | RO | mev=none
+XGBoost | dynamic | SM_BL_2 | mev=none,173500,41016,True,LR | static | RO | mev=none
+XGBoost | static | none | mev=none,173500,41016,True,LR | static | RO | mev=none
+XGBoost | static | RO | mev=none,173500,41016,True,LR | static | RO | mev=none
+XGBoost | static | RU | mev=none,173500,41016,True,LR | static | RO | mev=none
+XGBoost | static | SM | mev=none,173500,41016,True,LR | static | RO | mev=none
+XGBoost | static | SM_BL_1 | mev=none,173500,41016,True,LR | static | RO | mev=none
+XGBoost | static | SM_BL_2 | mev=none,173500,41016,True,LR | static | RO | mev=none
+LightGBM | dynamic | none | mev=none,173500,41016,True,LR | static | RO | mev=none
+LightGBM | dynamic | RO | mev=none,173500,41016,True,LR | static | RO | mev=none
+LightGBM | dynamic | RU | mev=none,173500,41016,True,LR | static | RO | mev=none
+LightGBM | dynamic | SM | mev=none,173500,41016,True,LR | static | RO | mev=none
+LightGBM | dynamic | SM_BL_1 | mev=none,173500,41016,True,LR | static | RO | mev=none
+LightGBM | dynamic | SM_BL_2 | mev=none,173500,41016,True,LR | static | RO | mev=none
+LightGBM | static | none | mev=none,173500,41016,True,LR | static | RO | mev=none
+LightGBM | static | RO | mev=none,173500,41016,True,LR | static | RO | mev=none
+LightGBM | static | RU | mev=none,173500,41016,True,LR | static | RO | mev=none
+LightGBM | static | SM | mev=none,173500,41016,True,LR | static | RO | mev=none
+LightGBM | static | SM_BL_1 | mev=none,173500,41016,True,LR | static | RO | mev=none
+LightGBM | static | SM_BL_2 | mev=none,173500,41016,True,LR | static | RO | mev=none
+MLP | dynamic | none | arch1: 120-60 lr=0.0005 bs=64 do=0.5/0.5 | mev=none,173500,41016,True,LR | static | RO | mev=none
+MLP | dynamic | none | arch2: 120-60 lr=0.0005 bs=32 do=0.5/0.5 | mev=none,173500,41016,True,LR | static | RO | mev=none
+MLP | dynamic | none | arch3: 80-40 lr=0.001 bs=64 do=0.5/0.5 | mev=none,173500,41016,True,LR | static | RO | mev=none
+MLP | dynamic | none | arch4: 60-30 lr=0.001 bs=64 do=0.5/0.5 | mev=none,173500,41016,True,LR | static | RO | mev=none
+MLP | dynamic | none | arch5: 80-40 lr=0.001 bs=32 do=0.5/0.5 | mev=none,173500,41016,True,LR | static | RO | mev=none
+MLP | dynamic | none | arch6: 60-30 lr=0.001 bs=32 do=0.5/0.5 | mev=none,173500,41016,True,LR | static | RO | mev=none
+MLP | dynamic | none | arch7: 120-60 lr=0.001 bs=64 do=0.5/0.5 | mev=none,173500,41016,True,LR | static | RO | mev=none
+MLP | dynamic | none | arch8: 120-60 lr=0.001 bs=32 do=0.5/0.5 | mev=none,173500,41016,True,LR | static | RO | mev=none
+MLP | dynamic | none | 1 | mev=none,173500,41016,True,LR | static | RO | mev=none
+MLP | dynamic | class_weight | 1 | mev=none,173500,41016,True,LR | static | RO | mev=none
+MLP | dynamic | RO | 1 | mev=none,173500,41016,True,LR | static | RO | mev=none
+MLP | dynamic | RU | 1 | mev=none,173500,41016,True,LR | static | RO | mev=none
+MLP | dynamic | SM | 1 | mev=none,173500,41016,True,LR | static | RO | mev=none
+MLP | dynamic | SM_BL_1 | 1 | mev=none,173500,41016,True,LR | static | RO | mev=none
+MLP | dynamic | SM_BL_2 | 1 | mev=none,173500,41016,True,LR | static | RO | mev=none
+MLP | dynamic | none | 2 | mev=none,173500,41016,True,LR | static | RO | mev=none
+MLP | dynamic | class_weight | 2 | mev=none,173500,41016,True,LR | static | RO | mev=none
+MLP | dynamic | RO | 2 | mev=none,173500,41016,True,LR | static | RO | mev=none
+MLP | dynamic | RU | 2 | mev=none,173500,41016,True,LR | static | RO | mev=none
+MLP | dynamic | SM | 2 | mev=none,173500,41016,True,LR | static | RO | mev=none
+MLP | dynamic | SM_BL_1 | 2 | mev=none,173500,41016,True,LR | static | RO | mev=none
+MLP | dynamic | SM_BL_2 | 2 | mev=none,173500,41016,True,LR | static | RO | mev=none
+MLP | dynamic | none | 3pub | mev=national_per_loan,173500,41016,True,LR | static | RO | mev=none
+MLP | dynamic | RO | 3pub | mev=national_per_loan,173500,41016,True,LR | static | RO | mev=none
+MLP | dynamic | RU | 3pub | mev=national_per_loan,173500,41016,True,LR | static | RO | mev=none
+MLP | dynamic | SM | 3pub | mev=national_per_loan,173500,41016,True,LR | static | RO | mev=none
+MLP | dynamic | SM_BL_1 | 3pub | mev=national_per_loan,173500,41016,True,LR | static | RO | mev=none
+MLP | dynamic | SM_BL_2 | 3pub | mev=national_per_loan,173500,41016,True,LR | static | RO | mev=none
+MLP | dynamic | none | 4apub | mev=state,173500,41016,True,LR | static | RO | mev=none
+MLP | dynamic | RO | 4apub | mev=state,173500,41016,True,LR | static | RO | mev=none
+MLP | dynamic | RU | 4apub | mev=state,173500,41016,True,LR | static | RO | mev=none
+MLP | dynamic | SM | 4apub | mev=state,173500,41016,True,LR | static | RO | mev=none
+MLP | dynamic | SM_BL_1 | 4apub | mev=state,173500,41016,True,LR | static | RO | mev=none
+MLP | dynamic | SM_BL_2 | 4apub | mev=state,173500,41016,True,LR | static | RO | mev=none
+MLP | dynamic | none | 4aplacebo | mev=state_placebo,173500,41016,True,LR | static | RO | mev=none
+MLP | dynamic | RO | 4aplacebo | mev=state_placebo,173500,41016,True,LR | static | RO | mev=none
+MLP | dynamic | RU | 4aplacebo | mev=state_placebo,173500,41016,True,LR | static | RO | mev=none
+MLP | dynamic | SM | 4aplacebo | mev=state_placebo,173500,41016,True,LR | static | RO | mev=none
+MLP | dynamic | SM_BL_1 | 4aplacebo | mev=state_placebo,173500,41016,True,LR | static | RO | mev=none
+MLP | dynamic | SM_BL_2 | 4aplacebo | mev=state_placebo,173500,41016,True,LR | static | RO | mev=none

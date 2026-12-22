@@ -1,0 +1,3 @@
+criterion,run_start,run_end,length_months,total_loans_in_run
+below_30_loans,2007-06,2007-06,1,1
+below_30_loans,2007-09,2007-09,1,18

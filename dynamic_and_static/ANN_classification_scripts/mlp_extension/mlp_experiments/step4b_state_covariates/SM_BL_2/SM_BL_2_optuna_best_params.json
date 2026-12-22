@@ -1,0 +1,81 @@
+{
+  "arm": "SM_BL_2",
+  "study_name": "step4b_SM_BL_2",
+  "search_window": 0,
+  "objective": "validation AUROC (probabilities), window 0",
+  "best_value_val_auroc": 0.7243373564626108,
+  "best_trial_number": 25,
+  "n_complete_trials": 30,
+  "architecture": {
+    "layer_1": 145,
+    "layer_2": 61,
+    "dropout_1": 0.5541861537133533,
+    "dropout_2": 0.5151446235830698,
+    "learning_rate": 0.0004993164889857502,
+    "batch_size": 64
+  },
+  "sampling_params": {
+    "sampling_strategy": 0.6167572910300938,
+    "k_neighbors": 10,
+    "random_state": 1
+  },
+  "feature_set": "state_covariates",
+  "include_state_mev": true,
+  "input_dim": 89,
+  "search_space": {
+    "architecture": {
+      "layer_1": [
+        60,
+        160
+      ],
+      "layer_2": [
+        30,
+        80
+      ],
+      "dropout_1": [
+        0.2,
+        0.6
+      ],
+      "dropout_2": [
+        0.2,
+        0.6
+      ],
+      "learning_rate": [
+        0.0001,
+        0.003
+      ],
+      "batch_size": [
+        1,
+        32,
+        64,
+        128
+      ]
+    },
+    "batch_size_choices": [
+      1,
+      32,
+      64,
+      128
+    ],
+    "sampling": {
+      "sampling_strategy": [
+        0.5,
+        1.0
+      ],
+      "k_neighbors": [
+        3,
+        10
+      ],
+      "positive_class_multiplier": [
+        0.5,
+        3.0
+      ]
+    }
+  },
+  "sampler": "TPESampler(seed=935)",
+  "versions": {
+    "optuna": "2.10.1",
+    "tensorflow": "2.21.0"
+  },
+  "storage": "sqlite:///F:/Elena/mlp_extension/mlp_experiments/step4b_state_covariates/SM_BL_2/optuna_study.db"
+}

@@ -1,0 +1,5 @@
+model_seed,resampling_seed,n_windows,auroc_concatenated
+8091,7013,35,0.72823
+8092,7014,35,0.728184
+8093,7015,35,0.72824
+8094,7016,35,0.727701

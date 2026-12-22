@@ -1,0 +1,217 @@
+model,sampler,run,grouping,contrast,metric,diff_gain,ci_low,ci_high,p_boot,n_nan_draws,q_bh,significant,direction
+LR,baseline,state,size,small - large,abs_citl,4.315877740086044e-05,-0.0008160298409880554,0.0008896395292961225,0.864,0,0.9378090452261306,False,expected
+LR,baseline,state,size,small - large,abs_slope_minus_1,-0.0011903903360205303,-0.008546869672252077,0.0051288762784949754,0.69,0,0.8516571428571428,False,opposite
+LR,baseline,state,size,small - large,brier,-0.00011779273291742665,-0.00035863157301973744,0.00012951460845170428,0.366,0,0.649728,False,opposite
+LR,baseline,state,conditions,weakest improvement or worsening - strongest improvement,abs_citl,-0.001363463069379624,-0.0024677796295660254,-0.0003205508080974163,0.004,0,0.018,True,opposite
+LR,baseline,state,conditions,weakest improvement or worsening - strongest improvement,abs_slope_minus_1,-0.00725479836693832,-0.011777969182206482,0.0100431535787729,0.758,0,0.8662736842105264,False,opposite
+LR,baseline,state,conditions,weakest improvement or worsening - strongest improvement,brier,-0.0003757220714658005,-0.0007543731834047746,-4.35538192545459e-05,0.018,0,0.06589830508474576,False,opposite
+LR,baseline,placebo,size,small - large,abs_citl,-6.48913650799672e-05,-0.0009987982517014828,0.0008838104738554659,0.898,0,0.9571764705882353,False,opposite
+LR,baseline,placebo,size,small - large,abs_slope_minus_1,-0.0003645601111774699,-0.008257847250308712,0.0039971242011906825,0.608,0,0.8343,False,opposite
+LR,baseline,placebo,size,small - large,brier,-6.443095470470839e-05,-0.00028983387149479205,0.00015863323146368327,0.566,0,0.8205100671140939,False,opposite
+LR,baseline,placebo,conditions,weakest improvement or worsening - strongest improvement,abs_citl,-0.0007290144621671076,-0.0021623289887145597,0.000610187111954168,0.366,0,0.649728,False,opposite
+LR,baseline,placebo,conditions,weakest improvement or worsening - strongest improvement,abs_slope_minus_1,-0.004441628791661545,-0.01019220601407815,0.011048415998407895,0.872,0,0.94176,False,opposite
+LR,baseline,placebo,conditions,weakest improvement or worsening - strongest improvement,brier,-0.00023445779030950575,-0.0007126731747281601,0.00015389455627178651,0.334,0,0.6113898305084746,False,opposite
+LR,RU,state,size,small - large,abs_citl,-0.00021765346819002662,-0.002233994964369703,0.0018950448802977661,0.788,0,0.8750769230769232,False,opposite
+LR,RU,state,size,small - large,abs_slope_minus_1,0.0003695639723018118,-0.01858806693916875,0.017725051361821252,0.904,0,0.9571764705882353,False,expected
+LR,RU,state,size,small - large,brier,-4.7143884235101297e-05,-0.001327974025375013,0.0013203675315172025,0.924,0,0.9678461538461539,False,opposite
+LR,RU,state,conditions,weakest improvement or worsening - strongest improvement,abs_citl,-0.005751616451524555,-0.012241026141600013,0.0005282814589938636,0.092,0,0.23942168674698794,False,opposite
+LR,RU,state,conditions,weakest improvement or worsening - strongest improvement,abs_slope_minus_1,-0.029692081915175694,-0.058952863177624194,0.0053417273209523065,0.096,0,0.24685714285714286,False,opposite
+LR,RU,state,conditions,weakest improvement or worsening - strongest improvement,brier,-0.0040733032821503035,-0.008221877754002883,0.00012100406456930896,0.06,0,0.17513513513513512,False,opposite
+LR,RU,placebo,size,small - large,abs_citl,0.000445426695917267,-0.0013563761373646607,0.002283009163012727,0.634,0,0.8350243902439024,False,expected
+LR,RU,placebo,size,small - large,abs_slope_minus_1,0.0010386867063149063,-0.00929328470200276,0.011167737262263321,0.758,0,0.8662736842105264,False,expected
+LR,RU,placebo,size,small - large,brier,9.255278674460965e-05,-0.0009523730456472729,0.0009850766608466897,0.79,0,0.8750769230769232,False,expected
+LR,RU,placebo,conditions,weakest improvement or worsening - strongest improvement,abs_citl,-0.009046768255667303,-0.017697418407083422,-0.0012643962929755322,0.006,0,0.026448979591836737,True,opposite
+LR,RU,placebo,conditions,weakest improvement or worsening - strongest improvement,abs_slope_minus_1,-0.03689710727085127,-0.08168497142195907,0.005275169777548616,0.106,0,0.2662325581395349,False,opposite
+LR,RU,placebo,conditions,weakest improvement or worsening - strongest improvement,brier,-0.005835316595669965,-0.012189650770267398,-0.0004557209502846792,0.012,0,0.048905660377358495,True,opposite
+LR,RO,state,size,small - large,abs_citl,0.0001613948350536465,-0.0015139218773567123,0.0018311759213085427,0.904,0,0.9571764705882353,False,expected
+LR,RO,state,size,small - large,abs_slope_minus_1,-0.004292242079337871,-0.014197166231466659,0.005311697140651385,0.394,0,0.6701102362204724,False,opposite
+LR,RO,state,size,small - large,brier,-0.00015727300195264582,-0.0011046978691488956,0.000791265992562171,0.694,0,0.8517272727272727,False,opposite
+LR,RO,state,conditions,weakest improvement or worsening - strongest improvement,abs_citl,0.0009750195072522894,-0.005767324662906819,0.007187191744870163,0.824,0,0.9080816326530611,False,expected
+LR,RO,state,conditions,weakest improvement or worsening - strongest improvement,abs_slope_minus_1,0.011267870465498486,-0.02126818650349258,0.046209981341771726,0.514,0,0.7874042553191489,False,expected
+LR,RO,state,conditions,weakest improvement or worsening - strongest improvement,brier,0.000797996542069801,-0.002561358613044349,0.003883060703637413,0.666,0,0.8412631578947368,False,expected
+LR,RO,placebo,size,small - large,abs_citl,0.0007732943053488095,-0.0008393596445046669,0.0022486411568757437,0.308,0,0.5785043478260871,False,expected
+LR,RO,placebo,size,small - large,abs_slope_minus_1,-0.0022494230730366604,-0.018794263933538842,0.008889697564823879,0.848,0,0.9294545454545453,False,opposite
+LR,RO,placebo,size,small - large,brier,0.00023239824894974448,-0.0008521884203783955,0.0010782955359855142,0.546,0,0.8133517241379311,False,expected
+LR,RO,placebo,conditions,weakest improvement or worsening - strongest improvement,abs_citl,0.0012062866811807793,-0.005403956702407861,0.007927732669466453,0.744,0,0.8662736842105264,False,expected
+LR,RO,placebo,conditions,weakest improvement or worsening - strongest improvement,abs_slope_minus_1,0.005194078764393262,-0.018405481956593767,0.028951468662346592,0.722,0,0.8592527472527471,False,expected
+LR,RO,placebo,conditions,weakest improvement or worsening - strongest improvement,brier,0.000625704009968725,-0.0029611107369926404,0.004370199987944513,0.76,0,0.8662736842105264,False,expected
+LR,SM,state,size,small - large,abs_citl,0.008587227937702557,0.00628757948955594,0.011332791375761316,0.001,0,0.005538461538461538,True,expected
+LR,SM,state,size,small - large,abs_slope_minus_1,-0.03224446499653,-0.0515833118843349,-0.012364293118278835,0.001,0,0.005538461538461538,True,opposite
+LR,SM,state,size,small - large,brier,0.00042524156596293605,-0.00065326689164161,0.0015654146796224829,0.468,0,0.7552,False,expected
+LR,SM,state,conditions,weakest improvement or worsening - strongest improvement,abs_citl,0.006321266273933701,-0.004275648455723983,0.015665160856730927,0.242,0,0.48352293577981653,False,expected
+LR,SM,state,conditions,weakest improvement or worsening - strongest improvement,abs_slope_minus_1,0.007052109618051694,-0.030401403303256958,0.04282036936843873,0.774,0,0.8730000000000001,False,expected
+LR,SM,state,conditions,weakest improvement or worsening - strongest improvement,brier,0.0005168002932104676,-0.002856102340087968,0.003678203594850341,0.754,0,0.8662736842105264,False,expected
+LR,SM,placebo,size,small - large,abs_citl,0.007770490701378169,0.005244010165456834,0.010512123747072664,0.001,0,0.005538461538461538,True,expected
+LR,SM,placebo,size,small - large,abs_slope_minus_1,-0.016253381694154356,-0.035446102814057225,0.0023817898084924536,0.098,0,0.24903529411764705,False,opposite
+LR,SM,placebo,size,small - large,brier,0.0004886052162530463,-0.0007953559074450667,0.0018703990576307526,0.472,0,0.7552,False,expected
+LR,SM,placebo,conditions,weakest improvement or worsening - strongest improvement,abs_citl,0.007135023478244684,-0.0048157626941915015,0.018103253257741262,0.236,0,0.48352293577981653,False,expected
+LR,SM,placebo,conditions,weakest improvement or worsening - strongest improvement,abs_slope_minus_1,0.04182097659634465,0.0007441267787301114,0.08386606574478477,0.044,0,0.144,False,expected
+LR,SM,placebo,conditions,weakest improvement or worsening - strongest improvement,brier,0.0012394964257219643,-0.0029631757486277338,0.005343877319072713,0.604,0,0.8343,False,expected
+LR,SM_BL_1,state,size,small - large,abs_citl,0.003031529337280542,0.0005360464870134987,0.0058420509313362205,0.014,0,0.05305263157894737,False,expected
+LR,SM_BL_1,state,size,small - large,abs_slope_minus_1,-0.028097058162873556,-0.05506486203918435,0.0029297293445726255,0.066,0,0.18757894736842107,False,opposite
+LR,SM_BL_1,state,size,small - large,brier,-0.0013622322936895637,-0.0028576273542371437,0.00011174977847937525,0.07,0,0.19636363636363638,False,opposite
+LR,SM_BL_1,state,conditions,weakest improvement or worsening - strongest improvement,abs_citl,-0.00431369419758465,-0.014334429276211057,0.006422177981363104,0.388,0,0.6651428571428571,False,opposite
+LR,SM_BL_1,state,conditions,weakest improvement or worsening - strongest improvement,abs_slope_minus_1,0.04943814712720662,-0.015084322719301222,0.11066002372768304,0.158,0,0.3482448979591837,False,expected
+LR,SM_BL_1,state,conditions,weakest improvement or worsening - strongest improvement,brier,-0.0019176399659339982,-0.006919400324243924,0.0030802514811901216,0.426,0,0.7133023255813953,False,opposite
+LR,SM_BL_1,placebo,size,small - large,abs_citl,0.003624720045218577,0.0009752794608684723,0.006538158051922168,0.004,0,0.018,True,expected
+LR,SM_BL_1,placebo,size,small - large,abs_slope_minus_1,-0.01988934120076591,-0.04088813470458757,0.003040820450638691,0.112,0,0.27490909090909094,False,opposite
+LR,SM_BL_1,placebo,size,small - large,brier,-0.00118637012014422,-0.0025515270069776017,0.0003410180690886666,0.114,0,0.2766741573033708,False,opposite
+LR,SM_BL_1,placebo,conditions,weakest improvement or worsening - strongest improvement,abs_citl,-0.003251480671969731,-0.012200125244473366,0.005978599317344087,0.452,0,0.7396363636363636,False,opposite
+LR,SM_BL_1,placebo,conditions,weakest improvement or worsening - strongest improvement,abs_slope_minus_1,0.06004249276275053,-0.002488501575332338,0.12177335178323805,0.074,0,0.20232911392405065,False,expected
+LR,SM_BL_1,placebo,conditions,weakest improvement or worsening - strongest improvement,brier,-0.002118148930849134,-0.005857081257728864,0.001683169474054017,0.244,0,0.48352293577981653,False,opposite
+LR,SM_BL_2,state,size,small - large,abs_citl,0.00527685958810542,0.0026973876564689,0.008430902513544907,0.001,0,0.005538461538461538,True,expected
+LR,SM_BL_2,state,size,small - large,abs_slope_minus_1,-0.011236475062206264,-0.05170839796151926,0.026563841421526475,0.65,0,0.8407185628742515,False,opposite
+LR,SM_BL_2,state,size,small - large,brier,0.0020478831103560857,0.0005873421775929574,0.0037793558562156542,0.004,0,0.018,True,expected
+LR,SM_BL_2,state,conditions,weakest improvement or worsening - strongest improvement,abs_citl,-0.008527817867991644,-0.018610501280571002,7.884692114102576e-05,0.052,0,0.15819718309859154,False,opposite
+LR,SM_BL_2,state,conditions,weakest improvement or worsening - strongest improvement,abs_slope_minus_1,-0.04808743162377471,-0.09842805893217166,0.010773449212676455,0.118,0,0.28008791208791206,False,opposite
+LR,SM_BL_2,state,conditions,weakest improvement or worsening - strongest improvement,brier,-0.005914464825170496,-0.01125207106619386,-0.0007116896839196488,0.018,0,0.06589830508474576,False,opposite
+LR,SM_BL_2,placebo,size,small - large,abs_citl,0.005543998409337031,0.0033982206212047846,0.008276552316852804,0.001,0,0.005538461538461538,True,expected
+LR,SM_BL_2,placebo,size,small - large,abs_slope_minus_1,-0.01628526532699437,-0.05846801078933264,0.02439033069683405,0.444,0,0.7320916030534351,False,opposite
+LR,SM_BL_2,placebo,size,small - large,brier,0.0019581991572718005,0.0003190981543222941,0.003800593135179235,0.024,0,0.08498360655737705,False,expected
+LR,SM_BL_2,placebo,conditions,weakest improvement or worsening - strongest improvement,abs_citl,-0.005276156727120007,-0.015294336189087623,0.0035625378929684827,0.302,0,0.5785043478260871,False,opposite
+LR,SM_BL_2,placebo,conditions,weakest improvement or worsening - strongest improvement,abs_slope_minus_1,-0.017102550120648985,-0.06553495617150956,0.0380405547821608,0.616,0,0.8343,False,opposite
+LR,SM_BL_2,placebo,conditions,weakest improvement or worsening - strongest improvement,brier,-0.004267133019645736,-0.009676324248057065,0.0005107869190699775,0.092,0,0.23942168674698794,False,opposite
+RF,baseline,state,size,small - large,abs_citl,-0.0025097167493570854,-0.0033521429382179875,-0.0016322796717281023,0.001,0,0.005538461538461538,True,opposite
+RF,baseline,state,size,small - large,abs_slope_minus_1,-0.034479768253512955,-0.0633884698407932,-0.008775982866412901,0.008,0,0.03388235294117647,True,opposite
+RF,baseline,state,size,small - large,brier,0.00013603836100095634,-0.00030007177958605994,0.0006258244148835482,0.558,0,0.8202162162162163,False,expected
+RF,baseline,state,conditions,weakest improvement or worsening - strongest improvement,abs_citl,-0.0018992559236530667,-0.0025259475551308325,-0.0008398252332096022,0.002,0,0.009818181818181818,True,opposite
+RF,baseline,state,conditions,weakest improvement or worsening - strongest improvement,abs_slope_minus_1,-0.007439159641096316,-0.03708701655716272,0.02317863293098997,0.666,0,0.8412631578947368,False,opposite
+RF,baseline,state,conditions,weakest improvement or worsening - strongest improvement,brier,-0.00012169716471416292,-0.0004551871577126748,0.0001905647081780447,0.434,0,0.7211076923076923,False,opposite
+RF,baseline,placebo,size,small - large,abs_citl,0.001149648260388882,0.00033954630432630686,0.001964092652185231,0.014,0,0.05305263157894737,False,expected
+RF,baseline,placebo,size,small - large,abs_slope_minus_1,0.004749834336805536,-0.022406005002620306,0.03155196734242446,0.724,0,0.8592527472527471,False,expected
+RF,baseline,placebo,size,small - large,brier,0.00013525986111875832,-0.0003097349794794313,0.0005606437596645722,0.526,0,0.8001126760563381,False,expected
+RF,baseline,placebo,conditions,weakest improvement or worsening - strongest improvement,abs_citl,0.00017223309101722668,-0.0010855309286988816,0.0009524475056107801,0.68,0,0.8490173410404626,False,expected
+RF,baseline,placebo,conditions,weakest improvement or worsening - strongest improvement,abs_slope_minus_1,0.012407209769838667,-0.009534352346710096,0.03323428706782818,0.25,0,0.4909090909090909,False,expected
+RF,baseline,placebo,conditions,weakest improvement or worsening - strongest improvement,brier,-0.00010679844566391372,-0.0004868817567271047,0.0002829479760264535,0.622,0,0.8344844720496895,False,opposite
+RF,RU,state,size,small - large,abs_citl,-0.0031490473638333405,-0.004661397748781167,-0.0016734571027347868,0.001,0,0.005538461538461538,True,opposite
+RF,RU,state,size,small - large,abs_slope_minus_1,-0.03209666992510152,-0.06879227115374575,0.006253328205322295,0.11,0,0.2731034482758621,False,opposite
+RF,RU,state,size,small - large,brier,-0.0011939709870789073,-0.0024770720663577807,9.760977052692326e-06,0.052,0,0.15819718309859154,False,opposite
+RF,RU,state,conditions,weakest improvement or worsening - strongest improvement,abs_citl,-0.004807726332806794,-0.015232770099051721,0.006456076760598892,0.368,0,0.649728,False,opposite
+RF,RU,state,conditions,weakest improvement or worsening - strongest improvement,abs_slope_minus_1,-0.031552455594408446,-0.1411583865364778,0.06427737685561925,0.618,0,0.8343,False,opposite
+RF,RU,state,conditions,weakest improvement or worsening - strongest improvement,brier,-0.001568129027975873,-0.007908742865343482,0.006082652913280103,0.63,0,0.8350243902439024,False,opposite
+RF,RU,placebo,size,small - large,abs_citl,0.00012880828269626332,-0.0013055900102655713,0.0016061458402802638,0.852,0,0.9294545454545453,False,expected
+RF,RU,placebo,size,small - large,abs_slope_minus_1,0.0018616253760674883,-0.033510205778419185,0.03824354463433733,0.918,0,0.9672585365853659,False,expected
+RF,RU,placebo,size,small - large,brier,0.0002713115728528448,-0.0010266165708352807,0.001723718460117184,0.722,0,0.8592527472527471,False,expected
+RF,RU,placebo,conditions,weakest improvement or worsening - strongest improvement,abs_citl,-0.0015266459865309334,-0.01167719388383962,0.0092987604482852,0.754,0,0.8662736842105264,False,opposite
+RF,RU,placebo,conditions,weakest improvement or worsening - strongest improvement,abs_slope_minus_1,-0.0010802357093999682,-0.09592726712874157,0.07681624200279462,0.932,0,0.9678461538461539,False,opposite
+RF,RU,placebo,conditions,weakest improvement or worsening - strongest improvement,brier,6.979658408662326e-05,-0.005565089330761447,0.006391676551075502,0.948,0,0.9797511961722488,False,expected
+RF,RO,state,size,small - large,abs_citl,-0.0012085751288921087,-0.002490753754336457,2.151848019787212e-05,0.064,0,0.18432,False,opposite
+RF,RO,state,size,small - large,abs_slope_minus_1,-0.032545005083121525,-0.06418223530614535,-0.0038888716995626885,0.026,0,0.08914285714285713,False,opposite
+RF,RO,state,size,small - large,brier,0.0002499486942710849,-0.0009194985278724984,0.00150852317669859,0.632,0,0.8350243902439024,False,expected
+RF,RO,state,conditions,weakest improvement or worsening - strongest improvement,abs_citl,-0.0005437122380356485,-0.010781326308259238,0.010095211232728458,0.902,0,0.9571764705882353,False,opposite
+RF,RO,state,conditions,weakest improvement or worsening - strongest improvement,abs_slope_minus_1,-0.017828360068477878,-0.09330223276617272,0.04057617533259649,0.71,0,0.8592527472527471,False,opposite
+RF,RO,state,conditions,weakest improvement or worsening - strongest improvement,brier,0.0011910193366033162,-0.0044363479041488185,0.007260695510187934,0.762,0,0.8662736842105264,False,expected
+RF,RO,placebo,size,small - large,abs_citl,0.000607316854756873,-0.0006222307450048842,0.001914873416409977,0.32,0,0.5958620689655173,False,expected
+RF,RO,placebo,size,small - large,abs_slope_minus_1,0.005866503023257197,-0.02186465610182959,0.03281726506873672,0.678,0,0.8490173410404626,False,expected
+RF,RO,placebo,size,small - large,brier,0.0007409839432383492,-0.0003127055937337794,0.0018181515742660202,0.21,0,0.43615384615384617,False,expected
+RF,RO,placebo,conditions,weakest improvement or worsening - strongest improvement,abs_citl,0.0051173214392128685,-0.00680411466785142,0.016470837952472447,0.398,0,0.671625,False,expected
+RF,RO,placebo,conditions,weakest improvement or worsening - strongest improvement,abs_slope_minus_1,0.015076686296198849,-0.0488612466897536,0.07461901871342988,0.61,0,0.8343,False,expected
+RF,RO,placebo,conditions,weakest improvement or worsening - strongest improvement,brier,0.003178792359755045,-0.0031725264411110697,0.009355230820067065,0.324,0,0.5981538461538463,False,expected
+RF,SM,state,size,small - large,abs_citl,0.01186797247502501,0.00836211301914193,0.01510666351993485,0.001,0,0.005538461538461538,True,expected
+RF,SM,state,size,small - large,abs_slope_minus_1,0.01206824164614162,-0.1036961122366504,0.09105992829459275,0.79,0,0.8750769230769232,False,expected
+RF,SM,state,size,small - large,brier,0.005948113928356202,0.004070845595368944,0.007956798716453616,0.001,0,0.005538461538461538,True,expected
+RF,SM,state,conditions,weakest improvement or worsening - strongest improvement,abs_citl,-0.012813708692461595,-0.02047085301620476,-0.004761395556333931,0.002,0,0.009818181818181818,True,opposite
+RF,SM,state,conditions,weakest improvement or worsening - strongest improvement,abs_slope_minus_1,-0.019347355019331935,-0.10388153316012272,0.08379767528467567,0.684,0,0.849103448275862,False,opposite
+RF,SM,state,conditions,weakest improvement or worsening - strongest improvement,brier,-0.0010517596855667,-0.0039134716921787015,0.0014948822980772002,0.5,0,0.7806857142857143,False,opposite
+RF,SM,placebo,size,small - large,abs_citl,0.013957250714407524,0.010571926925071853,0.017371362262274984,0.001,0,0.005538461538461538,True,expected
+RF,SM,placebo,size,small - large,abs_slope_minus_1,-0.07164754828718056,-0.17859765816763215,0.056015740662786105,0.308,0,0.5785043478260871,False,opposite
+RF,SM,placebo,size,small - large,brier,0.0059516802429612214,0.004035223764987305,0.00788742266000392,0.001,0,0.005538461538461538,True,expected
+RF,SM,placebo,conditions,weakest improvement or worsening - strongest improvement,abs_citl,-0.004090268804325267,-0.014435553729238142,0.0064878004919975765,0.472,0,0.7552,False,opposite
+RF,SM,placebo,conditions,weakest improvement or worsening - strongest improvement,abs_slope_minus_1,-0.44154347983988684,-0.7763368784404739,0.0020224630728333122,0.052,0,0.15819718309859154,False,opposite
+RF,SM,placebo,conditions,weakest improvement or worsening - strongest improvement,brier,-0.0009786093878541569,-0.005213157907679253,0.002988045545640164,0.658,0,0.8412631578947368,False,opposite
+RF,SM_BL_1,state,size,small - large,abs_citl,0.012782087264167949,0.009317218194462164,0.016393120256324518,0.001,0,0.005538461538461538,True,expected
+RF,SM_BL_1,state,size,small - large,abs_slope_minus_1,0.006208533323344589,-0.09799733503171623,0.09261857978166378,0.722,0,0.8592527472527471,False,expected
+RF,SM_BL_1,state,size,small - large,brier,0.0055572691458559975,0.0036382902560932726,0.0077947722472519925,0.001,0,0.005538461538461538,True,expected
+RF,SM_BL_1,state,conditions,weakest improvement or worsening - strongest improvement,abs_citl,-0.01664505623134474,-0.02802258335400853,-0.005871398263901284,0.001,0,0.005538461538461538,True,opposite
+RF,SM_BL_1,state,conditions,weakest improvement or worsening - strongest improvement,abs_slope_minus_1,-0.03699585214742196,-0.137782811244771,0.07160836427682846,0.562,0,0.8202162162162163,False,opposite
+RF,SM_BL_1,state,conditions,weakest improvement or worsening - strongest improvement,brier,-0.003940052997761567,-0.008135600545195102,-0.00029316945764191533,0.02,0,0.07200000000000001,False,opposite
+RF,SM_BL_1,placebo,size,small - large,abs_citl,0.015244419503649298,0.012150811979319553,0.018516048165968215,0.001,0,0.005538461538461538,True,expected
+RF,SM_BL_1,placebo,size,small - large,abs_slope_minus_1,-0.022844203175723443,-0.12348350118735746,0.10955311776840415,0.756,0,0.8662736842105264,False,opposite
+RF,SM_BL_1,placebo,size,small - large,brier,0.00591121033969183,0.0038559898204006556,0.008109782477438704,0.001,0,0.005538461538461538,True,expected
+RF,SM_BL_1,placebo,conditions,weakest improvement or worsening - strongest improvement,abs_citl,-0.014755063243850217,-0.028127985943726654,-0.0011763300622245005,0.03,0,0.10124999999999999,False,opposite
+RF,SM_BL_1,placebo,conditions,weakest improvement or worsening - strongest improvement,abs_slope_minus_1,-0.0416267138314782,-0.12615874706071864,0.03617676835531314,0.304,0,0.5785043478260871,False,opposite
+RF,SM_BL_1,placebo,conditions,weakest improvement or worsening - strongest improvement,brier,-0.003888652221860134,-0.010562480984014409,0.0012280002191235391,0.242,0,0.48352293577981653,False,opposite
+RF,SM_BL_2,state,size,small - large,abs_citl,0.009330109425556232,0.004999766167607753,0.013937841863958323,0.001,0,0.005538461538461538,True,expected
+RF,SM_BL_2,state,size,small - large,abs_slope_minus_1,0.0382735766835115,-0.07591103818037456,0.15534505654362035,0.562,0,0.8202162162162163,False,expected
+RF,SM_BL_2,state,size,small - large,brier,0.005797068915207565,0.0028678948133356403,0.00872088195074768,0.001,0,0.005538461538461538,True,expected
+RF,SM_BL_2,state,conditions,weakest improvement or worsening - strongest improvement,abs_citl,-0.01732206879090324,-0.03120311917268956,-0.004552266722210352,0.008,0,0.03388235294117647,True,opposite
+RF,SM_BL_2,state,conditions,weakest improvement or worsening - strongest improvement,abs_slope_minus_1,-0.6194149912736636,-0.860122817784796,0.0038246025449972343,0.058,0,0.17161643835616439,False,opposite
+RF,SM_BL_2,state,conditions,weakest improvement or worsening - strongest improvement,brier,-0.006928766521605512,-0.016366796224917306,0.0008404580598405887,0.132,0,0.30658064516129035,False,opposite
+RF,SM_BL_2,placebo,size,small - large,abs_citl,0.011679187638358998,0.008433841662216073,0.015384712779776738,0.001,0,0.005538461538461538,True,expected
+RF,SM_BL_2,placebo,size,small - large,abs_slope_minus_1,-0.04656428787368572,-0.16084130694130336,0.09398032410941672,0.504,0,0.7806857142857143,False,opposite
+RF,SM_BL_2,placebo,size,small - large,brier,0.004828589813832385,0.0028055368710848,0.006718545642997165,0.001,0,0.005538461538461538,True,expected
+RF,SM_BL_2,placebo,conditions,weakest improvement or worsening - strongest improvement,abs_citl,-0.01175888420790315,-0.022693436745241585,-9.451170105229544e-05,0.048,0,0.15474626865671642,False,opposite
+RF,SM_BL_2,placebo,conditions,weakest improvement or worsening - strongest improvement,abs_slope_minus_1,-0.15273428552345414,-0.2734011717294393,-0.02435604386277675,0.012,0,0.048905660377358495,True,opposite
+RF,SM_BL_2,placebo,conditions,weakest improvement or worsening - strongest improvement,brier,-0.0036754114666508186,-0.008631556187549594,0.0010663596633783833,0.178,0,0.38836363636363636,False,opposite
+MLP,baseline,state,size,small - large,abs_citl,-0.0024621550258563905,-0.004302029825230542,-0.0006484770972239777,0.014,0,0.05305263157894737,False,opposite
+MLP,baseline,state,size,small - large,abs_slope_minus_1,0.02281952115773722,-0.06025902995879365,0.0784738708572253,0.542,0,0.8130000000000001,False,expected
+MLP,baseline,state,size,small - large,brier,-0.0002692991520711896,-0.0009519340625785584,0.0004473892915512429,0.488,0,0.7750588235294118,False,opposite
+MLP,baseline,state,conditions,weakest improvement or worsening - strongest improvement,abs_citl,-0.0016935582125468217,-0.003988976635363915,0.0006713263190164174,0.15,0,0.33749999999999997,False,opposite
+MLP,baseline,state,conditions,weakest improvement or worsening - strongest improvement,abs_slope_minus_1,0.0023692260494199147,-0.043577135143697925,0.06762974748977219,0.646,0,0.8407185628742515,False,expected
+MLP,baseline,state,conditions,weakest improvement or worsening - strongest improvement,brier,-0.00033304002812398203,-0.0012137555828884358,0.00034445643883995026,0.506,0,0.7806857142857143,False,opposite
+MLP,baseline,placebo,size,small - large,abs_citl,0.0013623018774661412,-0.0005922552025670138,0.0036456846078719227,0.188,0,0.40205940594059403,False,expected
+MLP,baseline,placebo,size,small - large,abs_slope_minus_1,0.02425153020472326,-0.018509410947896394,0.06104577392601392,0.36,0,0.649728,False,expected
+MLP,baseline,placebo,size,small - large,brier,4.1814029677123e-05,-0.0006726307174818577,0.0007935966451221964,0.93,0,0.9678461538461539,False,expected
+MLP,baseline,placebo,conditions,weakest improvement or worsening - strongest improvement,abs_citl,-0.0029451544910297327,-0.0066659337281452374,0.0007289405752766734,0.116,0,0.27840000000000004,False,opposite
+MLP,baseline,placebo,conditions,weakest improvement or worsening - strongest improvement,abs_slope_minus_1,-0.006643431994873161,-0.03830994367326643,0.04644303886425062,0.976,0,0.9851214953271028,False,opposite
+MLP,baseline,placebo,conditions,weakest improvement or worsening - strongest improvement,brier,-0.0008711301534432836,-0.001974764431576918,0.00021369281112392966,0.152,0,0.3384742268041237,False,opposite
+MLP,RU,state,size,small - large,abs_citl,-0.008818543935931455,-0.012676971302910664,-0.005067980620407806,0.001,0,0.005538461538461538,True,opposite
+MLP,RU,state,size,small - large,abs_slope_minus_1,0.08396077358314524,0.05258017745400775,0.1159993182268146,0.001,0,0.005538461538461538,True,expected
+MLP,RU,state,size,small - large,brier,0.0004979685137403433,-0.001358286559445171,0.002275662302239869,0.588,0,0.8343,False,expected
+MLP,RU,state,conditions,weakest improvement or worsening - strongest improvement,abs_citl,-0.00017466664392129516,-0.0031640108236045245,0.002680764795380492,0.964,0,0.9816338028169014,False,opposite
+MLP,RU,state,conditions,weakest improvement or worsening - strongest improvement,abs_slope_minus_1,-0.02001994967890175,-0.07015932846652284,0.02620852708314008,0.492,0,0.7757080291970803,False,opposite
+MLP,RU,state,conditions,weakest improvement or worsening - strongest improvement,brier,0.002078560307055416,-1.9268267924045897e-07,0.004409085579886203,0.052,0,0.15819718309859154,False,expected
+MLP,RU,placebo,size,small - large,abs_citl,0.0032690204044623916,0.0004938906894423151,0.006164641801645899,0.026,0,0.08914285714285713,False,expected
+MLP,RU,placebo,size,small - large,abs_slope_minus_1,0.0005532537093477785,-0.03274800196736897,0.0361298741908891,0.99,0,0.99,False,expected
+MLP,RU,placebo,size,small - large,brier,0.0019523152838476776,0.0002857932138731374,0.0036389870342509244,0.014,0,0.05305263157894737,False,expected
+MLP,RU,placebo,conditions,weakest improvement or worsening - strongest improvement,abs_citl,-0.003269697380923295,-0.007467445904421655,0.0015059720227469475,0.148,0,0.33650526315789475,False,opposite
+MLP,RU,placebo,conditions,weakest improvement or worsening - strongest improvement,abs_slope_minus_1,-0.03127427885419998,-0.06080061496671437,0.0065005795108216595,0.09,0,0.23942168674698794,False,opposite
+MLP,RU,placebo,conditions,weakest improvement or worsening - strongest improvement,brier,0.004613895611612906,0.001666845933506575,0.007516727966563853,0.001,0,0.005538461538461538,True,expected
+MLP,RO,state,size,small - large,abs_citl,0.002236915062437367,-0.003033133235342141,0.007306772458789231,0.374,0,0.649728,False,expected
+MLP,RO,state,size,small - large,abs_slope_minus_1,-0.025113281398082776,-0.07451430750554827,0.03501263502309302,0.372,0,0.649728,False,opposite
+MLP,RO,state,size,small - large,brier,-0.0003898551225954283,-0.0019735005836199414,0.0011634562598870813,0.662,0,0.8412631578947368,False,opposite
+MLP,RO,state,conditions,weakest improvement or worsening - strongest improvement,abs_citl,-0.0080035098382681,-0.02270012335973794,0.001739890380228054,0.238,0,0.48352293577981653,False,opposite
+MLP,RO,state,conditions,weakest improvement or worsening - strongest improvement,abs_slope_minus_1,-0.05039437831267635,-0.12388420471509569,0.006168925326658659,0.138,0,0.31710638297872346,False,opposite
+MLP,RO,state,conditions,weakest improvement or worsening - strongest improvement,brier,-0.003713293298984066,-0.012550401910812874,0.0013467837221017474,0.572,0,0.82368,False,opposite
+MLP,RO,placebo,size,small - large,abs_citl,-0.00033672951591685873,-0.0070795507533468974,0.005909852551771887,0.962,0,0.9816338028169014,False,opposite
+MLP,RO,placebo,size,small - large,abs_slope_minus_1,5.939181823011452e-07,-0.03615542979820536,0.03546440914447341,0.966,0,0.9816338028169014,False,expected
+MLP,RO,placebo,size,small - large,brier,-0.00014661912378810538,-0.003145717949413406,0.0024966433018706567,0.988,0,0.99,False,opposite
+MLP,RO,placebo,conditions,weakest improvement or worsening - strongest improvement,abs_citl,-0.007209047580587685,-0.027866578733316424,0.007686964194300015,0.534,0,0.8066013986013987,False,opposite
+MLP,RO,placebo,conditions,weakest improvement or worsening - strongest improvement,abs_slope_minus_1,-0.008220174459273255,-0.0401233531740547,0.025476140991670868,0.706,0,0.8592527472527471,False,opposite
+MLP,RO,placebo,conditions,weakest improvement or worsening - strongest improvement,brier,-0.0043343566379523135,-0.012861700126941756,0.0009953464915989569,0.26,0,0.505945945945946,False,opposite
+MLP,SM,state,size,small - large,abs_citl,0.022564797816393336,0.016939681730510716,0.027509269352771818,0.001,0,0.005538461538461538,True,expected
+MLP,SM,state,size,small - large,abs_slope_minus_1,0.1944160925819255,0.11944273146859066,0.27772924760403733,0.001,0,0.005538461538461538,True,expected
+MLP,SM,state,size,small - large,brier,0.007949969391817274,0.005417503981367641,0.010678926093296433,0.001,0,0.005538461538461538,True,expected
+MLP,SM,state,conditions,weakest improvement or worsening - strongest improvement,abs_citl,0.0029951992846417516,-0.003603307938547218,0.009364681120007042,0.376,0,0.649728,False,expected
+MLP,SM,state,conditions,weakest improvement or worsening - strongest improvement,abs_slope_minus_1,0.03755923484592372,-0.002706691788479562,0.08068568504424131,0.074,0,0.20232911392405065,False,expected
+MLP,SM,state,conditions,weakest improvement or worsening - strongest improvement,brier,0.0014492519997151565,0.00013622815861905616,0.002680037547971902,0.034,0,0.11298461538461539,False,expected
+MLP,SM,placebo,size,small - large,abs_citl,0.013858551560782684,0.009591083977639872,0.017542212549695246,0.001,0,0.005538461538461538,True,expected
+MLP,SM,placebo,size,small - large,abs_slope_minus_1,0.17131992926033268,0.10922392733655463,0.23488820416164552,0.001,0,0.005538461538461538,True,expected
+MLP,SM,placebo,size,small - large,brier,0.005708088958766899,0.0034246331815350403,0.008259537203410595,0.001,0,0.005538461538461538,True,expected
+MLP,SM,placebo,conditions,weakest improvement or worsening - strongest improvement,abs_citl,-0.0010477387830398633,-0.004895948266373986,0.002838214612395542,0.616,0,0.8343,False,opposite
+MLP,SM,placebo,conditions,weakest improvement or worsening - strongest improvement,abs_slope_minus_1,0.021711937757686983,-0.016466722114328983,0.0579283110349754,0.192,0,0.40658823529411764,False,expected
+MLP,SM,placebo,conditions,weakest improvement or worsening - strongest improvement,brier,-0.0003615647631728114,-0.0015381325803888548,0.0008050199944879258,0.616,0,0.8343,False,opposite
+MLP,SM_BL_1,state,size,small - large,abs_citl,0.01985184735822351,0.013855998613412562,0.025726458946586928,0.001,0,0.005538461538461538,True,expected
+MLP,SM_BL_1,state,size,small - large,abs_slope_minus_1,0.16427014337028134,0.10468453082399781,0.22424027526938364,0.001,0,0.005538461538461538,True,expected
+MLP,SM_BL_1,state,size,small - large,brier,0.008632619656795487,0.005934955078269059,0.011345830417609976,0.001,0,0.005538461538461538,True,expected
+MLP,SM_BL_1,state,conditions,weakest improvement or worsening - strongest improvement,abs_citl,0.008654481055299179,0.0025034958568060034,0.014682636550818974,0.002,0,0.009818181818181818,True,expected
+MLP,SM_BL_1,state,conditions,weakest improvement or worsening - strongest improvement,abs_slope_minus_1,0.06737651584318582,0.027778046476851746,0.10800684942686284,0.001,0,0.005538461538461538,True,expected
+MLP,SM_BL_1,state,conditions,weakest improvement or worsening - strongest improvement,brier,0.002629561183539658,0.0008752931911844147,0.004667394222576162,0.001,0,0.005538461538461538,True,expected
+MLP,SM_BL_1,placebo,size,small - large,abs_citl,0.012030321039379576,0.008504479880654017,0.015629146260531003,0.001,0,0.005538461538461538,True,expected
+MLP,SM_BL_1,placebo,size,small - large,abs_slope_minus_1,0.011200170883268856,-0.027477140077418766,0.05259759795536102,0.588,0,0.8343,False,expected
+MLP,SM_BL_1,placebo,size,small - large,brier,0.002617405838361897,0.000798275645588701,0.004363781754865191,0.002,0,0.009818181818181818,True,expected
+MLP,SM_BL_1,placebo,conditions,weakest improvement or worsening - strongest improvement,abs_citl,-0.005179948632260199,-0.011342103431866637,0.0006044915360203748,0.078,0,0.21059999999999998,False,opposite
+MLP,SM_BL_1,placebo,conditions,weakest improvement or worsening - strongest improvement,abs_slope_minus_1,0.02083904562666461,-0.0001148510709165273,0.046898020290633356,0.054,0,0.162,False,expected
+MLP,SM_BL_1,placebo,conditions,weakest improvement or worsening - strongest improvement,brier,0.00014765193698046408,-0.0012773748269990955,0.001397387049735895,0.776,0,0.8730000000000001,False,expected
+MLP,SM_BL_2,state,size,small - large,abs_citl,0.010219418549178967,0.006325963933989748,0.013902799703112485,0.001,0,0.005538461538461538,True,expected
+MLP,SM_BL_2,state,size,small - large,abs_slope_minus_1,0.19464198813847267,0.1287277045985569,0.2606213116635587,0.001,0,0.005538461538461538,True,expected
+MLP,SM_BL_2,state,size,small - large,brier,0.0061208613412526425,0.003909045730196487,0.008385389634335019,0.001,0,0.005538461538461538,True,expected
+MLP,SM_BL_2,state,conditions,weakest improvement or worsening - strongest improvement,abs_citl,0.0011537758822299082,-0.004814717584182056,0.0065492381326164775,0.648,0,0.8407185628742515,False,expected
+MLP,SM_BL_2,state,conditions,weakest improvement or worsening - strongest improvement,abs_slope_minus_1,0.050483056694421546,0.018396545194878614,0.08415570371060827,0.002,0,0.009818181818181818,True,expected
+MLP,SM_BL_2,state,conditions,weakest improvement or worsening - strongest improvement,brier,0.0002663722422190373,-0.001054950892724043,0.0015584831374419524,0.598,0,0.8343,False,expected
+MLP,SM_BL_2,placebo,size,small - large,abs_citl,0.0028942245388058688,-0.0012349324583669345,0.006257631054751823,0.126,0,0.29582608695652174,False,expected
+MLP,SM_BL_2,placebo,size,small - large,abs_slope_minus_1,0.0921980342976726,0.039158780742202796,0.1406890832479942,0.001,0,0.005538461538461538,True,expected
+MLP,SM_BL_2,placebo,size,small - large,brier,6.221463565819763e-05,-0.002266099681491037,0.0023303724260849493,0.968,0,0.9816338028169014,False,expected
+MLP,SM_BL_2,placebo,conditions,weakest improvement or worsening - strongest improvement,abs_citl,-0.006100754200337771,-0.01568106341921233,0.0021987512507169243,0.188,0,0.40205940594059403,False,opposite
+MLP,SM_BL_2,placebo,conditions,weakest improvement or worsening - strongest improvement,abs_slope_minus_1,-0.044177233485937606,-0.1073871256501404,0.016382782907298145,0.204,0,0.42780582524271843,False,opposite
+MLP,SM_BL_2,placebo,conditions,weakest improvement or worsening - strongest improvement,brier,-0.0039812052986882285,-0.008278463938290941,-0.0005780205948311921,0.004,0,0.018,True,opposite

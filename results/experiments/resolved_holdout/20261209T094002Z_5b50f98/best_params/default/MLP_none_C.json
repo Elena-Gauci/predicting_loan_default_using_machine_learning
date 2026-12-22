@@ -1,0 +1,44 @@
+{
+  "model": "MLP",
+  "sampler": "none",
+  "arm": "C",
+  "target": "default",
+  "best_params": {
+    "epochs": 4,
+    "layer_1": 120,
+    "layer_2": 60,
+    "learning_rate": 0.001,
+    "batch_size": 32
+  },
+  "info": {
+    "best_val_auroc": 0.626524014346612,
+    "epochs_run_phase1": 24,
+    "phase1_constant_cols_zeroed": 14,
+    "fit_seconds": 45.03747367858887
+  },
+  "n_features": 146,
+  "added_features": [
+    "UNRATE",
+    "CPIAUCSL",
+    "CSUSHPISA",
+    "UMCSENT",
+    "FEDFUNDS",
+    "GDPC1",
+    "INDPRO",
+    "USEPUINDXM",
+    "TB3MS",
+    "NFCI",
+    "SP500",
+    "VIX",
+    "RUSSELL2000"
+  ],
+  "test_auroc": 0.6587781169346667,
+  "n_train": 72566,
+  "n_test": 89331,
+  "model_files": [
+    "models/default/MLP_none_C.keras",
+    "models/default/MLP_none_C_scaler.joblib"
+  ],
+  "finished_utc": "2026-12-16T19:23:42.332171+00:00",
+  "n_jobs": 16
+}

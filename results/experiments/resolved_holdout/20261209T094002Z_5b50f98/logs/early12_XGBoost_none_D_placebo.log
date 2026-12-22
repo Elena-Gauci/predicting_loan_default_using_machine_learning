@@ -1,0 +1,3 @@
+19:18:36 fit early12 XGBoost none arm D_placebo: train (72566, 138), test (89331, 138), positives train 1,398 (0.0193), test 1,424 (0.0159)
+19:18:36 Optuna XGBoost/none: 100 trials; tuning block 29096 rows (after resampling 29096), validation block 43470 rows
+19:19:04 done in 28s; best params {'objective': 'binary:logistic', 'learning_rate': 0.08739269758209196, 'gamma': 5, 'max_depth': 6, 'min_child_weight': 4, 'subsample': 0.5425197745592456, 'colsample_bytree': 0.4690441724704777, 'colsample_bylevel': 0.6229645885485617, 'colsample_bynode': 0.4332602774037502, 'n_estimators': 76}; test AUROC 0.6977
