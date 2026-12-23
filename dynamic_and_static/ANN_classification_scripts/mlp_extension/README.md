@@ -47,7 +47,7 @@ timing) are kept for reproduction only; Step 4b is dropped (no LR/RF equivalent)
   `experiments/common/state_mev.py`, so these steps need the full repository clone.
 - Missing months or states are an error (the older merges filled them with 0).
 - Run on the GPU VM with `--tag gpu2026`, together with reruns of Step 1 and Step 2, into
-  `mlp_experiments_gpu2026/` (`VM_RUN_MLP.md` at the repo root; despite the tag name the VM is a CPU VM, GPUs were out of stock), so the reference and the MEV
+  `mlp_experiments_gpu2026/`, so the reference and the MEV
   steps share one machine. `--tag` leaves the October configuration (no tag) unchanged; see
   "Rerun tags" below and `CONTEXT.md` Section 21.
 
