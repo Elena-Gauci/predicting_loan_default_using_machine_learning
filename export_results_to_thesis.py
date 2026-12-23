@@ -110,7 +110,7 @@ EXP01_ARM_NAME = {"A": "A: borrower features", "B": "B: A + issue-month ordinal"
 # Resolved holdout arms (D and D_placebo: H4.3, enabled 2026-12-08).
 RES_ARM_NAME = {"A": "A: borrower features", "B": "B: A + issue-month counter",
                 "C": "C: A + national MEVs", "D": "D: A + state MEVs",
-                "D_placebo": "D placebo: A + another state's MEVs"}
+                "D_placebo": "D placebo: A + permuted state MEVs"}
 RES_COMPARISON_ORDER = ["B - A", "C - B", "C - A", "D - A", "D - C", "D_placebo - A", "D - D_placebo"]
 # H2.3 table: the main composition series (Part 1 runs 15) and the two regressors shown.
 RES_COMP_SERIES = ["fico_mean", "grade_A_share", "grade_B_share", "grade_C_share", "int_rate_mean",
@@ -468,7 +468,7 @@ def build_state_dynamic_lrrf(spec):
     out["sampler"] = out["sampler"].map(lambda s: SAMPLER_NAME.get(s, s))
     notes = ["Dynamic design, 35 test windows. $\\Delta$: difference from the no-MEV run of the same model and "
              "sampler (Mizzi's features, which include the 50 state indicators). State: the five state MEVs of the "
-             "loan's own state; placebo: the five values of another state (one permutation of the 51 areas per "
+             "loan's own state; placebo: the five state-level values permuted across areas (one permutation of the 51 areas per "
              "issue month, seed 935). H3.2 expects a gain for the state MEVs and none for the placebo.", mlp_note]
     out = out[["model", "sampler", "c_none", "c_st", "c_pb", "w_none", "w_st", "w_pb"]]
     out.columns = ["Model", "Sampling", "Conc. no MEV", r"$\Delta$ state", r"$\Delta$ placebo",
@@ -1307,7 +1307,7 @@ def build_h4_3_tests(spec):
     cols = [("Model", "l"), ("D $-$ A", "c"), ("$q$", "r"), ("D $-$ C", "c"), ("$q$", "r"),
             ("D placebo $-$ A", "c"), ("$q$", "r")]
     notes = ["$\\Delta$ AUROC on the 89,331 test loans, no resampling, target: default. A: borrower features; C: A + "
-             "national MEVs; D: A + state MEVs; D placebo: A + another state's MEVs. $q$: Benjamini--Hochberg over the "
+             "national MEVs; D: A + state MEVs; D placebo: A + permuted state MEVs. $q$: Benjamini--Hochberg over the "
              "15 tests. Paired bootstrap clustered by issue month (11 clusters, 1,000 resamples, seed 935); 95\\% "
              "percentile intervals in brackets. Test rule set on 16 December 2026, before any result of arm D."]
     return GroupedTable(cols, [(None, rows)]), notes

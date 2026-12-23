@@ -287,6 +287,8 @@ dynamic_and_static/ANN_classification_scripts/mlp_extension/**
 !dynamic_and_static/ANN_classification_scripts/mlp_extension/**/*.py
 !dynamic_and_static/ANN_classification_scripts/mlp_extension/**/*.json
 !dynamic_and_static/ANN_classification_scripts/mlp_extension/**/*.md
+# ...and the summary of the reported gpu2026 runs (Table B.10 of the dissertation)
+!dynamic_and_static/ANN_classification_scripts/mlp_extension/mlp_experiments_gpu2026/summary/*.csv
 # Nigmonov raw data (too large for GitHub)
 experiments/MEV testing/Nigmonov/*.dta
 experiments/MEV testing/Nigmonov/*.zip

@@ -22,7 +22,7 @@ The primary metric is **AUROC on the concatenated predictions of all test window
 
 | RQ | Question | Outcome | Main code | Main results |
 |---|---|---|---|---|
-| **RQ1** | Can Mizzi's results be reproduced, and do class-imbalance handling and tuning improve his neural network? | H1.1 replication; H1.2 not supported; H1.3 supported (RU, RO, BL-SMOTE 2) | `dynamic_and_static/LR_RF_classification_scripts/classification_scripts/run_experiment.py` (LR, RF); `dynamic_and_static/XGBoost_LGBM_classification_scripts/` (XGBoost, LightGBM); `dynamic_and_static/ANN_classification_scripts/mlp_extension/` (MLP, Steps 1–2); `experiments/auroc_tests/h1_h3_auroc_tests.py` (tests) | `.../classification_scripts/{static,dynamic}/results/auroc_summary.csv`; `results/experiments/auroc_tests/` |
+| **RQ1** | Can Mizzi's results be reproduced, and do class-imbalance handling and tuning improve his neural network? | H1.1 replication; H1.2 not supported; H1.3 supported (RU, RO, BL-SMOTE 2) | `dynamic_and_static/LR_RF_classification_scripts/classification_scripts/run_experiment.py` (LR, RF); `dynamic_and_static/XGBoost_LGBM_classification_scripts/` (XGBoost, LightGBM); `dynamic_and_static/ANN_classification_scripts/mlp_extension/` (MLP, Steps 1–2); `experiments/auroc_tests/h1_h3_auroc_tests.py` (tests) | `.../classification_scripts/{static,dynamic}/results/auroc_summary.csv`; `.../mlp_extension/mlp_experiments_gpu2026/summary/` (MLP metrics and selected hyperparameters); `results/experiments/auroc_tests/` |
 | **RQ2** | What in the data limits out-of-time evaluation, and what does that mean for MEVs? | H2.1 supported; H2.2 partially supported (74% of observed charge-offs within 24 months, but only 22% within 12); H2.3 at most weak support | `eda/run_eda.py`; `experiments/Short term analysis/`; `experiments/resolved_holdout/part1_composition.py` | `results/eda/` (start with `EDA_SUMMARY.md`); `results/experiments/short_term_analysis/`; `results/experiments/resolved_holdout/rq2_composition/` |
 | **RQ3** | Do national and state MEVs improve Mizzi's dynamic design as it stands? | H3.1 LR only, by the rule; H3.2 and H3.3 not supported | `run_experiment.py` (LR, RF with MEV inputs); `mlp_extension/run_step3_national_mev_pub.py`, `run_step4a_state_mev_pub.py`, `run_step4a_state_mev_placebo_pub.py`; `experiments/state_calibration/` (H3.3) | `results/experiments/auroc_tests/`; `results/experiments/h3_3_state_calibration/` |
 | **RQ4** | Do MEVs improve prediction in a fully resolved temporal holdout? | H4.1, H4.2 not supported; H4.3 supported by the rule for LightGBM but not robust to the computing environment, not supported for the other models | `experiments/resolved_holdout/` (`run.py`, `models.py`, `evaluate.py`); `experiments/auroc_tests/h4_3_tests.py` | `results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix_combined/rq4/` and `h4_3/` |
@@ -31,6 +31,10 @@ The primary metric is **AUROC on the concatenated predictions of all test window
 **Reported RQ4/RQ5 results** are in `results/experiments/resolved_holdout/20261219T184438Z_ab2234a_lgbmfix_combined/`.
 It takes LightGBM from the corrected refit `..._lgbmfix` (early stopping on AUROC only; see `NOTE.md` there) and the
 other models from run `20261209T094002Z_5b50f98`. Earlier run folders are kept as a record and are not reported.
+
+**Reported MLP extension results (RQ1, RQ3)** are the runs tagged `gpu2026`, in
+`dynamic_and_static/ANN_classification_scripts/mlp_extension/mlp_experiments_gpu2026/summary/`. The JSON files in `mlp_experiments/`
+next to it come from earlier runs with other hyperparameters. They are historical and are not reported.
 
 ---
 

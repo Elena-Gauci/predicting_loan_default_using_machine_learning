@@ -1,5 +1,9 @@
 # MLP extension — Steps 1–4b (imbalance handling, Optuna tuning, national/state MEVs, state covariates)
 
+> **Reported results:** the dissertation uses the `gpu2026` runs. Their metrics and selected hyperparameters are in
+> [`mlp_experiments_gpu2026/`](mlp_experiments_gpu2026/README.md). The files in `mlp_experiments/` come from earlier runs
+> and are historical.
+
 Extends the dynamic 2-layer Keras MLP replication of Mizzi (2022). Each step
 changes exactly one thing, so any AUROC or recall change can be traced to one
 cause. Steps 3, 4a and 4b all build on **Step 2**, not on each other:
@@ -34,7 +38,7 @@ timing) are kept for reproduction only; Step 4b is dropped (no LR/RF equivalent)
 |---|---|---|---|
 | 3pub | `run_step3_national_mev_pub.py` | the 13 national MEVs, publication timing (H3.1) | 146 |
 | 4apub | `run_step4a_state_mev_pub.py` | the five state MEVs of the loan's own state, dummies kept (H3.2) | 138 |
-| 4aplacebo | `run_step4a_state_mev_placebo_pub.py` | the five values of another state, one permutation per issue month, seed 935 (H3.2 placebo) | 138 |
+| 4aplacebo | `run_step4a_state_mev_placebo_pub.py` | the five state MEVs permuted across the 51 areas, one permutation per issue month, seed 935 (H3.2 placebo) | 138 |
 
 - Default arms: the six LR/RF samplers (`baseline, RU, RO, SM, SM_BL_1, SM_BL_2`).
 - Inputs: `python prepare_shared_mev_inputs.py` copies the repo's shared tables into `inputs/`
