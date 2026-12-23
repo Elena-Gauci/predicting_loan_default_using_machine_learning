@@ -1,0 +1,29 @@
+# Environment for the MLP gpu2026 reruns (Step 1, Step 2, 3pub, 4apub, 4aplacebo) on the
+# Linux CPU VM mlp-cpu (GCP c2d-standard-16, Ubuntu 22.04, Miniconda env p2p-mlp,
+# Python 3.11.7); runbook VM_RUN_MLP.md. Renamed 2026-12-09 from requirements-gpu.txt:
+# no GPU was available (T4 and L4 out of stock in europe-west1/4/2), so the tag gpu2026
+# runs on CPU (CONTEXT.md Section 21).
+#
+# Pinned to the environment that produced the October MLP runs where it is known:
+# TensorFlow 2.21.0 and optuna 2.10.1, recorded in every
+# mlp_experiments/*/*/*_optuna_best_params.json (October: conda env "Elena311",
+# Python 3.11, Windows, CPU). NOT the laptop env's TF 2.13 (CONTEXT.md Section 4).
+#
+# No `pip freeze` of the October env exists in the repo or on this laptop, and the
+# October runs recorded no other versions, so the remaining pins CANNOT be matched to
+# October yet. They are the repo's pins (CONTEXT.md Section 4), checked to resolve with
+# TF 2.21.0 for Linux / Python 3.11. When the October freeze is available (on that
+# machine: conda activate Elena311 && pip freeze), replace every line marked
+# [not October-verified] with its version. Whatever is installed, each run records its
+# exact versions in run_manifest.json and *_optuna_best_params.json ("environment").
+
+tensorflow==2.21.0             # October-verified; CPU build (no [and-cuda])
+optuna==2.10.1                 # October-verified
+sqlalchemy==1.4.46             # [not October-verified] optuna 2.10.1 needs SQLAlchemy 1.4 for SQLite storage
+numpy==1.26.4                  # [not October-verified] TF 2.21 needs >= 1.26; scikit-learn 1.3.0 is built for numpy 1.x
+pandas==2.0.3                  # [not October-verified] repo pin
+scikit-learn==1.3.0            # [not October-verified] repo pin
+imbalanced-learn==0.11.0       # [not October-verified] repo pin
+matplotlib==3.8.4              # [not October-verified] per-epoch plots only; no effect on results
+# keras: installed by TensorFlow 2.21.0 (requires keras >= 3.12); its exact version is
+# recorded in each run's manifest.
