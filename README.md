@@ -62,7 +62,6 @@ experiments/
   tests/                         unit and leakage tests (python experiments/tests/run_all.py)
 results/                         tracked summary outputs (tables, figures, manifests)
 export_results_to_thesis.py      writes the thesis tables and figures from results/
-VM_RUN*.md                       run guides for the Google Cloud VMs
 ```
 
 **Kept for reference (Mizzi's original code)**
@@ -161,14 +160,19 @@ python experiments/auroc_tests/h4_3_tests.py --run 20261219T184438Z_ab2234a_lgbm
 python export_results_to_thesis.py --dry-run
 ```
 
-The full grids took several days on Google Cloud VMs; see `VM_RUN.md`, `VM_RUN_RQ3.md`, `VM_RUN_MLP.md` and `VM_RUN_FANOUT.md`.
+The full grids took several days on 16-vCPU Google Cloud VMs:
+
+- **RQ3, LR and RF (36 runs):** `run_experiment.py "<classifier>" <sampler> --mode dynamic --use-mev --mev-variant <variant> --n-jobs 16`,
+  with variants `data_mev_per_loan_pub` (H3.1), `data_state_mev_pub` (H3.2) and `data_state_mev_placebo_pub` (placebo).
+- **MLP (32 runs):** `mlp_extension/run_gpu2026_loop.py`, with TensorFlow 2.21.0 (`requirements-mlp-vm.txt`), not the 2.13.0 of `environment.yml`.
+- **RQ4 and RQ5 (150 fits):** `run_resolved_nosmote.sh`. LightGBM was refitted afterwards (see `NOTE.md` in the `..._lgbmfix` folder).
 
 ### Known reproducibility limits
 
 - Seeds are fixed (935) wherever the libraries allow.
 - Mizzi's logistic regression is unseeded.
-- LightGBM results depend on whether numpy uses AVX-512. The reported refit used AVX-512 off; the sensitivity run with it on is in
-  `..._lgbmfix/sensitivity_avx512_on/`.
+- LightGBM results depend on whether numpy uses AVX-512. The reported refit used AVX-512 off; the sensitivity run with it on is in `..._lgbmfix/sensitivity_avx512_on/`.
+- Logistic regression results depend slightly on the number of threads. The RQ3 runs used 16 (`--n-jobs 16`, no thread variables set).
 
 ---
 
