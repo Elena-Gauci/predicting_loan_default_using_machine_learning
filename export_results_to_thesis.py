@@ -893,7 +893,7 @@ def build_resolved_population(spec):
     df = df[df["_key"].isin(order)].copy()
     df["_rank"] = df["_key"].map(order.index)
     df = df.sort_values("_rank").reset_index(drop=True)
-    notes = ["36-month loans issued up to the derived cutoff (2013-11) that had all reached a final status "
+    notes = ["36-month loans issued up to the derived cutoff (2013-11) that had reached a final status "
              "by the April 2017 snapshot. Early default: charged off within 12 months of issue (150-day bound)."]
     # Grouped layout (the flat one did not fit the text width unscaled): the population row, then the
     # primary and the sensitivity split as groups with Train / Test rows.
