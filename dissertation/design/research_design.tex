@@ -48,7 +48,7 @@ al.~\cite{ferreira2017}.
         No AUROC gain that the controls do not also show (tests of 16 December 2026); the
         reasons are explained.
   \item \textbf{MEVs in a fully resolved temporal holdout.} A new design that
-        removes the vintage problem and the window problem found in RQ2 and
+        largely removes the vintage problem and addresses the window problem found in RQ2 and
         RQ3. All remaining experiments use this one setup so that they are
         comparable.
   \item \textbf{Early versus late defaults.} Whether MEVs at origination help
@@ -412,7 +412,7 @@ H4.3 & State MEVs (arm D) improve on national MEVs and on state dummies; the pla
         \cite{lendingclub2016}) $\le$ April 2017. This gives November 2013.
   \item \textbf{Check in the raw data:} 99.99\% of 36-month loans issued up to
         November 2013 are resolved, against 98.9\% for March 2014, 93.0\% for
-        April 2014 and 69.0\% for May 2014. The cutoff therefore removes the
+        April 2014 and 69.0\% for May 2014. The cutoff therefore largely removes the
         outcome-filter bias instead of only trimming the last months, which is
         a stricter version of the approach of Turiel and Aste \cite{turiel2020}.
   \item 60-month loans are excluded: the same rule would end their sample in
@@ -488,7 +488,7 @@ Arms A and B equal the November run. No resampling unless stated:
 
 \noindent\textbf{Update.} The LightGBM values above are superseded: early stopping had also
 monitored the log loss. Refitted on AUROC only (run 20261219T184438Z\_ab2234a\_lgbmfix): H4.3 is met by LightGBM
-(D $-$ A $+0.0022$, $q=0.015$), but not when the models are tuned with another processor setting ($-0.0009$,
+(D $-$ A $+0.0022$, $q=0.015$), but not when the models are tuned under an alternative numerical setting ($-0.0009$,
 $q=0.270$). The other outcomes do not change. The rule was not changed.
 
 \noindent\textbf{Superseded: full-grid result of November 2026.} Kept as a record
